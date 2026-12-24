@@ -1,0 +1,46 @@
+{
+  "type": "bar",
+  "title": "Gutenberg: cross-entropy at each budget",
+  "xlabel": "Budget (stored n-grams)",
+  "ylabel": "Cross-entropy (bits per word)",
+  "aspect": "16:9",
+  "categories": [
+    "1,500",
+    "4,000",
+    "12,000"
+  ],
+  "series": [
+    {
+      "label": "characters",
+      "values": [
+        17.309,
+        17.309,
+        14.516
+      ]
+    },
+    {
+      "label": "BPE best",
+      "values": [
+        15.866,
+        14.747,
+        12.833
+      ]
+    },
+    {
+      "label": "unigram best",
+      "values": [
+        15.918,
+        14.875,
+        12.991
+      ]
+    },
+    {
+      "label": "lookup table",
+      "values": [
+        14.543,
+        14.543,
+        12.005
+      ]
+    }
+  ]
+}

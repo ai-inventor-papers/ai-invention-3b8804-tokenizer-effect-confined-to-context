@@ -1,0 +1,61 @@
+{
+  "smoother": "wb",
+  "corpus": "wikitext",
+  "rep": 0,
+  "V": 220,
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "pyarrow": "27.0.0",
+    "huggingface_hub": "2.8.0",
+    "sentencepiece": "0.2.3",
+    "loguru": "0.8.0",
+    "psutil": "7.2.2"
+  },
+  "tokenizers": {
+    "bpe": {
+      "train_sha256": "5d27aeaca69113fbe4b238e812cad8cfa6ba3ee49843ec2fce7a1a1242add3d2",
+      "V_actual": 220,
+      "orders": {
+        "1": {
+          "ce_test": 20.497570673669202,
+          "ce_dev": 20.65389404891931,
+          "S": 220
+        },
+        "2": {
+          "ce_test": 16.237487673998498,
+          "ce_dev": 16.59000015362877,
+          "S": 7648
+        },
+        "3": {
+          "ce_test": 13.612693003055568,
+          "ce_dev": 14.346710622504295,
+          "S": 29232
+        }
+      }
+    },
+    "unigram": {
+      "train_sha256": "5d27aeaca69113fbe4b238e812cad8cfa6ba3ee49843ec2fce7a1a1242add3d2",
+      "V_actual": 220,
+      "orders": {
+        "1": {
+          "ce_test": 20.203226109505835,
+          "ce_dev": 20.347139640829266,
+          "S": 220
+        },
+        "2": {
+          "ce_test": 16.428489481225565,
+          "ce_dev": 16.749508417964602,
+          "S": 6151
+        },
+        "3": {
+          "ce_test": 13.943364231223658,
+          "ce_dev": 14.62956946033981,
+          "S": 26474
+        }
+      }
+    }
+  }
+}

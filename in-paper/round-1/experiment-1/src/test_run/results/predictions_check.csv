@@ -1,0 +1,37 @@
+prediction,quantity,corpus,smoother,n_replicates,observed_mean_gap_bits,ci95_low,ci95_high,predicted_low,predicted_high,sign_as_predicted,inside_predicted_range
+i,matched-size gap order 2 at 4000 stored n-grams,wikitext,kn,5,0.04440510625429468,0.0009025177714302307,0.08790769473715913,0.08,0.14,True,False
+ii,matched-size gap order 2 at 1500 stored n-grams,wikitext,kn,0,,,,-0.07,-0.01,,
+iii,matched-size gap order 3 at 12000 stored n-grams,wikitext,kn,0,,,,-0.04,-0.02,,
+iv,equal-V gap order 2 at V=220,wikitext,kn,5,-0.2064528241335239,-0.22830923932854996,-0.18459640893849782,-0.12,-0.08,True,False
+v,equal-V gap order 1 at V=220,wikitext,kn,5,0.1780120504140747,0.04092568228067894,0.31509841854747045,0.3,0.6,True,False
+v,equal-V gap order 1 at V=500,wikitext,kn,5,0.2014378470572531,0.06466190191100546,0.33821379220350073,0.3,0.6,True,False
+vi,equal-V gap order 2 at V=100 (predicted > 0),wikitext,kn,5,-0.06532040581958612,-0.1294949630139594,-0.0011458486252128447,0.0,inf,False,False
+vi,equal-V gap order 3 at V=100 (predicted > 0),wikitext,kn,5,-0.15932151717927995,-0.2614134095371176,-0.057229624821442296,0.0,inf,False,False
+vi,equal-V gap order 4 at V=100 (predicted > 0),wikitext,kn,5,-0.05682387131532209,-0.1275325906840217,0.013884848053377509,0.0,inf,False,False
+i,matched-size gap order 2 at 4000 stored n-grams,wikitext,wb,5,0.04217073688571702,-0.004273780879204318,0.08861525465063835,0.08,0.14,True,False
+ii,matched-size gap order 2 at 1500 stored n-grams,wikitext,wb,0,,,,-0.07,-0.01,,
+iii,matched-size gap order 3 at 12000 stored n-grams,wikitext,wb,0,,,,-0.04,-0.02,,
+iv,equal-V gap order 2 at V=220,wikitext,wb,5,-0.20881222856509501,-0.23849920469038957,-0.17912525243980046,-0.12,-0.08,True,False
+v,equal-V gap order 1 at V=220,wikitext,wb,5,0.1778539426866878,0.04072128126091368,0.31498660411246193,0.3,0.6,True,False
+v,equal-V gap order 1 at V=500,wikitext,wb,5,0.20073630125623793,0.06390433822240996,0.3375682642900659,0.3,0.6,True,False
+vi,equal-V gap order 2 at V=100 (predicted > 0),wikitext,wb,5,-0.06826811247004656,-0.13262392801660822,-0.003912296923484923,0.0,inf,False,False
+vi,equal-V gap order 3 at V=100 (predicted > 0),wikitext,wb,5,-0.146575814729281,-0.24677346267930267,-0.046378166779259336,0.0,inf,False,False
+vi,equal-V gap order 4 at V=100 (predicted > 0),wikitext,wb,5,-0.04081423174973189,-0.0926773475915805,0.011048884092116733,0.0,inf,False,False
+i,matched-size gap order 2 at 4000 stored n-grams,gutenberg,kn,5,-0.0021816029900460165,-0.1066762618471714,0.10231305586707935,0.08,0.14,False,False
+ii,matched-size gap order 2 at 1500 stored n-grams,gutenberg,kn,1,-0.06592335485645506,,,-0.07,-0.01,True,True
+iii,matched-size gap order 3 at 12000 stored n-grams,gutenberg,kn,5,-0.03425402804302422,-0.09682740857352135,0.028319352487472894,-0.04,-0.02,True,True
+iv,equal-V gap order 2 at V=220,gutenberg,kn,5,-0.1703919289769221,-0.18028966435125235,-0.16049419360259184,-0.12,-0.08,True,False
+v,equal-V gap order 1 at V=220,gutenberg,kn,5,-0.025640157505819872,-0.1376755278974513,0.08639521288581155,0.3,0.6,False,False
+v,equal-V gap order 1 at V=500,gutenberg,kn,5,-0.21232632797526385,-0.35669383046723435,-0.06795882548329335,0.3,0.6,False,False
+vi,equal-V gap order 2 at V=100 (predicted > 0),gutenberg,kn,5,-0.12719554696540314,-0.2975538460548707,0.043162752124064396,0.0,inf,False,False
+vi,equal-V gap order 3 at V=100 (predicted > 0),gutenberg,kn,5,-0.10956455439413695,-0.20024593314141864,-0.018883175646855252,0.0,inf,False,False
+vi,equal-V gap order 4 at V=100 (predicted > 0),gutenberg,kn,5,-0.06826944371588013,-0.13053558665812123,-0.006003300773639031,0.0,inf,False,False
+i,matched-size gap order 2 at 4000 stored n-grams,gutenberg,wb,5,-0.0026367888353629352,-0.10710915090417207,0.1018355732334462,0.08,0.14,False,False
+ii,matched-size gap order 2 at 1500 stored n-grams,gutenberg,wb,1,-0.06441267159265607,,,-0.07,-0.01,True,True
+iii,matched-size gap order 3 at 12000 stored n-grams,gutenberg,wb,5,-0.02622293161894156,-0.09268615555879986,0.04024029232091675,-0.04,-0.02,True,True
+iv,equal-V gap order 2 at V=220,gutenberg,wb,5,-0.16959864575285089,-0.18027715350329604,-0.15892013800240573,-0.12,-0.08,True,False
+v,equal-V gap order 1 at V=220,gutenberg,wb,5,-0.025743126064946865,-0.13781152800898105,0.08632527587908734,0.3,0.6,False,False
+v,equal-V gap order 1 at V=500,gutenberg,wb,5,-0.21290156141817676,-0.35730902915738205,-0.06849409367897144,0.3,0.6,False,False
+vi,equal-V gap order 2 at V=100 (predicted > 0),gutenberg,wb,5,-0.12352199563953156,-0.2947180598548163,0.04767406857575318,0.0,inf,False,False
+vi,equal-V gap order 3 at V=100 (predicted > 0),gutenberg,wb,5,-0.09263159028925294,-0.16827316624377103,-0.01699001433473485,0.0,inf,False,False
+vi,equal-V gap order 4 at V=100 (predicted > 0),gutenberg,wb,5,-0.042292091240950215,-0.08691593989427226,0.002331757412371828,0.0,inf,False,False

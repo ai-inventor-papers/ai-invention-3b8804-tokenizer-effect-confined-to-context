@@ -1,0 +1,212 @@
+{
+  "wikitext_r0_B1500": {
+    "data_sha": "22390961780161b0ca6edea6e3edba82",
+    "K": 0,
+    "S3": 6035,
+    "size": 6035,
+    "ce_test": 17.49818690243828
+  },
+  "wikitext_r0_B4000": {
+    "data_sha": "22390961780161b0ca6edea6e3edba82",
+    "K": 0,
+    "S3": 6035,
+    "size": 6035,
+    "ce_test": 17.49818690243828
+  },
+  "wikitext_r0_B12000": {
+    "data_sha": "22390961780161b0ca6edea6e3edba82",
+    "K": 5965,
+    "S3": 6035,
+    "size": 12000,
+    "ce_test": 14.010389922212806
+  },
+  "wikitext_r1_B1500": {
+    "data_sha": "75e32d90020c851d3a07636436f2dc32",
+    "K": 0,
+    "S3": 5757,
+    "size": 5757,
+    "ce_test": 17.019842967337272
+  },
+  "wikitext_r1_B4000": {
+    "data_sha": "75e32d90020c851d3a07636436f2dc32",
+    "K": 0,
+    "S3": 5757,
+    "size": 5757,
+    "ce_test": 17.019842967337272
+  },
+  "wikitext_r1_B12000": {
+    "data_sha": "75e32d90020c851d3a07636436f2dc32",
+    "K": 6243,
+    "S3": 5757,
+    "size": 12000,
+    "ce_test": 13.740775938047829
+  },
+  "wikitext_r2_B1500": {
+    "data_sha": "5e6ba0d0f407af5a3967deb572764e9a",
+    "K": 0,
+    "S3": 5903,
+    "size": 5903,
+    "ce_test": 17.278688718766546
+  },
+  "wikitext_r2_B4000": {
+    "data_sha": "5e6ba0d0f407af5a3967deb572764e9a",
+    "K": 0,
+    "S3": 5903,
+    "size": 5903,
+    "ce_test": 17.278688718766546
+  },
+  "wikitext_r2_B12000": {
+    "data_sha": "5e6ba0d0f407af5a3967deb572764e9a",
+    "K": 6097,
+    "S3": 5903,
+    "size": 12000,
+    "ce_test": 13.580083360609514
+  },
+  "wikitext_r3_B1500": {
+    "data_sha": "8287d39025fb1c7993743f110a6cd5f2",
+    "K": 0,
+    "S3": 5911,
+    "size": 5911,
+    "ce_test": 17.42234797679616
+  },
+  "wikitext_r3_B4000": {
+    "data_sha": "8287d39025fb1c7993743f110a6cd5f2",
+    "K": 0,
+    "S3": 5911,
+    "size": 5911,
+    "ce_test": 17.42234797679616
+  },
+  "wikitext_r3_B12000": {
+    "data_sha": "8287d39025fb1c7993743f110a6cd5f2",
+    "K": 6089,
+    "S3": 5911,
+    "size": 12000,
+    "ce_test": 14.044607667070494
+  },
+  "wikitext_r4_B1500": {
+    "data_sha": "6630d16e098e0ce9ee36485359673bfe",
+    "K": 0,
+    "S3": 6043,
+    "size": 6043,
+    "ce_test": 17.815265559330353
+  },
+  "wikitext_r4_B4000": {
+    "data_sha": "6630d16e098e0ce9ee36485359673bfe",
+    "K": 0,
+    "S3": 6043,
+    "size": 6043,
+    "ce_test": 17.815265559330353
+  },
+  "wikitext_r4_B12000": {
+    "data_sha": "6630d16e098e0ce9ee36485359673bfe",
+    "K": 5957,
+    "S3": 6043,
+    "size": 12000,
+    "ce_test": 14.37570084416359
+  },
+  "gutenberg_r0_B1500": {
+    "data_sha": "6a1a90cb3a1031121a185ffbc9c56983",
+    "K": 0,
+    "S3": 4874,
+    "size": 4874,
+    "ce_test": 14.946529765192189
+  },
+  "gutenberg_r0_B4000": {
+    "data_sha": "6a1a90cb3a1031121a185ffbc9c56983",
+    "K": 0,
+    "S3": 4874,
+    "size": 4874,
+    "ce_test": 14.946529765192189
+  },
+  "gutenberg_r0_B12000": {
+    "data_sha": "6a1a90cb3a1031121a185ffbc9c56983",
+    "K": 7126,
+    "S3": 4874,
+    "size": 12000,
+    "ce_test": 12.303236477589572
+  },
+  "gutenberg_r1_B1500": {
+    "data_sha": "ad35afae65d8598338cf56b09baca889",
+    "K": 0,
+    "S3": 4706,
+    "size": 4706,
+    "ce_test": 14.44080807458811
+  },
+  "gutenberg_r1_B4000": {
+    "data_sha": "ad35afae65d8598338cf56b09baca889",
+    "K": 0,
+    "S3": 4706,
+    "size": 4706,
+    "ce_test": 14.44080807458811
+  },
+  "gutenberg_r1_B12000": {
+    "data_sha": "ad35afae65d8598338cf56b09baca889",
+    "K": 7294,
+    "S3": 4706,
+    "size": 12000,
+    "ce_test": 12.089551567121934
+  },
+  "gutenberg_r2_B1500": {
+    "data_sha": "de9aa154faeea1d28a26bb46e2b3fff6",
+    "K": 0,
+    "S3": 4739,
+    "size": 4739,
+    "ce_test": 14.194834132829643
+  },
+  "gutenberg_r2_B4000": {
+    "data_sha": "de9aa154faeea1d28a26bb46e2b3fff6",
+    "K": 0,
+    "S3": 4739,
+    "size": 4739,
+    "ce_test": 14.194834132829643
+  },
+  "gutenberg_r2_B12000": {
+    "data_sha": "de9aa154faeea1d28a26bb46e2b3fff6",
+    "K": 7261,
+    "S3": 4739,
+    "size": 12000,
+    "ce_test": 11.79442567718138
+  },
+  "gutenberg_r3_B1500": {
+    "data_sha": "9ac6e763860c14010e904a40d71e9c7b",
+    "K": 0,
+    "S3": 4814,
+    "size": 4814,
+    "ce_test": 14.406434635632028
+  },
+  "gutenberg_r3_B4000": {
+    "data_sha": "9ac6e763860c14010e904a40d71e9c7b",
+    "K": 0,
+    "S3": 4814,
+    "size": 4814,
+    "ce_test": 14.406434635632028
+  },
+  "gutenberg_r3_B12000": {
+    "data_sha": "9ac6e763860c14010e904a40d71e9c7b",
+    "K": 7186,
+    "S3": 4814,
+    "size": 12000,
+    "ce_test": 11.858415700724628
+  },
+  "gutenberg_r4_B1500": {
+    "data_sha": "b7bf412666403c33798b4f4f3b4e6b68",
+    "K": 0,
+    "S3": 4808,
+    "size": 4808,
+    "ce_test": 14.724897082731417
+  },
+  "gutenberg_r4_B4000": {
+    "data_sha": "b7bf412666403c33798b4f4f3b4e6b68",
+    "K": 0,
+    "S3": 4808,
+    "size": 4808,
+    "ce_test": 14.724897082731417
+  },
+  "gutenberg_r4_B12000": {
+    "data_sha": "b7bf412666403c33798b4f4f3b4e6b68",
+    "K": 7192,
+    "S3": 4808,
+    "size": 12000,
+    "ce_test": 11.981785573937577
+  }
+}

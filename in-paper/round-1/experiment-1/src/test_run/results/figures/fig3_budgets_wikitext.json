@@ -1,0 +1,46 @@
+{
+  "type": "bar",
+  "title": "WikiText: cross-entropy at each budget",
+  "xlabel": "Budget (stored n-grams)",
+  "ylabel": "Cross-entropy (bits per word)",
+  "aspect": "16:9",
+  "categories": [
+    "1,500",
+    "4,000",
+    "12,000"
+  ],
+  "series": [
+    {
+      "label": "characters",
+      "values": [
+        20.155,
+        20.155,
+        17.357
+      ]
+    },
+    {
+      "label": "BPE best",
+      "values": [
+        19.101,
+        17.43,
+        15.536
+      ]
+    },
+    {
+      "label": "unigram best",
+      "values": [
+        18.9,
+        17.495,
+        15.233
+      ]
+    },
+    {
+      "label": "lookup table",
+      "values": [
+        17.407,
+        17.407,
+        13.95
+      ]
+    }
+  ]
+}

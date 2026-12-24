@@ -1,0 +1,27 @@
+[
+  [
+    "wikitext_r0_bpe_V220_ts500k",
+    "cebc1e9541b3dfa06c96c4107db2fa20a24ded3c89fdfba1790a772dc157dd62",
+    1
+  ],
+  [
+    "wikitext_r0_bpe_V220_main",
+    "7fd9fe8240e58880a48903a66ce604b69f318daf5d70de178580f55b7f208e65",
+    1
+  ],
+  [
+    "wikitext_r0_unigram_V148_main",
+    "3201f0b4b358fd3d1daa9434147eb546b4c536fc370fa9dda6c6d8a983a58365",
+    1
+  ],
+  [
+    "wikitext_r0_bpe_V148_main",
+    "f603cc7b571f9ee2a45126e3736b1f595a43c9bd0d1706c0e1576090d7171385",
+    1
+  ],
+  [
+    "wikitext_r0_bpe_V122_interp_n2",
+    "38ab0ba3d1bbff0d96ce1f4d2cb334548eb8f1844a69f93fb8edcb31cd994a42",
+    0
+  ]
+]

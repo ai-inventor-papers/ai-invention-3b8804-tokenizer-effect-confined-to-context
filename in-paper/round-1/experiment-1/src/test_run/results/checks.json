@@ -1,0 +1,122 @@
+{
+  "wikitext_article_count": {
+    "value": 29443,
+    "limit": 29443,
+    "pass": true,
+    "note": "stripped heading regex ^= ([^=]+) =$ over train-00000 then train-00001; heading row belongs to its article"
+  },
+  "wikitext_word_count": {
+    "value": 83681267,
+    "limit": 83681267,
+    "pass": true,
+    "note": "clean(): lowercase, @-@/@,@/@.@ -> space, [a-z]+, drop words longer than 30 letters"
+  },
+  "wikitext_rest_size": {
+    "value": 23034,
+    "limit": 23034,
+    "pass": true,
+    "note": "pilot=6409 ids; rest = sorted(set(ids)-set(pilot))"
+  },
+  "gutenberg_eligible_books": {
+    "value": 3944,
+    "limit": 3250,
+    "pass": true,
+    "note": "books scanned=5220, eligible before title-dedupe=4016, after dedupe=3944, spare_used=False, bad_metadata=0"
+  },
+  "replicate_targets_met": {
+    "value": 30,
+    "limit": 30,
+    "pass": true,
+    "note": "30/30 (corpus, rep, split) word targets met; overshoot min=0 max=9699 words"
+  },
+  "train500k_exact": {
+    "value": 10,
+    "limit": 10,
+    "pass": true,
+    "note": "first 30000 training words in document order for every (corpus, rep)"
+  },
+  "pairwise_disjointness": {
+    "value": 0,
+    "limit": 0,
+    "pass": true,
+    "note": "wikitext ids: no overlaps among 17 groups | gutenberg text_id and lower(title): text_id: no overlaps among 16 groups; lower(title): no overlaps among 16 groups"
+  },
+  "tuning_check": {
+    "value": 3.729887509962282e-08,
+    "limit": 0.002,
+    "pass": true,
+    "note": "max |tuned-Powell| bits; also tuned<=closed form. n=1 tuned=20.653731 closed=20.653731 powell=20.653731 (nfev 94); n=2 tuned=16.603914 closed=16.615258 powell=16.603914 (nfev 887); n=4 tuned=13.347578 closed=13.367890 powell=13.347578 (nfev 919)"
+  },
+  "determinism": {
+    "value": 0,
+    "limit": 0,
+    "pass": true,
+    "note": "units differing in seg/ce_dev/ce_test after a fresh-process recompute (2/2 compared)"
+  },
+  "interpolation_check": {
+    "value": 0.1406931579751145,
+    "limit": 0.01,
+    "pass": false,
+    "note": "max |direct-interpolated| KN test CE bits; rows {'ok': 6, 'unattainable': 6}; midpoints added: [('gutenberg', 77), ('gutenberg', 148), ('wikitext', 148)]"
+  },
+  "unsmoothed_max_err": {
+    "value": 3.552713678800501e-15,
+    "limit": 1e-09,
+    "pass": true,
+    "note": "max over 191 units"
+  },
+  "dsep_assertions": {
+    "value": 16,
+    "limit": null,
+    "pass": true,
+    "note": "dsep units whose '$'-separate assertions passed; fallback (appended '$') used in 0"
+  },
+  "hard_vocab_limit_false_count": {
+    "value": 0,
+    "limit": null,
+    "pass": true,
+    "note": "of 191 units"
+  },
+  "tune_failures": {
+    "value": 0,
+    "limit": 0,
+    "pass": true,
+    "note": "(unit, order) cells with a restart/Powell flag out of 729; Powell fallbacks: 0"
+  },
+  "kn_dev_worse_than_wb": {
+    "value": 0.1687,
+    "limit": 0.05,
+    "pass": false,
+    "note": "fraction of (unit, order) cells with tuned KN dev CE > WB dev CE (123 of 729); the plan says 'rarely' and gives no number, 5% is our reading. Cells by order: {'1': 56, '2': 67}; max excess 0.03033 bits; largest: wikitext_r0_bpe_V220_ts500k n=2 +0.03033; wikitext_r0_bpe_V220_main n=2 +0.01391; wikitext_r0_unigram_V148_main n=2 +0.01369; wikitext_r0_unigram_V148_interp_n2 n=2 +0.01369; wikitext_r0_bpe_V148_main n=2 +0.01369"
+  },
+  "predictions_frozen_before_units": {
+    "value": "5bb29cb81a02efec605819204f88b81495c00cfbcda13d92a37a11d5deb2d079",
+    "limit": null,
+    "pass": true,
+    "note": "mtime before first stored unit: True; sha256 identical in all units: True"
+  },
+  "failed_units": {
+    "value": 0,
+    "limit": 0,
+    "pass": true,
+    "note": "last units run, stages ['ref']: []"
+  },
+  "interpolation_endpoints": {
+    "value": 0.0,
+    "limit": 1e-12,
+    "pass": true,
+    "note": "interpolation returns the endpoint values at S=B, never extrapolates or bridges a missing V"
+  },
+  "decomposition_additivity": {
+    "value": 1.1102230246251565e-16,
+    "limit": 1e-09,
+    "pass": true,
+    "note": "max |sum of word-group parts - gap| bits, gap = frequency-weighted per-word loss difference (log2 P stored as float32); max |that gap - gap from the units' float64 test CE| = 5.9e-08 bits"
+  },
+  "incomplete_contrasts": {
+    "value": 6,
+    "limit": 0,
+    "pass": false,
+    "note": "of 24 primary and robustness contrasts with fewer than 5 usable replicates"
+  }
+}

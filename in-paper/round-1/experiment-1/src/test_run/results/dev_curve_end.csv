@@ -1,0 +1,33 @@
+corpus,tokenizer,smoother,ngram_order,largest_V_present,grid_complete,n_replicates,V_at_min_mean_dev_ce,mean_dev_ce_at_min,mean_dev_ce_at_largest_V,shape
+wikitext,bpe,kn,1,500,True,5,500,18.98438259012752,18.98438259012752,still falling at largest V
+wikitext,bpe,kn,2,500,True,5,500,15.116547160930441,15.116547160930441,still falling at largest V
+wikitext,bpe,kn,3,500,True,5,500,13.217539208082552,13.217539208082552,still falling at largest V
+wikitext,bpe,kn,4,500,True,5,220,12.88220141957314,12.882768257503756,turned upward
+wikitext,bpe,wb,1,500,True,5,500,18.98474002075114,18.98474002075114,still falling at largest V
+wikitext,bpe,wb,2,500,True,5,500,15.131566807346104,15.131566807346104,still falling at largest V
+wikitext,bpe,wb,3,500,True,5,500,13.449220152821443,13.449220152821443,still falling at largest V
+wikitext,bpe,wb,4,500,True,5,500,13.31618708037288,13.31618708037288,still falling at largest V
+wikitext,unigram,kn,1,500,True,5,500,18.894878630513603,18.894878630513603,still falling at largest V
+wikitext,unigram,kn,2,500,True,5,500,15.325073041672624,15.325073041672624,still falling at largest V
+wikitext,unigram,kn,3,500,True,5,500,13.447930918204923,13.447930918204923,still falling at largest V
+wikitext,unigram,kn,4,500,True,5,500,12.917690153936729,12.917690153936729,still falling at largest V
+wikitext,unigram,wb,1,500,True,5,500,18.89598390136187,18.89598390136187,still falling at largest V
+wikitext,unigram,wb,2,500,True,5,500,15.344759956865781,15.344759956865781,still falling at largest V
+wikitext,unigram,wb,3,500,True,5,500,13.632486259807937,13.632486259807937,still falling at largest V
+wikitext,unigram,wb,4,500,True,5,500,13.320890163927302,13.320890163927302,still falling at largest V
+gutenberg,bpe,kn,1,500,True,5,500,16.225147015622024,16.225147015622024,still falling at largest V
+gutenberg,bpe,kn,2,500,True,5,500,13.002383556667965,13.002383556667965,still falling at largest V
+gutenberg,bpe,kn,3,500,True,5,500,11.573405307773823,11.573405307773823,still falling at largest V
+gutenberg,bpe,kn,4,500,True,5,220,11.370455758404761,11.374616729042133,turned upward
+gutenberg,bpe,wb,1,500,True,5,500,16.225204220166273,16.225204220166273,still falling at largest V
+gutenberg,bpe,wb,2,500,True,5,500,13.018327062892936,13.018327062892936,still falling at largest V
+gutenberg,bpe,wb,3,500,True,5,500,11.711486067008218,11.711486067008218,still falling at largest V
+gutenberg,bpe,wb,4,500,True,5,500,11.60780085310208,11.60780085310208,still falling at largest V
+gutenberg,unigram,kn,1,500,True,5,500,16.47443173256682,16.47443173256682,still falling at largest V
+gutenberg,unigram,kn,2,500,True,5,500,13.131332437913153,13.131332437913153,still falling at largest V
+gutenberg,unigram,kn,3,500,True,5,500,11.758313199740419,11.758313199740419,still falling at largest V
+gutenberg,unigram,kn,4,500,True,5,500,11.375476594120022,11.375476594120022,still falling at largest V
+gutenberg,unigram,wb,1,500,True,5,500,16.475013226302444,16.475013226302444,still falling at largest V
+gutenberg,unigram,wb,2,500,True,5,500,13.147909010537315,13.147909010537315,still falling at largest V
+gutenberg,unigram,wb,3,500,True,5,500,11.8537477955028,11.8537477955028,still falling at largest V
+gutenberg,unigram,wb,4,500,True,5,500,11.586418581156405,11.586418581156405,still falling at largest V
