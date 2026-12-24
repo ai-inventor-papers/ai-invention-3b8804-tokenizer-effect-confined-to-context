@@ -1,0 +1,184 @@
+{
+ "wikitext": {
+  "checks": [
+   {
+    "order": 1,
+    "B": 20000,
+    "encoding": "optional",
+    "condition": "unigram",
+    "V_lo": 14832,
+    "V_hi": 20000,
+    "V_mid": 17223,
+    "first_round_d_dev": -0.02590884774945934,
+    "d_dev": -0.00899411999689903,
+    "d_test": -0.010076099421565843
+   },
+   {
+    "order": 2,
+    "B": 20000,
+    "encoding": "optional",
+    "condition": "unigram",
+    "V_lo": 269,
+    "V_hi": 298,
+    "V_mid": 283,
+    "first_round_d_dev": -0.0557616174653468,
+    "d_dev": 0.040184310266750956,
+    "d_test": 0.040798064545867874
+   },
+   {
+    "order": 2,
+    "B": 20000,
+    "encoding": "separate",
+    "condition": "unigram",
+    "V_lo": 366,
+    "V_hi": 406,
+    "V_mid": 385,
+    "first_round_d_dev": 0.024700148929955645,
+    "d_dev": 0.02253077454747121,
+    "d_test": 0.020914710645779877
+   },
+   {
+    "order": 1,
+    "B": 20000,
+    "encoding": "fused",
+    "condition": "unigram",
+    "V_lo": 14832,
+    "V_hi": 20000,
+    "V_mid": 17223,
+    "first_round_d_dev": -0.015223328884621523,
+    "d_dev": -0.004867756912240395,
+    "d_test": -0.007354887783888486
+   },
+   {
+    "order": 2,
+    "B": 20000,
+    "encoding": "fused",
+    "condition": "unigram",
+    "V_lo": 298,
+    "V_hi": 330,
+    "V_mid": 314,
+    "first_round_d_dev": -0.02241344335594775,
+    "d_dev": 0.0245535112564923,
+    "d_test": 0.02579888587602497
+   },
+   {
+    "order": 2,
+    "B": 20000,
+    "encoding": "optional",
+    "condition": "unigram_nolone",
+    "V_lo": 298,
+    "V_hi": 330,
+    "V_mid": 314,
+    "first_round_d_dev": -0.04081136858088996,
+    "d_dev": -0.005903476983439404,
+    "d_test": -0.00035405664852206087
+   },
+   {
+    "order": 1,
+    "B": 20000,
+    "encoding": "optional",
+    "condition": "unigram_longest",
+    "V_lo": 20000,
+    "V_hi": 21909,
+    "V_mid": 20933,
+    "first_round_d_dev": -0.01081582069813436,
+    "d_dev": 0.0008689319367327641,
+    "d_test": -0.0005648059202396638
+   },
+   {
+    "order": 2,
+    "B": 20000,
+    "encoding": "optional",
+    "condition": "unigram_longest",
+    "V_lo": 298,
+    "V_hi": 330,
+    "V_mid": 314,
+    "first_round_d_dev": -0.03829366761513242,
+    "d_dev": 0.016271876168996613,
+    "d_test": 0.02439184166805397
+   }
+  ],
+  "max_abs_d_dev_refined": 0.040184310266750956,
+  "max_abs_d_test_refined": 0.040798064545867874,
+  "max_abs_d_dev_overall": 0.040184310266750956
+ },
+ "gutenberg": {
+  "checks": [
+   {
+    "order": 2,
+    "B": 20000,
+    "encoding": "optional",
+    "condition": "unigram",
+    "V_lo": 406,
+    "V_hi": 451,
+    "V_mid": 428,
+    "first_round_d_dev": 0.01492015489562526,
+    "d_dev": 0.02855855956279285,
+    "d_test": 0.030064810405956877
+   },
+   {
+    "order": 1,
+    "B": 20000,
+    "encoding": "separate",
+    "condition": "unigram",
+    "V_lo": 14832,
+    "V_hi": 20000,
+    "V_mid": 17223,
+    "first_round_d_dev": -0.010133105927545571,
+    "d_dev": -0.0014242759241707148,
+    "d_test": -0.000862480434239643
+   },
+   {
+    "order": 2,
+    "B": 50000,
+    "encoding": "separate",
+    "condition": "unigram",
+    "V_lo": 2694,
+    "V_hi": 3300,
+    "V_mid": 2982,
+    "first_round_d_dev": -0.03381613928511307,
+    "d_dev": -0.0040423476538258285,
+    "d_test": -0.0012595636503345276
+   },
+   {
+    "order": 1,
+    "B": 20000,
+    "encoding": "fused",
+    "condition": "unigram",
+    "V_lo": 14832,
+    "V_hi": 20000,
+    "V_mid": 17223,
+    "first_round_d_dev": -0.021572938403959796,
+    "d_dev": -0.009484154407271461,
+    "d_test": -0.006840884775749956
+   },
+   {
+    "order": 2,
+    "B": 50000,
+    "encoding": "fused",
+    "condition": "unigram",
+    "V_lo": 2200,
+    "V_hi": 2694,
+    "V_mid": 2435,
+    "first_round_d_dev": -0.020017143437010887,
+    "d_dev": 0.008042214771798228,
+    "d_test": 0.007437823488151807
+   },
+   {
+    "order": 2,
+    "B": 20000,
+    "encoding": "optional",
+    "condition": "unigram_longest",
+    "V_lo": 451,
+    "V_hi": 500,
+    "V_mid": 475,
+    "first_round_d_dev": 0.027567835791629136,
+    "d_dev": -0.004434303370974391,
+    "d_test": -0.002140385015628965
+   }
+  ],
+  "max_abs_d_dev_refined": 0.02855855956279285,
+  "max_abs_d_test_refined": 0.030064810405956877,
+  "max_abs_d_dev_overall": 0.02855855956279285
+ }
+}

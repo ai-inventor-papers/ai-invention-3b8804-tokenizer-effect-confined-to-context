@@ -1,0 +1,134 @@
+{
+ "type": "panel",
+ "ncols": 1,
+ "aspect": "3:4",
+ "width_in": 6,
+ "font_pt": 14,
+ "font_family": "DejaVu Sans",
+ "panels": [
+  {
+   "type": "barh",
+   "title": "WikiText-103",
+   "categories": [
+    "1-gram, 20,000 stored n-grams",
+    "2-gram, 20,000 stored n-grams",
+    "2-gram, 50,000 stored n-grams",
+    "3-gram, 150,000 stored n-grams"
+   ],
+   "series": [
+    {
+     "label": "End-of-word marker, can merge with letters",
+     "values": [
+      -0.7888,
+      -0.0487,
+      0.1415,
+      -0.0555
+     ],
+     "errors": [
+      0.0371,
+      0.0549,
+      0.0544,
+      0.0149
+     ]
+    },
+    {
+     "label": "End-of-word marker, kept as its own token",
+     "values": [
+      -0.7016,
+      0.3073,
+      0.4833,
+      -0.1752
+     ],
+     "errors": [
+      0.023,
+      0.0997,
+      0.0342,
+      0.0347
+     ]
+    },
+    {
+     "label": "Last letter capitalized",
+     "values": [
+      -1.2135,
+      0.0014,
+      0.1774,
+      -0.0412
+     ],
+     "errors": [
+      0.0719,
+      0.0215,
+      0.0418,
+      0.0181
+     ]
+    }
+   ],
+   "xlim": [
+    -1.35,
+    0.6
+   ],
+   "xlabel": "← byte pair encoding better\ndifference, bits per word\nunigram tokenizer better →"
+  },
+  {
+   "type": "barh",
+   "title": "Project Gutenberg",
+   "categories": [
+    "1-gram, 20,000 stored n-grams",
+    "2-gram, 20,000 stored n-grams",
+    "2-gram, 50,000 stored n-grams",
+    "3-gram, 150,000 stored n-grams"
+   ],
+   "series": [
+    {
+     "label": "End-of-word marker, can merge with letters",
+     "values": [
+      -0.7179,
+      -0.0125,
+      0.2019,
+      -0.0086
+     ],
+     "errors": [
+      0.0625,
+      0.0611,
+      0.0303,
+      0.0044
+     ]
+    },
+    {
+     "label": "End-of-word marker, kept as its own token",
+     "values": [
+      -0.5315,
+      0.2328,
+      0.2589,
+      -0.0626
+     ],
+     "errors": [
+      0.0616,
+      0.029,
+      0.0231,
+      0.0175
+     ]
+    },
+    {
+     "label": "Last letter capitalized",
+     "values": [
+      -1.1339,
+      -0.0358,
+      0.1859,
+      -0.0111
+     ],
+     "errors": [
+      0.1227,
+      0.0474,
+      0.0081,
+      0.0033
+     ]
+    }
+   ],
+   "xlim": [
+    -1.35,
+    0.6
+   ],
+   "xlabel": "← byte pair encoding better\ndifference, bits per word\nunigram tokenizer better →"
+  }
+ ]
+}

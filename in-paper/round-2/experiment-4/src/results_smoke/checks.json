@@ -1,0 +1,511 @@
+[
+ {
+  "name": "data_wikitext_articles",
+  "value": 29443,
+  "limit": 29443,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_words",
+  "value": 83681267,
+  "limit": 83681267,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_non_pilot_articles",
+  "value": 23034,
+  "limit": 23034,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_round1_replicates",
+  "value": 5,
+  "limit": 5,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_reserved_count",
+  "value": 11665,
+  "limit": 11665,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_reserved_first10",
+  "value": [
+   1,
+   3,
+   4,
+   8,
+   13,
+   16,
+   19,
+   20,
+   22,
+   24
+  ],
+  "limit": [
+   1,
+   3,
+   4,
+   8,
+   13,
+   16,
+   19,
+   20,
+   22,
+   24
+  ],
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_reserved_last5",
+  "value": [
+   29430,
+   29433,
+   29434,
+   29438,
+   29442
+  ],
+  "limit": [
+   29430,
+   29433,
+   29434,
+   29438,
+   29442
+  ],
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_round1_rep0_train_articles_words_types",
+  "value": [
+   1743,
+   5003582,
+   107799
+  ],
+  "limit": [
+   1743,
+   5003582,
+   107799
+  ],
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_round1_rep0_train_sha256",
+  "value": "09680be70dca1c8830fce5119e009dc2ecb77a3e3e5c5f1434447c18a7a490cb",
+  "limit": "09680be70dca1c8830fce5119e009dc2ecb77a3e3e5c5f1434447c18a7a490cb",
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_round1_rep0_dev_articles_words_types",
+  "value": [
+   173,
+   502725,
+   30919
+  ],
+  "limit": [
+   173,
+   502725,
+   30919
+  ],
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_round1_rep0_test_articles_words_types",
+  "value": [
+   360,
+   1002101,
+   44426
+  ],
+  "limit": [
+   360,
+   1002101,
+   44426
+  ],
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_smoke_train_words",
+  "value": 100000,
+  "limit": 100000,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_confirmation_replicates",
+  "value": 5,
+  "limit": 5,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_confirmation_splits_disjoint_duplicate_ids",
+  "value": 0,
+  "limit": 0,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_wikitext_confirmation_overlap_with_pilot_or_round1",
+  "value": 0,
+  "limit": 0,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_gutenberg_pool_duplicate_text_ids",
+  "value": 0,
+  "limit": 0,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_gutenberg_pool_size",
+  "value": 3944,
+  "limit": 3944,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_gutenberg_round1_replicates",
+  "value": 5,
+  "limit": 5,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_gutenberg_reserved_count",
+  "value": 694,
+  "limit": 694,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_gutenberg_reserved_first10",
+  "value": [
+   18,
+   20,
+   46,
+   62,
+   72,
+   76,
+   81,
+   84,
+   85,
+   94
+  ],
+  "limit": [
+   18,
+   20,
+   46,
+   62,
+   72,
+   76,
+   81,
+   84,
+   85,
+   94
+  ],
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_gutenberg_reserved_last5",
+  "value": [
+   9371,
+   9376,
+   9415,
+   9455,
+   9460
+  ],
+  "limit": [
+   9371,
+   9376,
+   9415,
+   9455,
+   9460
+  ],
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_gutenberg_new_duplicate_text_ids",
+  "value": 0,
+  "limit": 0,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_gutenberg_confirmation_pool_size",
+  "value": 3343,
+  "limit": 3343,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_gutenberg_confirmation_replicates",
+  "value": 5,
+  "limit": 5,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_gutenberg_confirmation_splits_disjoint_duplicate_ids",
+  "value": 0,
+  "limit": 0,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "data_gutenberg_confirmation_overlap_with_round1",
+  "value": 0,
+  "limit": 0,
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "splits_disjoint",
+  "value": 0,
+  "limit": 0,
+  "note": "4 disjointness/overlap assertions",
+  "pass": true
+ },
+ {
+  "name": "code_check_bpe",
+  "value": "3/3 passed",
+  "limit": "|diff| <= 1e-6 bits, identical S",
+  "note": "results/code_check.json",
+  "pass": true
+ },
+ {
+  "name": "code_check_unigram",
+  "value": "3/3 passed",
+  "limit": "|diff| <= 0.01 bits, S within 1%",
+  "note": "results/code_check.json",
+  "pass": true
+ },
+ {
+  "name": "viterbi_agreement_min",
+  "value": 1.0,
+  "limit": ">= 0.995",
+  "note": "108 rows",
+  "pass": true
+ },
+ {
+  "name": "lone_share_separate",
+  "value": [
+   1.0,
+   1.0
+  ],
+  "limit": "== 1",
+  "note": "min and max token share over rows",
+  "pass": true
+ },
+ {
+  "name": "lone_share_fused",
+  "value": [
+   0.0,
+   0.0
+  ],
+  "limit": "== 0",
+  "note": "min and max token share over rows",
+  "pass": true
+ },
+ {
+  "name": "lone_share_under_ban",
+  "value": -0.008725221480307965,
+  "limit": "type share <= fallback (no path under ban) share + 0.01",
+  "note": "value = max excess; token share over all rows 0.1022 to 0.3237, max at V>=1000 None; only fallback words keep a lone marker",
+  "pass": true
+ },
+ {
+  "name": "finite_test_logprobs",
+  "value": 0,
+  "limit": 0,
+  "note": "52 log-prob arrays, 0 missing npz",
+  "pass": true
+ },
+ {
+  "name": "determinism",
+  "value": {
+   "uid": "wikitext_r0_optional_unigram_V220",
+   "n_rows": 18,
+   "n_rows_differing": 0,
+   "n_arrays": 15,
+   "arrays_differing": [],
+   "settings_match": true,
+   "identical": true
+  },
+  "limit": "identical",
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "midpoint_max_abs_d_dev_wikitext",
+  "value": 0.12780506202551223,
+  "limit": "<= 0.01",
+  "note": "added_V=[77, 148] (value measured before adding midpoints)",
+  "pass": false
+ },
+ {
+  "name": "midpoint_residual_after_one_round_wikitext",
+  "value": 0.07254440246912708,
+  "limit": "<= 0.01",
+  "note": "max |d_dev| over cells within 0.01 at the first round and re-measured refined cells; max |d_test| on refined cells 0.07233982656046578",
+  "pass": false
+ },
+ {
+  "name": "toy_tests",
+  "value": "9/9",
+  "limit": "all pass",
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "S_increases_with_V",
+  "value": 0,
+  "limit": 0,
+  "note": "120 neighbouring pairs; first violations []",
+  "pass": true
+ },
+ {
+  "name": "fixed_cells_bracketed",
+  "value": 20,
+  "limit": "0 unattainable apart from the expected (3, 200000) cell on Gutenberg",
+  "note": "20 unattainable over complete replicates (never extrapolated); distinct [corpus, order, B, encoding, condition]: [('wikitext', 1, 1500, 'fused', 'bpe'), ('wikitext', 1, 1500, 'fused', 'unigram'), ('wikitext', 1, 1500, 'optional', 'bpe'), ('wikitext', 1, 1500, 'optional', 'unigram'), ('wikitext', 1, 1500, 'optional', 'unigram_longest'), ('wikitext', 1, 1500, 'optional', 'unigram_nolone'), ('wikitext', 1, 1500, 'separate', 'bpe'), ('wikitext', 1, 1500, 'separate', 'unigram'), ('wikitext', 2, 1500, 'optional', 'bpe'), ('wikitext', 2, 1500, 'optional', 'unigram'), ('wikitext', 2, 1500, 'optional', 'unigram_longest'), ('wikitext', 2, 1500, 'optional', 'unigram_nolone'), ('wikitext', 2, 1500, 'separate', 'bpe'), ('wikitext', 2, 1500, 'separate', 'unigram'), ('wikitext', 3, 12000, 'optional', 'bpe'), ('wikitext', 3, 12000, 'optional', 'unigram'), ('wikitext', 3, 12000, 'optional', 'unigram_longest'), ('wikitext', 3, 12000, 'optional', 'unigram_nolone'), ('wikitext', 3, 12000, 'separate', 'bpe'), ('wikitext', 3, 12000, 'separate', 'unigram')]",
+  "pass": false
+ },
+ {
+  "name": "accounting_parts_sum_to_G",
+  "value": 1.4185238168124004e-08,
+  "limit": "<= 1e-4 bits",
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "frequency_parts_sum_to_G",
+  "value": 1.9049289236294786e-08,
+  "limit": "<= 1e-4 bits",
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "ce_values_in_expected_range",
+  "value": [
+   15.78746717671677,
+   18.699358639074774
+  ],
+  "limit": "within [10, 20] bits/word (round-1 order of magnitude)",
+  "note": "ce_test of 10 fixed-cell records (bpe, unigram; KN)",
+  "pass": true
+ },
+ {
+  "name": "projected_grid_end",
+  "value": null,
+  "limit": "<= 16200 s after the resume (else apply the cut order)",
+  "note": "not run: results_smoke/timing.json missing or incomplete",
+  "pass": false
+ },
+ {
+  "name": "per_replicate_time_as_projected",
+  "value": null,
+  "limit": "<= 1.5",
+  "note": "not run: timing.json or its projected_rep_wall_seconds missing",
+  "pass": false
+ },
+ {
+  "name": "grid_launched_by_2h",
+  "value": 24694.0,
+  "limit": "<= 7200 s elapsed",
+  "note": "results/grid_launch_epoch; this step was interrupted and resumed",
+  "pass": false
+ },
+ {
+  "name": "grid_stopped_by_4h45",
+  "value": 24224.279279708862,
+  "limit": "<= 17100 s elapsed",
+  "note": "modification time of the newest row file; this step was interrupted and resumed",
+  "pass": false
+ },
+ {
+  "name": "complete_replicates_wikitext",
+  "value": 1,
+  "limit": ">= 3",
+  "note": "complete: [0]; with any rows: [0]",
+  "pass": false
+ },
+ {
+  "name": "cuts_applied",
+  "value": "none",
+  "limit": "none",
+  "note": "results/cuts.json absent",
+  "pass": true
+ },
+ {
+  "name": "sentencepiece_version",
+  "value": "0.2.3",
+  "limit": "0.2.3",
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "worker_and_segmentation_assertion_errors",
+  "value": 0,
+  "limit": 0,
+  "note": "failed units in the grid log (every unit asserts the segmentation rules of plan part 4)",
+  "pass": true
+ },
+ {
+  "name": "encoding_fallbacks",
+  "value": {
+   "units_using": {
+    "separate_fallback": 0,
+    "hard_vocab_limit_false": 0,
+    "required_chars_used": 0,
+    "appended_symbols": 0
+   },
+   "units_with_V_actual_below_V": 0
+  },
+  "limit": "recorded; separate-marker fallback not needed",
+  "note": "units that needed a fallback named in the plan",
+  "pass": true
+ },
+ {
+  "name": "smoke_run_end_to_end",
+  "value": false,
+  "limit": "units, analysis, per-word files, schema and audit run",
+  "note": "results_smoke/",
+  "pass": false
+ },
+ {
+  "name": "predictions_frozen_before_grid",
+  "value": 22138.0,
+  "limit": 24694.0,
+  "note": "seconds elapsed: freeze vs grid launch",
+  "pass": true
+ },
+ {
+  "name": "predictions_frozen_unchanged",
+  "value": "a750f791ae916f8266b6916c7f9dd95dbf9c514c284d77c0a8c425346a5738cd",
+  "limit": "a750f791ae916f8266b6916c7f9dd95dbf9c514c284d77c0a8c425346a5738cd",
+  "note": "",
+  "pass": true
+ },
+ {
+  "name": "audit_agreement",
+  "value": 1.920071923677824e-08,
+  "limit": "|diff| <= 1e-4 bits",
+  "note": "2 recomputed values",
+  "pass": true
+ }
+]

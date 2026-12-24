@@ -1,0 +1,61 @@
+{
+ "name": "smoke",
+ "data_dir": "data/smoke",
+ "rows_dir": "results_smoke/rows",
+ "units_dir": "scratch/units_smoke",
+ "out_dir": "results_smoke",
+ "corpora": [
+  "wikitext"
+ ],
+ "reps": {
+  "wikitext": [
+   0
+  ]
+ },
+ "grid": [
+  60,
+  100,
+  220,
+  500
+ ],
+ "fixed_sizes": [
+  60,
+  100,
+  220,
+  500
+ ],
+ "cells": [
+  [
+   1,
+   1500
+  ],
+  [
+   2,
+   1500
+  ],
+  [
+   2,
+   4000
+  ],
+  [
+   3,
+   12000
+  ]
+ ],
+ "budgets": [
+  1500,
+  4000,
+  12000
+ ],
+ "encodings": [
+  "optional",
+  "separate",
+  "fused"
+ ],
+ "tokenizers": [
+  "bpe",
+  "unigram"
+ ],
+ "char_orders": 8,
+ "workers": 2
+}

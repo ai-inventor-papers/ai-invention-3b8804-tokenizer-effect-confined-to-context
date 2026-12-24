@@ -1,0 +1,51 @@
+{
+ "pass": true,
+ "max_abs_diff": 5.8783093948022724e-09,
+ "tolerance": 0.0001,
+ "comparisons": [
+  {
+   "corpus": "wikitext",
+   "order": 2,
+   "B": 20000,
+   "contrast": "G_optional",
+   "n_reps": 5,
+   "audit": -0.04865489444424753,
+   "analysis": -0.048654890323570045,
+   "abs_diff": 4.120677486729729e-09,
+   "n_reps_match": true
+  },
+  {
+   "corpus": "wikitext",
+   "order": 2,
+   "B": 20000,
+   "contrast": "dG_separate",
+   "n_reps": 5,
+   "audit": 0.35595564148989495,
+   "analysis": 0.35595564736820434,
+   "abs_diff": 5.8783093948022724e-09,
+   "n_reps_match": true
+  },
+  {
+   "corpus": "gutenberg",
+   "order": 2,
+   "B": 20000,
+   "contrast": "G_optional",
+   "n_reps": 5,
+   "audit": -0.012466159188996429,
+   "analysis": -0.012466154599338353,
+   "abs_diff": 4.589658075468406e-09,
+   "n_reps_match": true
+  },
+  {
+   "corpus": "gutenberg",
+   "order": 2,
+   "B": 20000,
+   "contrast": "dG_separate",
+   "n_reps": 5,
+   "audit": 0.24528678639733953,
+   "analysis": 0.24528678263523673,
+   "abs_diff": 3.762102795956679e-09,
+   "n_reps_match": true
+  }
+ ]
+}

@@ -1,0 +1,685 @@
+{
+  "metadata": {
+    "method_name": "BPE vs unigram tokenizers for n-gram models of isolated words, three end-of-word encodings",
+    "parameters": {
+      "name": "full",
+      "data_dir": "data",
+      "rows_dir": "results/rows",
+      "units_dir": "scratch/units",
+      "out_dir": "results",
+      "corpora": [
+        "wikitext",
+        "gutenberg"
+      ],
+      "reps": {
+        "wikitext": [
+          0,
+          1,
+          2
+        ],
+        "gutenberg": [
+          0,
+          1,
+          2
+        ]
+      },
+      "grid": [
+        150,
+        220,
+        269
+      ],
+      "fixed_sizes": [
+        150,
+        220,
+        269
+      ],
+      "cells": [
+        [
+          1,
+          20000
+        ],
+        [
+          2,
+          20000
+        ],
+        [
+          2,
+          50000
+        ]
+      ],
+      "budgets": [
+        20000,
+        50000,
+        150000
+      ],
+      "encodings": [
+        "optional",
+        "separate",
+        "fused"
+      ],
+      "tokenizers": [
+        "bpe",
+        "unigram"
+      ],
+      "char_orders": 8,
+      "workers": 2
+    },
+    "grid_per_corpus": {
+      "wikitext": [
+        150,
+        220,
+        269
+      ],
+      "gutenberg": [
+        150,
+        220,
+        269
+      ]
+    },
+    "complete_replicates": {
+      "wikitext": [
+        0,
+        1,
+        2
+      ],
+      "gutenberg": [
+        0,
+        1,
+        2
+      ]
+    },
+    "contrasts_summary": [
+      {
+        "corpus": "wikitext",
+        "order": 1,
+        "B": 20000,
+        "smoother": "KN",
+        "contrast": "G_optional",
+        "n_reps": 5,
+        "mean": -0.7888108537107709,
+        "lo95": -0.8259604028380394,
+        "hi95": -0.7516613045835023,
+        "boot_lo": -0.8027456319270085,
+        "boot_hi": -0.7750388036693454,
+        "p_holm": null,
+        "survives_holm": null,
+        "verdict": "BPE better",
+        "corpus_verdict": "",
+        "interp_err": 0.040184310266750956,
+        "verdict_before_interp_rule": null
+      },
+      {
+        "corpus": "wikitext",
+        "order": 1,
+        "B": 20000,
+        "smoother": "KN",
+        "contrast": "G_separate",
+        "n_reps": 5,
+        "mean": -0.7016118512109035,
+        "lo95": -0.7245733735213641,
+        "hi95": -0.678650328900443,
+        "boot_lo": -0.7171601848470536,
+        "boot_hi": -0.6877504360943134,
+        "p_holm": null,
+        "survives_holm": null,
+        "verdict": "BPE better",
+        "corpus_verdict": "",
+        "interp_err": 0.040184310266750956,
+        "verdict_before_interp_rule": null
+      },
+      {
+        "corpus": "wikitext",
+        "order": 1,
+        "B": 20000,
+        "smoother": "KN",
+        "contrast": "G_fused",
+        "n_reps": 5,
+        "mean": -1.2135331681663442,
+        "lo95": -1.2854236344227108,
+        "hi95": -1.1416427019099775,
+        "boot_lo": -1.230606195808247,
+        "boot_hi": -1.1963918699042064,
+        "p_holm": null,
+        "survives_holm": null,
+        "verdict": "BPE better",
+        "corpus_verdict": "",
+        "interp_err": 0.040184310266750956,
+        "verdict_before_interp_rule": null
+      }
+    ],
+    "prediction_outcomes": [
+      {
+        "prediction": "P1",
+        "clause": "G_optional < 0",
+        "corpus": "wikitext",
+        "order": 2,
+        "B": 20000,
+        "smoother": "KN",
+        "primary": true,
+        "observed": -0.048654890323570045,
+        "lo95": -0.10352238393846469,
+        "hi95": 0.0062126032913245935,
+        "boot_lo": -0.055127670581613844,
+        "boot_hi": -0.04197369508275882,
+        "n_reps": 5,
+        "result": "pass"
+      },
+      {
+        "prediction": "P1",
+        "clause": "G_optional <= 0",
+        "corpus": "gutenberg",
+        "order": 2,
+        "B": 20000,
+        "smoother": "KN",
+        "primary": true,
+        "observed": -0.012466154599338353,
+        "lo95": -0.07358114413005867,
+        "hi95": 0.04864883493138196,
+        "boot_lo": -0.01756539149346338,
+        "boot_hi": -0.00728686814390346,
+        "n_reps": 5,
+        "result": "pass"
+      },
+      {
+        "prediction": "P1",
+        "clause": "G_optional > 0",
+        "corpus": "wikitext",
+        "order": 2,
+        "B": 50000,
+        "smoother": "KN",
+        "primary": true,
+        "observed": 0.14149575759696412,
+        "lo95": 0.08713815870811631,
+        "hi95": 0.19585335648581192,
+        "boot_lo": 0.134640046011024,
+        "boot_hi": 0.1481541208948626,
+        "n_reps": 5,
+        "result": "pass"
+      }
+    ],
+    "code_check": {
+      "cells": [
+        {
+          "tokenizer": "bpe",
+          "order": 1,
+          "ce": 17.559973197919252,
+          "expected": 17.559973,
+          "diff": 1.9791925254253329e-07,
+          "S": 1000,
+          "expected_S": 1000,
+          "pass": true
+        },
+        {
+          "tokenizer": "bpe",
+          "order": 2,
+          "ce": 13.424113171644818,
+          "expected": 13.424113,
+          "diff": 1.7164481747045102e-07,
+          "S": 53443,
+          "expected_S": 53443,
+          "pass": true
+        },
+        {
+          "tokenizer": "bpe",
+          "order": 3,
+          "ce": 11.630797507121361,
+          "expected": 11.630798,
+          "diff": -4.928786392355278e-07,
+          "S": 216733,
+          "expected_S": 216733,
+          "pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    "data_train_sha256": {
+      "wikitext": {
+        "rep0": "0c2715d8b8e871f7c8f81b6ca820a59813b2db0b0e59615fef5bd18c3fcde944",
+        "rep1": "f350776c710e215ccc502c7aaa006f7d4018a22fa3d51e8a17dfd9b179a471f3",
+        "rep2": "7ad1605bea3593ceeac6700e415b123554f6cf499ae595ee4a4569852dccd70d",
+        "rep3": "629d21f30544a3a1e49f32c2eb865174d54cf5b4e90023e4effbde2ae6a7991f",
+        "rep4": "eeb0be90dfe731c4d1d203a180296789bbaf3dfb111dfb09ab953fadc76b7201"
+      },
+      "gutenberg": {
+        "rep0": "6526445704fdf5a17e1d8a3f0c99f152ec095fe93d4ca0e76099841aa7691a76",
+        "rep1": "e23f5b3aaf993f3a8297b3646d14f9d1ae3f5149491619c77a1a6dd6171b25db",
+        "rep2": "3ed856d8b90e2896617911ed08ac005db04eb37e1aabd58346f222b16e9096c1",
+        "rep3": "8f8a290e3382a65c3da0a55eadda55222a6b00ad34c41ce5a297fb7feb83760b",
+        "rep4": "1c1c9849cd4c3e690a3069605bdb615dcd1d55568b73da8825a5b3250112a922"
+      }
+    },
+    "predictions_frozen_sha256": "a750f791ae916f8266b6916c7f9dd95dbf9c514c284d77c0a8c425346a5738cd",
+    "checks": [
+      {
+        "name": "data_wikitext_articles",
+        "value": 29443,
+        "limit": 29443,
+        "note": "",
+        "pass": true
+      },
+      {
+        "name": "data_wikitext_words",
+        "value": 83681267,
+        "limit": 83681267,
+        "note": "",
+        "pass": true
+      },
+      {
+        "name": "data_wikitext_non_pilot_articles",
+        "value": 23034,
+        "limit": 23034,
+        "note": "",
+        "pass": true
+      }
+    ],
+    "reversals": [],
+    "kn_wb_disagreements": [
+      {
+        "corpus": "gutenberg",
+        "order": 3,
+        "B": 200000,
+        "contrast": "G_separate",
+        "kind": "verdict",
+        "KN": "BPE better",
+        "WB": "undecided"
+      },
+      {
+        "corpus": "wikitext",
+        "order": 3,
+        "B": 150000,
+        "contrast": "G_fused",
+        "kind": "verdict",
+        "KN": "BPE better",
+        "WB": "undecided"
+      }
+    ],
+    "midpoint_checks": {
+      "wikitext": {
+        "corpus": "wikitext",
+        "rep": 0,
+        "checks": [
+          {
+            "order": 1,
+            "B": 20000,
+            "encoding": "optional",
+            "condition": "bpe",
+            "V_lo": 20000,
+            "V_hi": 24000,
+            "V_mid": 21909,
+            "S_mid": 21493,
+            "ce_dev_direct": 12.438790657419414,
+            "ce_dev_interp": 12.443517379124,
+            "d_dev": -0.004726721704585657,
+            "d_test": -0.00252162389192101,
+            "within_0.01": true
+          },
+          {
+            "order": 2,
+            "B": 20000,
+            "encoding": "optional",
+            "condition": "bpe",
+            "V_lo": 269,
+            "V_hi": 330,
+            "V_mid": 298,
+            "S_mid": 20990,
+            "ce_dev_direct": 15.359788295639857,
+            "ce_dev_interp": 15.352202485783582,
+            "d_dev": 0.007585809856275105,
+            "d_test": 0.00846995715169463,
+            "within_0.01": true
+          },
+          {
+            "order": 2,
+            "B": 50000,
+            "encoding": "optional",
+            "condition": "bpe",
+            "V_lo": 866,
+            "V_hi": 1000,
+            "V_mid": 931,
+            "S_mid": 51332,
+            "ce_dev_direct": 13.61921514263306,
+            "ce_dev_interp": 13.620766217888338,
+            "d_dev": -0.0015510752552785334,
+            "d_test": -0.002864268116065105,
+            "within_0.01": true
+          }
+        ],
+        "max_abs_d_dev": 0.0557616174653468,
+        "added_V": [
+          298,
+          366,
+          14832
+        ],
+        "extra_fixed_V": []
+      },
+      "gutenberg": {
+        "corpus": "gutenberg",
+        "rep": 0,
+        "checks": [
+          {
+            "order": 1,
+            "B": 20000,
+            "encoding": "optional",
+            "condition": "bpe",
+            "V_lo": 20000,
+            "V_hi": 24000,
+            "V_mid": 21909,
+            "S_mid": 21487,
+            "ce_dev_direct": 11.125577078054862,
+            "ce_dev_interp": 11.13081443630523,
+            "d_dev": -0.005237358250367308,
+            "d_test": -0.0023387563791086308,
+            "within_0.01": true
+          },
+          {
+            "order": 2,
+            "B": 20000,
+            "encoding": "optional",
+            "condition": "bpe",
+            "V_lo": 330,
+            "V_hi": 406,
+            "V_mid": 366,
+            "S_mid": 19860,
+            "ce_dev_direct": 13.160093200932849,
+            "ce_dev_interp": 13.161236441343323,
+            "d_dev": -0.001143240410474533,
+            "d_test": -0.0011189854585467174,
+            "within_0.01": true
+          },
+          {
+            "order": 2,
+            "B": 50000,
+            "encoding": "optional",
+            "condition": "bpe",
+            "V_lo": 1225,
+            "V_hi": 1500,
+            "V_mid": 1356,
+            "S_mid": 48690,
+            "ce_dev_direct": 11.691075063877479,
+            "ce_dev_interp": 11.696169330758199,
+            "d_dev": -0.0050942668807199,
+            "d_test": -0.0023114367804843994,
+            "within_0.01": true
+          }
+        ],
+        "max_abs_d_dev": 0.03381613928511307,
+        "added_V": [
+          451,
+          2694,
+          14832
+        ],
+        "extra_fixed_V": []
+      }
+    },
+    "residual_interpolation": {
+      "wikitext": {
+        "checks": [
+          {
+            "order": 1,
+            "B": 20000,
+            "encoding": "optional",
+            "condition": "unigram",
+            "V_lo": 14832,
+            "V_hi": 20000,
+            "V_mid": 17223,
+            "first_round_d_dev": -0.02590884774945934,
+            "d_dev": -0.00899411999689903,
+            "d_test": -0.010076099421565843
+          },
+          {
+            "order": 2,
+            "B": 20000,
+            "encoding": "optional",
+            "condition": "unigram",
+            "V_lo": 269,
+            "V_hi": 298,
+            "V_mid": 283,
+            "first_round_d_dev": -0.0557616174653468,
+            "d_dev": 0.040184310266750956,
+            "d_test": 0.040798064545867874
+          },
+          {
+            "order": 2,
+            "B": 20000,
+            "encoding": "separate",
+            "condition": "unigram",
+            "V_lo": 366,
+            "V_hi": 406,
+            "V_mid": 385,
+            "first_round_d_dev": 0.024700148929955645,
+            "d_dev": 0.02253077454747121,
+            "d_test": 0.020914710645779877
+          }
+        ],
+        "max_abs_d_dev_refined": 0.040184310266750956,
+        "max_abs_d_test_refined": 0.040798064545867874,
+        "max_abs_d_dev_overall": 0.040184310266750956
+      },
+      "gutenberg": {
+        "checks": [
+          {
+            "order": 2,
+            "B": 20000,
+            "encoding": "optional",
+            "condition": "unigram",
+            "V_lo": 406,
+            "V_hi": 451,
+            "V_mid": 428,
+            "first_round_d_dev": 0.01492015489562526,
+            "d_dev": 0.02855855956279285,
+            "d_test": 0.030064810405956877
+          },
+          {
+            "order": 1,
+            "B": 20000,
+            "encoding": "separate",
+            "condition": "unigram",
+            "V_lo": 14832,
+            "V_hi": 20000,
+            "V_mid": 17223,
+            "first_round_d_dev": -0.010133105927545571,
+            "d_dev": -0.0014242759241707148,
+            "d_test": -0.000862480434239643
+          },
+          {
+            "order": 2,
+            "B": 50000,
+            "encoding": "separate",
+            "condition": "unigram",
+            "V_lo": 2694,
+            "V_hi": 3300,
+            "V_mid": 2982,
+            "first_round_d_dev": -0.03381613928511307,
+            "d_dev": -0.0040423476538258285,
+            "d_test": -0.0012595636503345276
+          }
+        ],
+        "max_abs_d_dev_refined": 0.02855855956279285,
+        "max_abs_d_test_refined": 0.030064810405956877,
+        "max_abs_d_dev_overall": 0.02855855956279285
+      }
+    },
+    "correlation_disagreements": [
+      {
+        "corpus": "wikitext",
+        "order": 1,
+        "B": 20000,
+        "smoother": "KN",
+        "encoding": "optional",
+        "condition": "unigram",
+        "measure": "pearson_unseen",
+        "ce_favours": "bpe",
+        "correlation_favours": "unigram"
+      },
+      {
+        "corpus": "wikitext",
+        "order": 1,
+        "B": 20000,
+        "smoother": "KN",
+        "encoding": "separate",
+        "condition": "unigram",
+        "measure": "pearson_unseen",
+        "ce_favours": "bpe",
+        "correlation_favours": "unigram"
+      },
+      {
+        "corpus": "wikitext",
+        "order": 1,
+        "B": 20000,
+        "smoother": "KN",
+        "encoding": "separate",
+        "condition": "unigram",
+        "measure": "spearman_unseen",
+        "ce_favours": "bpe",
+        "correlation_favours": "unigram"
+      }
+    ],
+    "interpolation_error_by_corpus": {
+      "wikitext": 0.040184310266750956,
+      "gutenberg": 0.02855855956279285
+    },
+    "deviations": [
+      "Midpoint interpolation check failed on WikiText: largest error 0.056 bits before adding midpoint vocabulary sizes, 0.0402 bits after one round (limit was 0.01 bits). G values smaller than this error a...",
+      "Midpoint interpolation check failed on Gutenberg: largest error 0.034 bits before adding midpoint vocabulary sizes, 0.0286 bits after one round (limit was 0.01 bits). G values smaller than this error ...",
+      "Stored n-grams did not increase with vocabulary size in 32 of 5,472 neighbouring pairs of trained vocabulary sizes (order 3 only, vocabulary sizes from 20,000, largest drop 0.64%). Interpolation uses ..."
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "Salesforce/wikitext (wikitext-103-raw-v1, reserved articles)",
+      "examples": [
+        {
+          "input": "corpus=wikitext|rep=0|encoding=char27|condition=char|V=27|order=1|smoother=KN",
+          "output": "24.174255",
+          "predict_char": "24.174255",
+          "metadata_ce_dev": 24.31735203713488,
+          "metadata_ce_seen": 23.885122034418256,
+          "metadata_ce_unseen": 36.380029307610165,
+          "metadata_S": 27,
+          "metadata_V_actual": 27,
+          "metadata_lone_share": 1.0,
+          "metadata_single_piece_share": 0.0,
+          "metadata_pieces_per_word": 5.863670717863572,
+          "metadata_pearson": {
+            "seen": 0.22578219696212232,
+            "unseen": 0.10316578662792701
+          },
+          "metadata_spearman": {
+            "seen": 0.1857251814980897,
+            "unseen": 0.0995113790264498
+          }
+        },
+        {
+          "input": "corpus=wikitext|rep=0|encoding=char27|condition=char|V=27|order=1|smoother=WB",
+          "output": "24.174255",
+          "predict_char": "24.174255",
+          "metadata_ce_dev": 24.3173520107733,
+          "metadata_ce_seen": 23.88512214701239,
+          "metadata_ce_unseen": 36.380025026163324,
+          "metadata_S": 27,
+          "metadata_V_actual": 27,
+          "metadata_lone_share": 1.0,
+          "metadata_single_piece_share": 0.0,
+          "metadata_pieces_per_word": 5.863670717863572,
+          "metadata_pearson": {
+            "seen": 0.22578217513969392,
+            "unseen": 0.10316580902663702
+          },
+          "metadata_spearman": {
+            "seen": 0.18572500472990772,
+            "unseen": 0.09951137987842615
+          }
+        },
+        {
+          "input": "corpus=wikitext|rep=0|encoding=char27|condition=char|V=27|order=2|smoother=KN",
+          "output": "20.037500",
+          "predict_char": "20.037500",
+          "metadata_ce_dev": 20.165654589809517,
+          "metadata_ce_seen": 19.697814660681065,
+          "metadata_ce_unseen": 34.37734864795446,
+          "metadata_S": 749,
+          "metadata_V_actual": 27,
+          "metadata_lone_share": 1.0,
+          "metadata_single_piece_share": 0.0,
+          "metadata_pieces_per_word": 5.863670717863572,
+          "metadata_pearson": {
+            "seen": 0.2599710408027961,
+            "unseen": 0.10536533707269811
+          },
+          "metadata_spearman": {
+            "seen": 0.2166164665778805,
+            "unseen": 0.09307267096524714
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "sedthh/gutenberg_english (reserved and new books)",
+      "examples": [
+        {
+          "input": "corpus=gutenberg|rep=0|encoding=char27|condition=char|V=27|order=1|smoother=KN",
+          "output": "21.865140",
+          "predict_char": "21.865140",
+          "metadata_ce_dev": 21.971959876228894,
+          "metadata_ce_seen": 21.638705357499678,
+          "metadata_ce_unseen": 37.38302638641236,
+          "metadata_S": 27,
+          "metadata_V_actual": 27,
+          "metadata_lone_share": 1.0,
+          "metadata_single_piece_share": 0.0,
+          "metadata_pieces_per_word": 5.353486,
+          "metadata_pearson": {
+            "seen": 0.3189065823251661,
+            "unseen": 0.010854044819852615
+          },
+          "metadata_spearman": {
+            "seen": 0.26568742407628293,
+            "unseen": -0.029369677381668513
+          }
+        },
+        {
+          "input": "corpus=gutenberg|rep=0|encoding=char27|condition=char|V=27|order=1|smoother=WB",
+          "output": "21.865140",
+          "predict_char": "21.865140",
+          "metadata_ce_dev": 21.97195985839599,
+          "metadata_ce_seen": 21.638705468808,
+          "metadata_ce_unseen": 37.38302045689843,
+          "metadata_S": 27,
+          "metadata_V_actual": 27,
+          "metadata_lone_share": 1.0,
+          "metadata_single_piece_share": 0.0,
+          "metadata_pieces_per_word": 5.353486,
+          "metadata_pearson": {
+            "seen": 0.3189065740351859,
+            "unseen": 0.010854260013635647
+          },
+          "metadata_spearman": {
+            "seen": 0.2656877676180746,
+            "unseen": -0.029369677381668513
+          }
+        },
+        {
+          "input": "corpus=gutenberg|rep=0|encoding=char27|condition=char|V=27|order=2|smoother=KN",
+          "output": "17.792153",
+          "predict_char": "17.792153",
+          "metadata_ce_dev": 17.896763951953,
+          "metadata_ce_seen": 17.546341990365875,
+          "metadata_ce_unseen": 34.6379099720719,
+          "metadata_S": 701,
+          "metadata_V_actual": 27,
+          "metadata_lone_share": 1.0,
+          "metadata_single_piece_share": 0.0,
+          "metadata_pieces_per_word": 5.353486,
+          "metadata_pearson": {
+            "seen": 0.33671037107919066,
+            "unseen": 0.03302427078391578
+          },
+          "metadata_spearman": {
+            "seen": 0.28149194848952225,
+            "unseen": -0.00562178353860015
+          }
+        }
+      ]
+    }
+  ]
+}

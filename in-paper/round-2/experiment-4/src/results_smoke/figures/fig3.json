@@ -1,0 +1,96 @@
+{
+ "type": "panel",
+ "title": "Cross-entropy against model size (order 2, optional encoding)",
+ "ncols": 1,
+ "aspect": "16:9",
+ "panels": [
+  {
+   "type": "line",
+   "title": "WikiText",
+   "xlabel": "Stored n-grams",
+   "ylabel": "Test cross-entropy (bits/word)",
+   "logx": true,
+   "series": [
+    {
+     "label": "BPE",
+     "x": [
+      1887.0,
+      2652.0,
+      3838.0,
+      5567.0,
+      7555.0,
+      11999.0
+     ],
+     "values": [
+      18.21038,
+      17.79858,
+      17.25824,
+      16.6511,
+      16.07994,
+      14.90462
+     ]
+    },
+    {
+     "label": "Unigram",
+     "x": [
+      2021.0,
+      2779.0,
+      3643.0,
+      4945.0,
+      6238.0,
+      10102.0
+     ],
+     "values": [
+      18.13512,
+      17.78547,
+      17.36808,
+      16.82543,
+      16.2508,
+      15.13912
+     ]
+    },
+    {
+     "label": "Unigram, longest match",
+     "x": [
+      2019.0,
+      2790.0,
+      3649.0,
+      4948.0,
+      6227.0,
+      9917.0
+     ],
+     "values": [
+      18.16175,
+      17.85663,
+      17.43793,
+      16.89676,
+      16.31514,
+      15.17339
+     ]
+    },
+    {
+     "label": "Word list + char (WB)",
+     "x": [
+      6017.0,
+      12000.0
+     ],
+     "values": [
+      17.26182,
+      13.807
+     ]
+    },
+    {
+     "label": "Character (a-z)",
+     "x": [
+      6017.0,
+      24548.0
+     ],
+     "values": [
+      17.21959,
+      14.68149
+     ]
+    }
+   ]
+  }
+ ]
+}

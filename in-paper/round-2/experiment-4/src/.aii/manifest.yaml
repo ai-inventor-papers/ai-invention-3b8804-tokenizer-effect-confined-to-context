@@ -1,0 +1,17 @@
+entries:
+  - path: .venv/
+    delete: regenerable
+    source: "uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python -r pyproject.toml"
+  - path: scratch/
+    delete: regenerable
+    source: ".venv/bin/python restore_grid.py"
+  - path: __pycache__/
+    delete: regenerable
+    source: ".venv/bin/python method.py --config configs/full.json"
+  - path: results/per_word/
+    keep: per-test-word log-probabilities behind the reported contrasts
+upload_ignore_regexes:
+  - '^scratch/'
+  - '^\.venv/'
+  - '(^|/)__pycache__/'
+  - '^\.repl_agent\.ptylog$'

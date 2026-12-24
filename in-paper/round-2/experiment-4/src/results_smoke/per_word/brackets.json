@@ -1,0 +1,134 @@
+[
+ {
+  "corpus": "wikitext",
+  "rep": 0,
+  "order": 2,
+  "B": 1500,
+  "encoding": "fused",
+  "condition": "bpe",
+  "col_lo": "fused|bpe|60|2",
+  "col_hi": "fused|bpe|77|2",
+  "a": 0.14682844727731434
+ },
+ {
+  "corpus": "wikitext",
+  "rep": 0,
+  "order": 2,
+  "B": 1500,
+  "encoding": "fused",
+  "condition": "unigram",
+  "col_lo": "fused|unigram|60|2",
+  "col_hi": "fused|unigram|77|2",
+  "a": 0.29103148767478
+ },
+ {
+  "corpus": "wikitext",
+  "rep": 0,
+  "order": 2,
+  "B": 4000,
+  "encoding": "optional",
+  "condition": "bpe",
+  "col_lo": "optional|bpe|100|2",
+  "col_hi": "optional|bpe|148|2",
+  "a": 0.11116541417739047
+ },
+ {
+  "corpus": "wikitext",
+  "rep": 0,
+  "order": 2,
+  "B": 4000,
+  "encoding": "optional",
+  "condition": "unigram",
+  "col_lo": "optional|unigram|100|2",
+  "col_hi": "optional|unigram|148|2",
+  "a": 0.3059430319245967
+ },
+ {
+  "corpus": "wikitext",
+  "rep": 0,
+  "order": 2,
+  "B": 4000,
+  "encoding": "separate",
+  "condition": "bpe",
+  "col_lo": "separate|bpe|77|2",
+  "col_hi": "separate|bpe|100|2",
+  "a": 0.7262124632958697
+ },
+ {
+  "corpus": "wikitext",
+  "rep": 0,
+  "order": 2,
+  "B": 4000,
+  "encoding": "separate",
+  "condition": "unigram",
+  "col_lo": "separate|unigram|100|2",
+  "col_hi": "separate|unigram|148|2",
+  "a": 0.8207319672483852
+ },
+ {
+  "corpus": "wikitext",
+  "rep": 0,
+  "order": 2,
+  "B": 4000,
+  "encoding": "fused",
+  "condition": "bpe",
+  "col_lo": "fused|bpe|100|2",
+  "col_hi": "fused|bpe|148|2",
+  "a": 0.3839775901343627
+ },
+ {
+  "corpus": "wikitext",
+  "rep": 0,
+  "order": 2,
+  "B": 4000,
+  "encoding": "fused",
+  "condition": "unigram",
+  "col_lo": "fused|unigram|100|2",
+  "col_hi": "fused|unigram|148|2",
+  "a": 0.5738342554464689
+ },
+ {
+  "corpus": "wikitext",
+  "rep": 0,
+  "order": 2,
+  "B": 4000,
+  "encoding": "optional",
+  "condition": "unigram_nolone",
+  "col_lo": "optional|unigram_nolone|100|2",
+  "col_hi": "optional|unigram_nolone|148|2",
+  "a": 0.33898984276629457
+ },
+ {
+  "corpus": "wikitext",
+  "rep": 0,
+  "order": 2,
+  "B": 4000,
+  "encoding": "optional",
+  "condition": "unigram_longest",
+  "col_lo": "optional|unigram_longest|100|2",
+  "col_hi": "optional|unigram_longest|148|2",
+  "a": 0.3015831414720617
+ },
+ {
+  "corpus": "wikitext",
+  "rep": 0,
+  "order": 3,
+  "B": 12000,
+  "encoding": "fused",
+  "condition": "bpe",
+  "col_lo": "fused|bpe|60|3",
+  "col_hi": "fused|bpe|77|3",
+  "a": 0.2793231860074381
+ },
+ {
+  "corpus": "wikitext",
+  "rep": 0,
+  "order": 3,
+  "B": 12000,
+  "encoding": "fused",
+  "condition": "unigram",
+  "col_lo": "fused|unigram|60|3",
+  "col_hi": "fused|unigram|77|3",
+  "a": 0.4936359547855574
+ }
+]

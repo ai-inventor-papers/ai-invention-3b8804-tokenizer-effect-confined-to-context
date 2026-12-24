@@ -1,0 +1,65 @@
+{
+ "cells": [
+  {
+   "tokenizer": "bpe",
+   "order": 1,
+   "ce": 17.559973197919252,
+   "expected": 17.559973,
+   "diff": 1.9791925254253329e-07,
+   "S": 1000,
+   "expected_S": 1000,
+   "pass": true
+  },
+  {
+   "tokenizer": "bpe",
+   "order": 2,
+   "ce": 13.424113171644818,
+   "expected": 13.424113,
+   "diff": 1.7164481747045102e-07,
+   "S": 53443,
+   "expected_S": 53443,
+   "pass": true
+  },
+  {
+   "tokenizer": "bpe",
+   "order": 3,
+   "ce": 11.630797507121361,
+   "expected": 11.630798,
+   "diff": -4.928786392355278e-07,
+   "S": 216733,
+   "expected_S": 216733,
+   "pass": true
+  },
+  {
+   "tokenizer": "unigram",
+   "order": 1,
+   "ce": 16.873137465431316,
+   "expected": 16.873137,
+   "diff": 4.654313165985968e-07,
+   "S": 1000,
+   "expected_S": 1000,
+   "pass": true
+  },
+  {
+   "tokenizer": "unigram",
+   "order": 2,
+   "ce": 13.511086109315745,
+   "expected": 13.511086,
+   "diff": 1.0931574401240596e-07,
+   "S": 47744,
+   "expected_S": 47744,
+   "pass": true
+  },
+  {
+   "tokenizer": "unigram",
+   "order": 3,
+   "ce": 11.70806113667357,
+   "expected": 11.708061,
+   "diff": 1.366735684626974e-07,
+   "S": 210046,
+   "expected_S": 210046,
+   "pass": true
+  }
+ ],
+ "all_pass": true
+}

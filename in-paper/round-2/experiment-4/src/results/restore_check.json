@@ -1,0 +1,25 @@
+{
+ "n_restored": 362,
+ "n_restored_identical": 362,
+ "n_restored_differing": 0,
+ "differing_uids": [],
+ "max_abs_diff_ce_test": 0.0,
+ "n_new": 524,
+ "failed_uids": [],
+ "groups_done": [
+  "gutenberg_r1_bracket",
+  "gutenberg_r2_bracket",
+  "gutenberg_r3_bracket",
+  "gutenberg_r4_bracket",
+  "gutenberg_r0_restore",
+  "wikitext_r0_restore",
+  "wikitext_r1_restore",
+  "wikitext_r2_restore",
+  "wikitext_r3_restore",
+  "wikitext_r4_restore",
+  "gutenberg_r1_grid",
+  "gutenberg_r2_grid",
+  "gutenberg_r3_grid",
+  "gutenberg_r4_grid"
+ ]
+}

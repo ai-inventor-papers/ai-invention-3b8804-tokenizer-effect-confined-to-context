@@ -1,0 +1,29 @@
+{
+ "pass": true,
+ "max_abs_diff": 1.920071923677824e-08,
+ "tolerance": 0.0001,
+ "comparisons": [
+  {
+   "corpus": "wikitext",
+   "order": 2,
+   "B": 4000,
+   "contrast": "G_optional",
+   "n_reps": 1,
+   "audit": -0.01131439332697326,
+   "analysis": -0.011314407512220015,
+   "abs_diff": 1.418524675500521e-08,
+   "n_reps_match": true
+  },
+  {
+   "corpus": "wikitext",
+   "order": 2,
+   "B": 4000,
+   "contrast": "dG_separate",
+   "n_reps": 1,
+   "audit": 0.24635302120939429,
+   "analysis": 0.24635304041011352,
+   "abs_diff": 1.920071923677824e-08,
+   "n_reps_match": true
+  }
+ ]
+}

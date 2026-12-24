@@ -1,0 +1,43 @@
+{
+ "type": "panel",
+ "title": "Gap CE(BPE) - CE(unigram), Kneser-Ney, 95% t interval",
+ "ncols": 1,
+ "aspect": "4:3",
+ "panels": [
+  {
+   "type": "forest",
+   "null_line": 0.0,
+   "title": "WikiText, 1 replicates",
+   "xlabel": "G (bits/word)",
+   "categories": [
+    "order 2, 1.5k fused",
+    "order 2, 4k optional",
+    "order 2, 4k separate",
+    "order 2, 4k fused",
+    "order 3, 12k fused"
+   ],
+   "series": [
+    {
+     "values": [
+      0.1291,
+      -0.01131,
+      0.23504,
+      0.04678,
+      0.00387
+     ],
+     "errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "xlim": [
+    -0.026,
+    0.25
+   ]
+  }
+ ]
+}

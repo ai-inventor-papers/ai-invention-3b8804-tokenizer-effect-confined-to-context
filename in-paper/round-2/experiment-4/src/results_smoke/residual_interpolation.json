@@ -1,0 +1,141 @@
+{
+ "wikitext": {
+  "checks": [
+   {
+    "order": 2,
+    "B": 4000,
+    "encoding": "optional",
+    "condition": "bpe",
+    "V_lo": 100,
+    "V_hi": 148,
+    "V_mid": 122,
+    "first_round_d_dev": 0.03694157610691917,
+    "d_dev": 0.06419662812859528,
+    "d_test": 0.06433662807581797
+   },
+   {
+    "order": 2,
+    "B": 4000,
+    "encoding": "optional",
+    "condition": "unigram",
+    "V_lo": 100,
+    "V_hi": 148,
+    "V_mid": 122,
+    "first_round_d_dev": 0.08731886481808004,
+    "d_dev": 0.018735505479323677,
+    "d_test": 0.014491285550445099
+   },
+   {
+    "order": 2,
+    "B": 4000,
+    "encoding": "separate",
+    "condition": "bpe",
+    "V_lo": 77,
+    "V_hi": 100,
+    "V_mid": 88,
+    "first_round_d_dev": 0.022038610468513298,
+    "d_dev": 0.015938880140577538,
+    "d_test": 0.018289143348948045
+   },
+   {
+    "order": 2,
+    "B": 4000,
+    "encoding": "separate",
+    "condition": "unigram",
+    "V_lo": 100,
+    "V_hi": 148,
+    "V_mid": 122,
+    "first_round_d_dev": 0.029818732607544973,
+    "d_dev": -0.03843657430087788,
+    "d_test": -0.04238160324514695
+   },
+   {
+    "order": 2,
+    "B": 1500,
+    "encoding": "fused",
+    "condition": "bpe",
+    "V_lo": 60,
+    "V_hi": 77,
+    "V_mid": 68,
+    "first_round_d_dev": -0.12780506202551223,
+    "d_dev": -0.049917986514628865,
+    "d_test": -0.043287706487678435
+   },
+   {
+    "order": 2,
+    "B": 4000,
+    "encoding": "fused",
+    "condition": "bpe",
+    "V_lo": 100,
+    "V_hi": 148,
+    "V_mid": 122,
+    "first_round_d_dev": 0.0993514887265654,
+    "d_dev": 0.04201764139409647,
+    "d_test": 0.049249513835938785
+   },
+   {
+    "order": 3,
+    "B": 12000,
+    "encoding": "fused",
+    "condition": "bpe",
+    "V_lo": 60,
+    "V_hi": 77,
+    "V_mid": 68,
+    "first_round_d_dev": 0.07455074012488971,
+    "d_dev": 0.03964875660903999,
+    "d_test": 0.048046434406263216
+   },
+   {
+    "order": 2,
+    "B": 4000,
+    "encoding": "fused",
+    "condition": "unigram",
+    "V_lo": 100,
+    "V_hi": 148,
+    "V_mid": 122,
+    "first_round_d_dev": 0.11081594184902599,
+    "d_dev": 0.07254440246912708,
+    "d_test": 0.07233982656046578
+   },
+   {
+    "order": 3,
+    "B": 12000,
+    "encoding": "fused",
+    "condition": "unigram",
+    "V_lo": 60,
+    "V_hi": 77,
+    "V_mid": 68,
+    "first_round_d_dev": 0.0588651056255447,
+    "d_dev": 0.001650697153060321,
+    "d_test": -0.003944704286167777
+   },
+   {
+    "order": 2,
+    "B": 4000,
+    "encoding": "optional",
+    "condition": "unigram_nolone",
+    "V_lo": 100,
+    "V_hi": 148,
+    "V_mid": 122,
+    "first_round_d_dev": 0.03454875883722153,
+    "d_dev": 0.03474576296529719,
+    "d_test": 0.029090932355849475
+   },
+   {
+    "order": 2,
+    "B": 4000,
+    "encoding": "optional",
+    "condition": "unigram_longest",
+    "V_lo": 100,
+    "V_hi": 148,
+    "V_mid": 122,
+    "first_round_d_dev": 0.09197249001910635,
+    "d_dev": 0.013450890387176173,
+    "d_test": 0.010738572038270888
+   }
+  ],
+  "max_abs_d_dev_refined": 0.07254440246912708,
+  "max_abs_d_test_refined": 0.07233982656046578,
+  "max_abs_d_dev_overall": 0.07254440246912708
+ }
+}

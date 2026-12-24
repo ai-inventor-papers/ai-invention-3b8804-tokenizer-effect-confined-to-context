@@ -1,0 +1,523 @@
+{
+ "assertions": [
+  {
+   "corpus": "wikitext",
+   "name": "articles",
+   "value": 29443,
+   "expected": 29443,
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "words",
+   "value": 83681267,
+   "expected": 83681267,
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "non_pilot_articles",
+   "value": 23034,
+   "expected": 23034,
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "round1_replicates",
+   "value": 5,
+   "expected": 5,
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "reserved_count",
+   "value": 11665,
+   "expected": 11665,
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "reserved_first10",
+   "value": [
+    1,
+    3,
+    4,
+    8,
+    13,
+    16,
+    19,
+    20,
+    22,
+    24
+   ],
+   "expected": [
+    1,
+    3,
+    4,
+    8,
+    13,
+    16,
+    19,
+    20,
+    22,
+    24
+   ],
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "reserved_last5",
+   "value": [
+    29430,
+    29433,
+    29434,
+    29438,
+    29442
+   ],
+   "expected": [
+    29430,
+    29433,
+    29434,
+    29438,
+    29442
+   ],
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "round1_rep0_train_articles_words_types",
+   "value": [
+    1743,
+    5003582,
+    107799
+   ],
+   "expected": [
+    1743,
+    5003582,
+    107799
+   ],
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "round1_rep0_train_sha256",
+   "value": "09680be70dca1c8830fce5119e009dc2ecb77a3e3e5c5f1434447c18a7a490cb",
+   "expected": "09680be70dca1c8830fce5119e009dc2ecb77a3e3e5c5f1434447c18a7a490cb",
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "round1_rep0_dev_articles_words_types",
+   "value": [
+    173,
+    502725,
+    30919
+   ],
+   "expected": [
+    173,
+    502725,
+    30919
+   ],
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "round1_rep0_test_articles_words_types",
+   "value": [
+    360,
+    1002101,
+    44426
+   ],
+   "expected": [
+    360,
+    1002101,
+    44426
+   ],
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "smoke_train_words",
+   "value": 100000,
+   "expected": 100000,
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "confirmation_replicates",
+   "value": 5,
+   "expected": 5,
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "confirmation_splits_disjoint_duplicate_ids",
+   "value": 0,
+   "expected": 0,
+   "pass": true
+  },
+  {
+   "corpus": "wikitext",
+   "name": "confirmation_overlap_with_pilot_or_round1",
+   "value": 0,
+   "expected": 0,
+   "pass": true
+  },
+  {
+   "corpus": "gutenberg",
+   "name": "pool_duplicate_text_ids",
+   "value": 0,
+   "expected": 0,
+   "pass": true
+  },
+  {
+   "corpus": "gutenberg",
+   "name": "pool_size",
+   "value": 3944,
+   "expected": 3944,
+   "pass": true
+  },
+  {
+   "corpus": "gutenberg",
+   "name": "round1_replicates",
+   "value": 5,
+   "expected": 5,
+   "pass": true
+  },
+  {
+   "corpus": "gutenberg",
+   "name": "reserved_count",
+   "value": 694,
+   "expected": 694,
+   "pass": true
+  },
+  {
+   "corpus": "gutenberg",
+   "name": "reserved_first10",
+   "value": [
+    18,
+    20,
+    46,
+    62,
+    72,
+    76,
+    81,
+    84,
+    85,
+    94
+   ],
+   "expected": [
+    18,
+    20,
+    46,
+    62,
+    72,
+    76,
+    81,
+    84,
+    85,
+    94
+   ],
+   "pass": true
+  },
+  {
+   "corpus": "gutenberg",
+   "name": "reserved_last5",
+   "value": [
+    9371,
+    9376,
+    9415,
+    9455,
+    9460
+   ],
+   "expected": [
+    9371,
+    9376,
+    9415,
+    9455,
+    9460
+   ],
+   "pass": true
+  },
+  {
+   "corpus": "gutenberg",
+   "name": "new_duplicate_text_ids",
+   "value": 0,
+   "expected": 0,
+   "pass": true
+  },
+  {
+   "corpus": "gutenberg",
+   "name": "confirmation_pool_size",
+   "value": 3343,
+   "expected": 3343,
+   "pass": true
+  },
+  {
+   "corpus": "gutenberg",
+   "name": "confirmation_replicates",
+   "value": 5,
+   "expected": 5,
+   "pass": true
+  },
+  {
+   "corpus": "gutenberg",
+   "name": "confirmation_splits_disjoint_duplicate_ids",
+   "value": 0,
+   "expected": 0,
+   "pass": true
+  },
+  {
+   "corpus": "gutenberg",
+   "name": "confirmation_overlap_with_round1",
+   "value": 0,
+   "expected": 0,
+   "pass": true
+  }
+ ],
+ "wikitext": {
+  "codecheck": {
+   "train": {
+    "documents": 1743,
+    "words": 5003582,
+    "types": 107799
+   },
+   "train_sha256": "09680be70dca1c8830fce5119e009dc2ecb77a3e3e5c5f1434447c18a7a490cb",
+   "dev": {
+    "documents": 173,
+    "words": 502725,
+    "types": 30919
+   },
+   "test": {
+    "documents": 360,
+    "words": 1002101,
+    "types": 44426
+   }
+  },
+  "smoke": {
+   "train": {
+    "documents": 36,
+    "words": 100000,
+    "types": 12503
+   },
+   "train_sha256": "303b5a8395cca58afcd16c47ab6cf475451387d41bea3a36af955cb50f23b533",
+   "dev": {
+    "documents": 173,
+    "words": 502725,
+    "types": 30919
+   },
+   "test": {
+    "documents": 360,
+    "words": 1002101,
+    "types": 44426
+   }
+  },
+  "n_replicates": 5,
+  "test_target": 1000000,
+  "test_target_lowered": false,
+  "reserved_words": 33131100,
+  "unused_articles": 216,
+  "replicates": {
+   "rep0": {
+    "train": {
+     "documents": 1751,
+     "words": 5003539,
+     "types": 106434
+    },
+    "train_sha256": "0c2715d8b8e871f7c8f81b6ca820a59813b2db0b0e59615fef5bd18c3fcde944",
+    "dev": {
+     "documents": 192,
+     "words": 501284,
+     "types": 30871
+    },
+    "test": {
+     "documents": 379,
+     "words": 1001597,
+     "types": 45747
+    }
+   },
+   "rep1": {
+    "train": {
+     "documents": 1761,
+     "words": 5002458,
+     "types": 108906
+    },
+    "train_sha256": "f350776c710e215ccc502c7aaa006f7d4018a22fa3d51e8a17dfd9b179a471f3",
+    "dev": {
+     "documents": 192,
+     "words": 503594,
+     "types": 31013
+    },
+    "test": {
+     "documents": 351,
+     "words": 1002691,
+     "types": 45185
+    }
+   },
+   "rep2": {
+    "train": {
+     "documents": 1777,
+     "words": 5001603,
+     "types": 105748
+    },
+    "train_sha256": "7ad1605bea3593ceeac6700e415b123554f6cf499ae595ee4a4569852dccd70d",
+    "dev": {
+     "documents": 178,
+     "words": 502760,
+     "types": 31464
+    },
+    "test": {
+     "documents": 361,
+     "words": 1000757,
+     "types": 45756
+    }
+   },
+   "rep3": {
+    "train": {
+     "documents": 1683,
+     "words": 5003006,
+     "types": 106252
+    },
+    "train_sha256": "629d21f30544a3a1e49f32c2eb865174d54cf5b4e90023e4effbde2ae6a7991f",
+    "dev": {
+     "documents": 164,
+     "words": 500529,
+     "types": 30628
+    },
+    "test": {
+     "documents": 336,
+     "words": 1000698,
+     "types": 44810
+    }
+   },
+   "rep4": {
+    "train": {
+     "documents": 1795,
+     "words": 5001834,
+     "types": 105660
+    },
+    "train_sha256": "eeb0be90dfe731c4d1d203a180296789bbaf3dfb111dfb09ab953fadc76b7201",
+    "dev": {
+     "documents": 170,
+     "words": 500037,
+     "types": 30241
+    },
+    "test": {
+     "documents": 359,
+     "words": 1001613,
+     "types": 45375
+    }
+   }
+  }
+ },
+ "gutenberg": {
+  "n_replicates": 5,
+  "test_target": 1000000,
+  "test_target_lowered": false,
+  "new_shards": [
+   4,
+   5,
+   6
+  ],
+  "new_books": 2649,
+  "reserved_books": 694,
+  "unused_books": 93,
+  "replicates": {
+   "rep0": {
+    "train": {
+     "documents": 500,
+     "words": 5000000,
+     "types": 75427
+    },
+    "train_sha256": "6526445704fdf5a17e1d8a3f0c99f152ec095fe93d4ca0e76099841aa7691a76",
+    "dev": {
+     "documents": 50,
+     "words": 500000,
+     "types": 25828
+    },
+    "test": {
+     "documents": 100,
+     "words": 1000000,
+     "types": 36147
+    },
+    "reserved_books_used": 131
+   },
+   "rep1": {
+    "train": {
+     "documents": 500,
+     "words": 5000000,
+     "types": 74475
+    },
+    "train_sha256": "e23f5b3aaf993f3a8297b3646d14f9d1ae3f5149491619c77a1a6dd6171b25db",
+    "dev": {
+     "documents": 50,
+     "words": 500000,
+     "types": 29408
+    },
+    "test": {
+     "documents": 100,
+     "words": 1000000,
+     "types": 36204
+    },
+    "reserved_books_used": 137
+   },
+   "rep2": {
+    "train": {
+     "documents": 500,
+     "words": 5000000,
+     "types": 75428
+    },
+    "train_sha256": "3ed856d8b90e2896617911ed08ac005db04eb37e1aabd58346f222b16e9096c1",
+    "dev": {
+     "documents": 50,
+     "words": 500000,
+     "types": 26603
+    },
+    "test": {
+     "documents": 100,
+     "words": 1000000,
+     "types": 35623
+    },
+    "reserved_books_used": 147
+   },
+   "rep3": {
+    "train": {
+     "documents": 500,
+     "words": 5000000,
+     "types": 74496
+    },
+    "train_sha256": "8f8a290e3382a65c3da0a55eadda55222a6b00ad34c41ce5a297fb7feb83760b",
+    "dev": {
+     "documents": 50,
+     "words": 500000,
+     "types": 25990
+    },
+    "test": {
+     "documents": 100,
+     "words": 1000000,
+     "types": 36833
+    },
+    "reserved_books_used": 133
+   },
+   "rep4": {
+    "train": {
+     "documents": 500,
+     "words": 5000000,
+     "types": 77066
+    },
+    "train_sha256": "1c1c9849cd4c3e690a3069605bdb615dcd1d55568b73da8825a5b3250112a922",
+    "dev": {
+     "documents": 50,
+     "words": 500000,
+     "types": 26793
+    },
+    "test": {
+     "documents": 100,
+     "words": 1000000,
+     "types": 35141
+    },
+    "reserved_books_used": 134
+   }
+  }
+ }
+}

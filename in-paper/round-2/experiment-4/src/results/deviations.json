@@ -1,0 +1,13 @@
+[
+  "Midpoint interpolation check failed on WikiText: largest error 0.056 bits before adding midpoint vocabulary sizes, 0.0402 bits after one round (limit was 0.01 bits). G values smaller than this error are reported as undecided.",
+  "Midpoint interpolation check failed on Gutenberg: largest error 0.034 bits before adding midpoint vocabulary sizes, 0.0286 bits after one round (limit was 0.01 bits). G values smaller than this error are reported as undecided. Together with the WikiText check, this changed 8 G verdicts (order-3 cells and one order-2 20k fused cell).",
+  "Stored n-grams did not increase with vocabulary size in 32 of 5,472 neighbouring pairs of trained vocabulary sizes (order 3 only, vocabulary sizes from 20,000, largest drop 0.64%). Interpolation uses the bracketing pair with the lowest development CE.",
+  "Gutenberg order 3 at 200,000 stored n-grams: the optional and fused BPE models reach this size in only 1 of 5 replicates. These cells are reported as incomplete and never extrapolated.",
+  "The run was interrupted and resumed. The grid was launched after the 2-hour time limit counted from the original start.",
+  "The run was interrupted and resumed. The last grid job ran after the 4 h 45 min time limit counted from the original start.",
+  "After the second interruption, per-word arrays and the Python environment were lost. 362 units were recomputed and matched the stored results exactly (0 differences). The remaining units were then run. Predictions, grid, and decision rules were not changed.",
+  "Gutenberg replicates 1 through 4 were first run only on the vocabulary sizes bracketing the fixed cells and later completed to the full grid. Final results use the full grid for all 5 replicates.",
+  "The analysis code was edited during the resume, after partial results had been seen (handling of missing arrays, extra check lines, figure labels). Statistics and decision rules were not changed.",
+  "The optional extra experiment with a word-initial marker (add_dummy_prefix plus a final '$') was not run.",
+  "On Gutenberg with the separate end-of-word encoding, the Unigram LM tokenizer could not fill a vocabulary of 32,000 in any of the 5 replicates. SentencePiece's hard_vocab_limit=False was used, and the actual vocabulary sizes are 27,135 to 28,194."
+]
