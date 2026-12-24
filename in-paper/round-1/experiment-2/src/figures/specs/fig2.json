@@ -1,0 +1,95 @@
+{
+ "type": "panel",
+ "ncols": 1,
+ "aspect": "4:5",
+ "panels": [
+  {
+   "type": "forest",
+   "title": "WikiText",
+   "null_line": 0.0,
+   "xlabel": "G or I (bits); G > 0: unigram tokenizer better",
+   "xlim": [
+    -0.1996,
+    0.1521
+   ],
+   "categories": [
+    "G, order 2, 20k n-grams",
+    "G, order 2, 50k n-grams",
+    "G, order 3, 200k n-grams",
+    "G, best model, 20k n-grams",
+    "G, best model, 50k n-grams",
+    "G, best model, 200k n-grams",
+    "I, order 2, 20k n-grams",
+    "I, order 2, 50k n-grams",
+    "I, order 3, 200k n-grams"
+   ],
+   "series": [
+    {
+     "values": [
+      0.003334,
+      -0.005662,
+      0.071921,
+      0.047376,
+      -0.045246,
+      -0.009564,
+      0.004005,
+      -0.129757,
+      0.095925
+     ],
+     "errors": [
+      0.02247,
+      0.022576,
+      0.036861,
+      0.045628,
+      0.055952,
+      0.041527,
+      0.036417,
+      0.053853,
+      0.040172
+     ]
+    }
+   ]
+  },
+  {
+   "type": "forest",
+   "title": "Gutenberg",
+   "null_line": 0.0,
+   "xlabel": "G or I (bits); G > 0: unigram tokenizer better",
+   "xlim": [
+    -0.1996,
+    0.1521
+   ],
+   "categories": [
+    "G, order 2, 20k n-grams",
+    "G, order 2, 50k n-grams",
+    "G, best model, 20k n-grams",
+    "G, best model, 50k n-grams",
+    "G, best model, 200k n-grams",
+    "I, order 2, 20k n-grams",
+    "I, order 2, 50k n-grams"
+   ],
+   "series": [
+    {
+     "values": [
+      0.008076,
+      0.005386,
+      0.013869,
+      0.03331,
+      0.059748,
+      -0.00524,
+      -0.084875
+     ],
+     "errors": [
+      0.032276,
+      0.025274,
+      0.03014,
+      0.0256,
+      0.023351,
+      0.045049,
+      0.037748
+     ]
+    }
+   ]
+  }
+ ]
+}

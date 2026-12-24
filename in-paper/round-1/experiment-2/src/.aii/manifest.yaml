@@ -1,0 +1,15 @@
+entries:
+  - path: results/
+    keep: "Result tables of the study, including per-type predictions, contrasts, bootstrap intervals and check outcomes."
+  - path: .venv/
+    delete: regenerable
+    source: "uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python -r requirements.txt"
+  - path: scratch/
+    delete: regenerable
+    source: ".venv/bin/python method.py --from morph"
+  - path: __pycache__/
+    delete: regenerable
+    source: ".venv/bin/python -m pytest test_ngram.py test_analysis.py"
+  - path: .pytest_cache/
+    delete: regenerable
+    source: ".venv/bin/python -m pytest test_ngram.py test_analysis.py"

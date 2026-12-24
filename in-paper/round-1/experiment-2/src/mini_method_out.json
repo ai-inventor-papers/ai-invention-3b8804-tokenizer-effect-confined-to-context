@@ -1,0 +1,1164 @@
+{
+  "metadata": {
+    "method_name": "BPE vs unigram-LM subword n-gram models on withheld word types",
+    "sign_convention": "G = score(BPE) - score(unigram tokenizer), score = conditional cross-entropy in bits; positive = unigram tokenizer predicts better",
+    "frozen_sha256": "df727bca3c36e7f2056abb795bc912b84bc06c3a484cdcfb6f1959626ba2568e",
+    "sentencepiece_version": "0.2.3",
+    "primary_contrasts": [
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "wikitext",
+        "contrast": "G_H_order2_20k",
+        "r0": -0.01644041174700462,
+        "r1": 0.007831450765383816,
+        "r2": -0.009055652382295963,
+        "r3": 0.030629446776414677,
+        "r4": 0.003706909925730988,
+        "mean": 0.00333434866764578,
+        "sd": 0.018096535479272043,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": -0.019135467929183414,
+        "ci95_hi": 0.025804165264474974,
+        "ci90_lo": -0.013918722971199747,
+        "ci90_hi": 0.020587420306491307,
+        "majority_sign_count": 3,
+        "p_raw": 0.7014593973339198,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 1.0,
+        "verdict": "undecided"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "wikitext",
+        "contrast": "G_H_order2_50k",
+        "r0": 0.0015325578168299502,
+        "r1": 0.01388265688022661,
+        "r2": -0.016214401789666842,
+        "r3": 0.004220396700293045,
+        "r4": -0.03172964632095985,
+        "mean": -0.005661687342655417,
+        "sd": 0.018181669388727097,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": -0.028237211649881293,
+        "ci95_hi": 0.01691383696457046,
+        "ci90_lo": -0.022995924873193605,
+        "ci90_hi": 0.011672550187882772,
+        "majority_sign_count": 3,
+        "p_raw": 0.5245812251611627,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 1.0,
+        "verdict": "undecided"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "wikitext",
+        "contrast": "G_H_order3_200k",
+        "r0": 0.04546425269071153,
+        "r1": 0.10844544192737145,
+        "r2": 0.09386623432644496,
+        "r3": 0.07168171816570755,
+        "r4": 0.040148103379466796,
+        "mean": 0.07192115009794045,
+        "sd": 0.02968653676870509,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": 0.035060446160887035,
+        "ci95_hi": 0.10878185403499387,
+        "ci90_lo": 0.043618277088554126,
+        "ci90_hi": 0.10022402310732678,
+        "majority_sign_count": 5,
+        "p_raw": 0.005627130711592905,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 0.03938991498115034,
+        "verdict": "unigram tokenizer better"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "wikitext",
+        "contrast": "G_H_best_20k",
+        "r0": 0.07558733042883317,
+        "r1": 0.049391711846527804,
+        "r2": 0.028498984198757335,
+        "r3": -0.004019298050447079,
+        "r4": 0.08742254818054329,
+        "mean": 0.0473762553208429,
+        "sd": 0.0367474035372512,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": 0.0017483273211724298,
+        "ci95_hi": 0.09300418332051337,
+        "ci90_lo": 0.01234161642568217,
+        "ci90_hi": 0.08241089421600363,
+        "majority_sign_count": 4,
+        "p_raw": 0.04488515521912306,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 0.2693109313147384,
+        "verdict": "undecided"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "wikitext",
+        "contrast": "G_H_best_50k",
+        "r0": 0.0019233360828833724,
+        "r1": -0.02746419336961618,
+        "r2": -0.07322300036648764,
+        "r3": -0.10909186195085192,
+        "r4": -0.01837317380030402,
+        "mean": -0.04524577868087527,
+        "sd": 0.045061886165051426,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": -0.1011975004231759,
+        "ci95_hi": 0.010705943061425367,
+        "ci90_lo": -0.08820736937195757,
+        "ci90_hi": -0.0022841879897929768,
+        "majority_sign_count": 4,
+        "p_raw": 0.08811318195391835,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 0.44056590976959176,
+        "verdict": "undecided"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "wikitext",
+        "contrast": "G_H_best_200k",
+        "r0": 0.011826913431424897,
+        "r1": -0.027357384758453878,
+        "r2": 0.022597070580823664,
+        "r3": 0.004386497580948357,
+        "r4": -0.05927444335651891,
+        "mean": -0.009564269304355173,
+        "sd": 0.03344493511950991,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": -0.051091641164511335,
+        "ci95_hi": 0.03196310255580099,
+        "ci90_lo": -0.04145036497357201,
+        "ci90_hi": 0.022321826364861665,
+        "majority_sign_count": 3,
+        "p_raw": 0.5573149235742824,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 1.0,
+        "verdict": "undecided"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "wikitext",
+        "contrast": "I_order2_20k",
+        "r0": -0.02245773052895552,
+        "r1": 0.03308741084247041,
+        "r2": -0.032343296639993455,
+        "r3": 0.02242492262937935,
+        "r4": 0.019311560043875547,
+        "mean": 0.004004573269355266,
+        "sd": 0.029329361249547815,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": -0.032412638684520816,
+        "ci95_hi": 0.040421785223231345,
+        "ci90_lo": -0.0239577718623762,
+        "ci90_hi": 0.03196691840108674,
+        "majority_sign_count": 3,
+        "p_raw": 0.7753592867941362,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 1.0,
+        "verdict": "undecided"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "wikitext",
+        "contrast": "I_order2_50k",
+        "r0": -0.13197735004126596,
+        "r1": -0.08456018392754984,
+        "r2": -0.12836053684501278,
+        "r3": -0.10456108980392506,
+        "r4": -0.19932622836616187,
+        "mean": -0.1297570777967831,
+        "sd": 0.04337148738738812,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": -0.18360989223425156,
+        "ci95_hi": -0.07590426335931465,
+        "ci90_lo": -0.17110705773272128,
+        "ci90_hi": -0.08840709786084493,
+        "majority_sign_count": 5,
+        "p_raw": 0.0025967385108042035,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 0.02337064659723783,
+        "verdict": "BPE better"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "wikitext",
+        "contrast": "I_order3_200k",
+        "r0": 0.07635215736815822,
+        "r1": 0.13816161629468302,
+        "r2": 0.10483124480337672,
+        "r3": 0.10699642704752793,
+        "r4": 0.05328578034734368,
+        "mean": 0.09592544517221792,
+        "sd": 0.03235362680472668,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": 0.055753111557468524,
+        "ci95_hi": 0.13609777878696733,
+        "ci90_lo": 0.06507979288270706,
+        "ci90_hi": 0.12677109746172877,
+        "majority_sign_count": 5,
+        "p_raw": 0.002685393998127018,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 0.02337064659723783,
+        "verdict": "unigram tokenizer better"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "gutenberg",
+        "contrast": "G_H_order2_20k",
+        "r0": 0.022488350776108494,
+        "r1": 0.022829423673953225,
+        "r2": 0.005935874293367837,
+        "r3": 0.02544750172089199,
+        "r4": -0.03632005133899473,
+        "mean": 0.008076219825065364,
+        "sd": 0.02599393174054735,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": -0.02419950938893839,
+        "ci95_hi": 0.04035194903906912,
+        "ci90_lo": -0.01670615727737018,
+        "ci90_hi": 0.03285859692750091,
+        "majority_sign_count": 4,
+        "p_raw": 0.5254624144588785,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 1.0,
+        "verdict": "undecided"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "gutenberg",
+        "contrast": "G_H_order2_50k",
+        "r0": 0.03746113985277933,
+        "r1": 0.007320332139116744,
+        "r2": 0.006628427794271924,
+        "r3": -0.01317200452792181,
+        "r4": -0.011310023011004061,
+        "mean": 0.005385574449448425,
+        "sd": 0.020354708176246527,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": -0.019888133886940683,
+        "ci95_hi": 0.030659282785837537,
+        "ci90_lo": -0.014020418413374551,
+        "ci90_hi": 0.024791567312271404,
+        "majority_sign_count": 3,
+        "p_raw": 0.5859148868086842,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 1.0,
+        "verdict": "undecided"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "gutenberg",
+        "contrast": "G_H_order3_200k",
+        "r0": null,
+        "r1": null,
+        "r2": null,
+        "r3": null,
+        "r4": null,
+        "mean": null,
+        "sd": null,
+        "n": 0,
+        "df": 0,
+        "ci95_lo": null,
+        "ci95_hi": null,
+        "ci90_lo": null,
+        "ci90_hi": null,
+        "majority_sign_count": 0,
+        "p_raw": null,
+        "missing_reps": "0 1 2 3 4",
+        "flag": "only 0 of 5 replicates (unbracketed, missing or not requested)",
+        "p_holm": null,
+        "verdict": "not evaluable"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "gutenberg",
+        "contrast": "G_H_best_20k",
+        "r0": 0.02544962202833711,
+        "r1": 0.028856334926223314,
+        "r2": 0.032106229291417314,
+        "r3": 0.009654698498700428,
+        "r4": -0.026723226654462626,
+        "mean": 0.013868731618043108,
+        "sd": 0.024273528526631165,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": -0.016270834862846865,
+        "ci95_hi": 0.044008298098933085,
+        "ci90_lo": -0.009273428773774302,
+        "ci90_hi": 0.03701089200986052,
+        "majority_sign_count": 4,
+        "p_raw": 0.2705080133561363,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 1.0,
+        "verdict": "undecided"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "gutenberg",
+        "contrast": "G_H_best_50k",
+        "r0": 0.0032580872941911565,
+        "r1": 0.056730814680263995,
+        "r2": 0.040113727515090396,
+        "r3": 0.023165545546174462,
+        "r4": 0.04328366189655687,
+        "mean": 0.033310367386455375,
+        "sd": 0.020617508413858655,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": 0.007710349456303889,
+        "ci95_hi": 0.05891038531660686,
+        "ci90_lo": 0.01365382317741361,
+        "ci90_hi": 0.05296691159549714,
+        "majority_sign_count": 5,
+        "p_raw": 0.022503166157987333,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 0.15752216310591133,
+        "verdict": "undecided"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "gutenberg",
+        "contrast": "G_H_best_200k",
+        "r0": 0.07743891593719163,
+        "r1": 0.04397703646330037,
+        "r2": 0.0366983955832312,
+        "r3": 0.06329512918368826,
+        "r4": 0.07733003331099174,
+        "mean": 0.059747902095680636,
+        "sd": 0.018806156452667883,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": 0.03639697468381552,
+        "ci95_hi": 0.08309882950754575,
+        "ci90_lo": 0.04181828430221622,
+        "ci90_hi": 0.07767751988914505,
+        "majority_sign_count": 5,
+        "p_raw": 0.0020740716837257555,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 0.0186666451535318,
+        "verdict": "unigram tokenizer better"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "gutenberg",
+        "contrast": "I_order2_20k",
+        "r0": 0.021029485231859987,
+        "r1": -0.007779398698920099,
+        "r2": -0.024538466594325913,
+        "r3": 0.038296288940174186,
+        "r4": -0.05320860091568809,
+        "mean": -0.005240138407379986,
+        "sd": 0.03628140136966323,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": -0.05028944829247156,
+        "ci95_hi": 0.03980917147771158,
+        "ci90_lo": -0.03983049509225457,
+        "ci90_hi": 0.029350218277494598,
+        "majority_sign_count": 3,
+        "p_raw": 0.7629058358391559,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 1.0,
+        "verdict": "undecided"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "gutenberg",
+        "contrast": "I_order2_50k",
+        "r0": -0.06899379542365427,
+        "r1": -0.06149685088875302,
+        "r2": -0.08488697760210998,
+        "r3": -0.0718795271537399,
+        "r4": -0.13711842096171592,
+        "mean": -0.08487511440599463,
+        "sd": 0.03040151314631351,
+        "n": 5,
+        "df": 4,
+        "ci95_lo": -0.12262357877069055,
+        "ci95_hi": -0.0471266500412987,
+        "ci90_lo": -0.11385963936346183,
+        "ci90_hi": -0.055890589448527435,
+        "majority_sign_count": 5,
+        "p_raw": 0.0033558505370839217,
+        "missing_reps": null,
+        "flag": null,
+        "p_holm": 0.026846804296671373,
+        "verdict": "BPE better"
+      },
+      {
+        "variant": "primary",
+        "confirmatory": true,
+        "corpus": "gutenberg",
+        "contrast": "I_order3_200k",
+        "r0": null,
+        "r1": null,
+        "r2": null,
+        "r3": null,
+        "r4": null,
+        "mean": null,
+        "sd": null,
+        "n": 0,
+        "df": 0,
+        "ci95_lo": null,
+        "ci95_hi": null,
+        "ci90_lo": null,
+        "ci90_hi": null,
+        "majority_sign_count": 0,
+        "p_raw": null,
+        "missing_reps": "0 1 2 3 4",
+        "flag": "only 0 of 5 replicates (unbracketed, missing or not requested)",
+        "p_holm": null,
+        "verdict": "not evaluable"
+      }
+    ],
+    "checks": [
+      {
+        "check": "frozen_file_before_units",
+        "value": {
+          "sha256": "df727bca3c36e7f2056abb795bc912b84bc06c3a484cdcfb6f1959626ba2568e",
+          "units": 280,
+          "sha_mismatch": 0,
+          "units_not_newer": 0
+        },
+        "limit": "0 mismatches, 0 units older than the frozen file",
+        "result": "pass",
+        "note": ""
+      },
+      {
+        "check": "wikitext_articles",
+        "value": 29443,
+        "limit": 29443,
+        "result": "pass",
+        "note": "sum over pilot, unused and replicate splits = 29443"
+      },
+      {
+        "check": "wikitext_words",
+        "value": 83681267,
+        "limit": 83681267,
+        "result": "pass",
+        "note": "sum over pilot, unused and replicate splits = 83681267"
+      },
+      {
+        "check": "wikitext_non_pilot_ids",
+        "value": 23034,
+        "limit": 23034,
+        "result": "pass",
+        "note": "pilot ids 6409"
+      },
+      {
+        "check": "word_targets",
+        "value": {
+          "train": 5000000,
+          "dev": 500000,
+          "test": 1000000
+        },
+        "limit": "every split >= 5e6 / 5e5 / 1e6",
+        "result": "pass",
+        "note": "minimum over corpora and replicates; "
+      },
+      {
+        "check": "document_sets_disjoint",
+        "value": {
+          "wikitext": 0,
+          "gutenberg": 0
+        },
+        "limit": "0 repeated ids",
+        "result": "pass",
+        "note": "replicate splits (wikitext also pilot and unused)"
+      },
+      {
+        "check": "share_eligible_withheld",
+        "value": [
+          0.1980558830561716,
+          0.20292074537814098
+        ],
+        "limit": "[0.19, 0.21]",
+        "result": "pass",
+        "note": "min, max over corpora and replicates"
+      },
+      {
+        "check": "share_W_development_half",
+        "value": [
+          0.4995773117024274,
+          0.5058279910082425
+        ],
+        "limit": "[0.48, 0.52]",
+        "result": "pass",
+        "note": "min, max"
+      },
+      {
+        "check": "withheld_train_dev_counts_zero",
+        "value": 0,
+        "limit": 0,
+        "result": "pass",
+        "note": "withheld words with a non-zero reduced train or dev count"
+      },
+      {
+        "check": "partner_constraints",
+        "value": {
+          "missing": 0,
+          "not_in_training": 0,
+          "other_log2_bin": 0,
+          "length_gap_over_1": 0,
+          "reused": 0,
+          "in_W": 0
+        },
+        "limit": "all 0",
+        "result": "pass",
+        "note": "violations summed over 10 replicates"
+      },
+      {
+        "check": "match_share",
+        "value": [
+          0.9998362065435485,
+          1.0
+        ],
+        "limit": ">= 0.95",
+        "result": "pass",
+        "note": "min, max share of withheld types with a partner"
+      },
+      {
+        "check": "gutenberg_the_below_2pct",
+        "value": {
+          "docs": 5,
+          "of": 3250,
+          "share": 0.0015384615384615385
+        },
+        "limit": "diagnostic only",
+        "result": "pass",
+        "note": "documents are not filtered on this"
+      },
+      {
+        "check": "unit_tests",
+        "value": {
+          "passed": 161,
+          "failed": 0,
+          "error": 0
+        },
+        "limit": "0 failed, 0 errors, >0 passed",
+        "result": "pass",
+        "note": "161 passed in 8.28s"
+      },
+      {
+        "check": "units_written_segmentation_asserted",
+        "value": 280,
+        "limit": 280,
+        "result": "pass",
+        "note": "no-<unk>, pieces-spell-word and 27-symbol assertions run inside every written unit"
+      },
+      {
+        "check": "pieces_equal_V",
+        "value": 0,
+        "limit": "0 exceptions",
+        "result": "pass",
+        "note": ""
+      },
+      {
+        "check": "frequent_words_are_pieces_V1000_token",
+        "value": 0,
+        "limit": "0 missing",
+        "result": "pass",
+        "note": "20 tokenizers checked; "
+      },
+      {
+        "check": "frequent_words_are_pieces_V1000_type",
+        "value": 48,
+        "limit": "0 missing",
+        "result": "fail",
+        "note": "20 tokenizers checked; gutenberg_r0_type_V1000:bpe:the$, gutenberg_r0_type_V1000:bpe:of$, gutenberg_r0_type_V1000:unigram:the$, gutenberg_r0_type_V1000:unigram:of$, gutenberg_r0_type_V1000:unigram:and$, gutenberg_r1_type_V1000:bpe:the$; type counts carry no token frequency, the plan does not restrict the rule to token weighting"
+      },
+      {
+        "check": "lbfgsb_converged",
+        "value": {
+          "share": 0.9981751824817519,
+          "not_converged": 5,
+          "fits": 2740
+        },
+        "limit": "share >= 0.95",
+        "result": "pass",
+        "note": ""
+      },
+      {
+        "check": "grid_unit_time_hours",
+        "value": 2.348,
+        "limit": "<= about 3 h",
+        "result": "pass",
+        "note": "sum of per-unit wall seconds over all units (across workers)"
+      },
+      {
+        "check": "exponents_inside_0_5",
+        "value": {
+          "share": 1.0,
+          "outside": 0,
+          "fits": 13200
+        },
+        "limit": "0 outside",
+        "result": "pass",
+        "note": "orders >= 2: a_W, a_Wm, a_I"
+      },
+      {
+        "check": "ce_H_below_uniform",
+        "value": 1.0,
+        "limit": "share 1.0",
+        "result": "pass",
+        "note": "0 of 4400 models of order >= 2 are not below log2|H|"
+      },
+      {
+        "check": "matched_better_than_withheld_order2plus",
+        "value": {
+          "token_weighted_subword": 1.0,
+          "token_weighted_char": 0.9166666666666666,
+          "type_weighted_all": 0.04681818181818182,
+          "all_models": 0.5211363636363636
+        },
+        "limit": "share 1.0",
+        "result": "fail",
+        "note": "2293 of 4400 models have ce_Im < ce_Hm"
+      },
+      {
+        "check": "matched_better_than_withheld_order1",
+        "value": {
+          "token_weighted_subword": 0.7730769230769231,
+          "token_weighted_char": 0.4,
+          "type_weighted_all": 0.5407407407407407,
+          "all_models": 0.65
+        },
+        "limit": "share 1.0",
+        "result": "fail",
+        "note": "702 of 1080 models have ce_Im < ce_Hm; a context-free piece model cannot remember words"
+      },
+      {
+        "check": "positive_control_min_drop_bits",
+        "value": 0.6389685333752126,
+        "limit": "> 0.1",
+        "result": "pass",
+        "note": "4 cells"
+      },
+      {
+        "check": "primary_settings_bracketed",
+        "value": {
+          "missing_primary": 10,
+          "missing_type_weighted": 10,
+          "missing_witten_bell": 10
+        },
+        "limit": "missing_primary 0",
+        "result": "fail",
+        "note": "360 rows; order 0 rows are best-within-budget"
+      },
+      {
+        "check": "bootstrap_centred",
+        "value": 0.022058368139179788,
+        "limit": "<= 0.25",
+        "result": "pass",
+        "note": "max |boot_mean - point| / 95% width over 160 rows"
+      },
+      {
+        "check": "method_out_schema",
+        "value": "passed",
+        "limit": "passed",
+        "result": "pass",
+        "note": ""
+      },
+      {
+        "check": "method_out_size_MB",
+        "value": 71.13,
+        "limit": "< 100",
+        "result": "pass",
+        "note": ""
+      },
+      {
+        "check": "reference_cells",
+        "value": 6,
+        "limit": 6,
+        "result": "pass",
+        "note": ""
+      },
+      {
+        "check": "independent_recomputation",
+        "value": {
+          "max_abs_diff": 1.0115614457184563e-09,
+          "compared": 4,
+          "values": {
+            "wikitext_G_H_order2_50k": {
+              "recomputed": 0.0015325586721367402,
+              "contrasts_csv": 0.0015325578168299502
+            },
+            "wikitext_I_order2_50k": {
+              "recomputed": -0.1319773490297045,
+              "contrasts_csv": -0.13197735004126596
+            },
+            "gutenberg_G_H_order2_50k": {
+              "recomputed": 0.037461138920674986,
+              "contrasts_csv": 0.03746113985277933
+            },
+            "gutenberg_I_order2_50k": {
+              "recomputed": -0.0689937963574094,
+              "contrasts_csv": -0.06899379542365427
+            }
+          }
+        },
+        "limit": "<= 1e-6",
+        "result": "pass",
+        "note": "4 of 4 values compared"
+      },
+      {
+        "check": "peak_memory_GB",
+        "value": 10.27,
+        "limit": "<= 16",
+        "result": "pass",
+        "note": "cgroup memory.peak of the whole container"
+      }
+    ],
+    "deviations": [
+      "Ran in a Linux x86_64 container (2 CPUs, 16 GB, no GPU) instead of the macOS guest named in the plan.",
+      "Order 3 with 200,000 stored n-grams is not bracketed on Gutenberg. The plan's fallback of adding vocabulary sizes could not fix it, so those G and I contrasts are not evaluable and the Holm family stays at 9.",
+      "Two post hoc exploratory tables were added after the primary results had been seen.",
+      "SentencePiece batch encoding was pinned to one thread after four grid units failed on thread creation. The resulting segmentations are identical to multi-threaded ones.",
+      "The gradient unit test uses an absolute floor of 1e-8 where the true gradient is zero.",
+      "The piece check for whether the words 'the', 'of' and 'and' are each a single end-of-word piece applies to token weighting only. It fails for type weighting.",
+      "The planned smoke-run check that matched in-training types are predicted much better than withheld types was evaluated on all grid models. It fails at order 1 and for most type-weighted models.",
+      "Morphology is labelled for withheld types only. Matched in-training types are labelled not_applicable.",
+      "The share of probability per back-off level is reported as the mean over a word's positions of the per-position share.",
+      "MorphyNet's eng.inflectional.v1.tsv has 4 columns (lemma, form, features, segmentation)."
+    ],
+    "settings": {
+      "sp_options": {
+        "input_format": "tsv",
+        "character_coverage": 1.0,
+        "normalization_rule_name": "identity",
+        "add_dummy_prefix": false,
+        "split_by_unicode_script": false,
+        "bos_id": -1,
+        "eos_id": -1,
+        "pad_id": -1,
+        "unk_id": 0,
+        "num_threads": 1,
+        "minloglevel": 2
+      },
+      "sentencepiece": "0.2.3",
+      "maxfun": 150,
+      "code_version": "g1",
+      "V": [
+        100,
+        150,
+        220,
+        330,
+        500,
+        750,
+        1000,
+        1500,
+        2200,
+        3300,
+        5000,
+        8000,
+        12000
+      ],
+      "orders": {
+        "subword": 5,
+        "char": 7
+      },
+      "weightings": [
+        "token",
+        "type"
+      ],
+      "replicates": 5,
+      "corpora": [
+        "wikitext",
+        "gutenberg"
+      ]
+    },
+    "reference_cells": {
+      "corpus": "wikitext",
+      "replicate": 0,
+      "V": 1000,
+      "weighting": "token",
+      "smoother": "wb",
+      "training": "full training split, nothing withheld",
+      "sentencepiece": "0.2.3",
+      "n_test_tokens": 1002101,
+      "tokenizers": {
+        "bpe": {
+          "n_pieces": 1000,
+          "hard_vocab_limit_false": false,
+          "orders": {
+            "1": {
+              "ce_bits": 17.55997319791926,
+              "S": 1000
+            },
+            "2": {
+              "ce_bits": 13.42411317164482,
+              "S": 53443
+            },
+            "3": {
+              "ce_bits": 11.630797507121365,
+              "S": 216733
+            }
+          }
+        },
+        "unigram": {
+          "n_pieces": 1000,
+          "hard_vocab_limit_false": false,
+          "orders": {
+            "1": {
+              "ce_bits": 16.873137465431313,
+              "S": 1000
+            },
+            "2": {
+              "ce_bits": 13.511086109315752,
+              "S": 47744
+            },
+            "3": {
+              "ce_bits": 11.708061136673571,
+              "S": 210046
+            }
+          }
+        }
+      }
+    },
+    "positive_control": {
+      "corpus": "wikitext",
+      "replicate": 0,
+      "V": 1000,
+      "set": "development-half withheld types",
+      "n_types": 12267,
+      "uniform_bits": 13.582494848247523,
+      "cells": {
+        "bpe_order2": {
+          "without_withholding": {
+            "ce_bits": 12.345846824700214,
+            "exponent": 0.2979958380901419,
+            "converged": true
+          },
+          "with_withholding": {
+            "ce_bits": 13.017094196920656,
+            "exponent": 0.17182668986096522,
+            "converged": true
+          },
+          "drop_bits": 0.6712473722204422
+        },
+        "bpe_order3": {
+          "without_withholding": {
+            "ce_bits": 11.294155251266886,
+            "exponent": 0.6791164154104248,
+            "converged": true
+          },
+          "with_withholding": {
+            "ce_bits": 12.99789068941439,
+            "exponent": 0.21265343750565302,
+            "converged": true
+          },
+          "drop_bits": 1.703735438147504
+        },
+        "unigram_order2": {
+          "without_withholding": {
+            "ce_bits": 12.370471710586983,
+            "exponent": 0.2883482102798815,
+            "converged": true
+          },
+          "with_withholding": {
+            "ce_bits": 13.009440243962196,
+            "exponent": 0.17415491489712107,
+            "converged": true
+          },
+          "drop_bits": 0.6389685333752126
+        },
+        "unigram_order3": {
+          "without_withholding": {
+            "ce_bits": 11.358095959401366,
+            "exponent": 0.6538541620097681,
+            "converged": true
+          },
+          "with_withholding": {
+            "ce_bits": 12.967150852483764,
+            "exponent": 0.20491369299475526,
+            "converged": true
+          },
+          "drop_bits": 1.6090548930823978
+        }
+      }
+    },
+    "data_summary": {
+      "wikitext_r0": {
+        "train_docs": 1743,
+        "dev_docs": 173,
+        "test_docs": 360,
+        "train_words": 5003582,
+        "dev_words": 502725,
+        "test_words": 1002101,
+        "train_types": 107799,
+        "train_types_reduced": 86417,
+        "n_W": 24421,
+        "n_H": 12154,
+        "match_share": 0.9998362065435485
+      },
+      "wikitext_r1": {
+        "train_docs": 1782,
+        "dev_docs": 194,
+        "test_docs": 341,
+        "train_words": 5000312,
+        "dev_words": 500840,
+        "test_words": 1002550,
+        "train_types": 107998,
+        "train_types_reduced": 86476,
+        "n_W": 24841,
+        "n_H": 12431,
+        "match_share": 1.0
+      },
+      "wikitext_r2": {
+        "train_docs": 1708,
+        "dev_docs": 172,
+        "test_docs": 350,
+        "train_words": 5003125,
+        "dev_words": 501400,
+        "test_words": 1004042,
+        "train_types": 107077,
+        "train_types_reduced": 85785,
+        "n_W": 24308,
+        "n_H": 12085,
+        "match_share": 0.999917722560474
+      },
+      "wikitext_r3": {
+        "train_docs": 1714,
+        "dev_docs": 168,
+        "test_docs": 355,
+        "train_words": 5003950,
+        "dev_words": 501129,
+        "test_words": 1000429,
+        "train_types": 105457,
+        "train_types_reduced": 84652,
+        "n_W": 24022,
+        "n_H": 11871,
+        "match_share": 0.9999167429855965
+      },
+      "wikitext_r4": {
+        "train_docs": 1790,
+        "dev_docs": 174,
+        "test_docs": 345,
+        "train_words": 5001720,
+        "dev_words": 504613,
+        "test_words": 1001600,
+        "train_types": 105434,
+        "train_types_reduced": 84516,
+        "n_W": 24161,
+        "n_H": 12072,
+        "match_share": 1.0
+      },
+      "gutenberg_r0": {
+        "train_docs": 500,
+        "dev_docs": 50,
+        "test_docs": 100,
+        "train_words": 5000000,
+        "dev_words": 500000,
+        "test_words": 1000000,
+        "train_types": 72166,
+        "train_types_reduced": 57807,
+        "n_W": 16442,
+        "n_H": 8183,
+        "match_share": 0.9998783602968009
+      },
+      "gutenberg_r1": {
+        "train_docs": 500,
+        "dev_docs": 50,
+        "test_docs": 100,
+        "train_words": 5000000,
+        "dev_words": 500000,
+        "test_words": 1000000,
+        "train_types": 69929,
+        "train_types_reduced": 55983,
+        "n_W": 15779,
+        "n_H": 7852,
+        "match_share": 1.0
+      },
+      "gutenberg_r2": {
+        "train_docs": 500,
+        "dev_docs": 50,
+        "test_docs": 100,
+        "train_words": 5000000,
+        "dev_words": 500000,
+        "test_words": 1000000,
+        "train_types": 69780,
+        "train_types_reduced": 56051,
+        "n_W": 15310,
+        "n_H": 7644,
+        "match_share": 1.0
+      },
+      "gutenberg_r3": {
+        "train_docs": 500,
+        "dev_docs": 50,
+        "test_docs": 100,
+        "train_words": 5000000,
+        "dev_words": 500000,
+        "test_words": 1000000,
+        "train_types": 72243,
+        "train_types_reduced": 57646,
+        "n_W": 16563,
+        "n_H": 8262,
+        "match_share": 0.9999396244641671
+      },
+      "gutenberg_r4": {
+        "train_docs": 500,
+        "dev_docs": 50,
+        "test_docs": 100,
+        "train_words": 5000000,
+        "dev_words": 500000,
+        "test_words": 1000000,
+        "train_types": 68938,
+        "train_types_reduced": 55325,
+        "n_W": 15326,
+        "n_H": 7633,
+        "match_share": 0.9998695028056896
+      }
+    },
+    "hashes": {
+      "wikitext": {
+        "0": "09680be70dca1c8830fce5119e009dc2ecb77a3e3e5c5f1434447c18a7a490cb",
+        "1": "a3fb8cdf328dfe7b6e5dc43c797345b49cda2e58a41581b758b277f0247a6c33",
+        "2": "b43eff2e13c1710769ed6cd60634e1693f0050a35fae8091b251bdc3c19b4142",
+        "3": "e328cc158d00ede1927caaa1bf1ea949aec841b2a1fb25a318cfb0633e35959f",
+        "4": "f8e46289fe653894181cadcd45398dc1563b7d2048c8f5cf47c2b6664895ae7a"
+      },
+      "gutenberg": {
+        "0": "a702681cfd56e2d4004f44f7ce0175e097159507b7efb24ed0d6c592817f36d5",
+        "1": "63633c0b7edf56299d130517afae282fe4594d169c70b3b3d20ee1d67afc0d68",
+        "2": "a43a313095121ef968c504e4082ac01414dd93383711af5ed5381f7bed1b0bbc",
+        "3": "2e4757a7cc2c7db7a4f9e37c7595f2f800d1ed7b456a6ae49e3bc9052446c5b2",
+        "4": "15ae465395620f57f119dc4515f2c4d86f631f6e7f975a0c763934b50608a704"
+      }
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "wikitext",
+      "examples": [
+        {
+          "input": "aac",
+          "output": "1",
+          "metadata_fold": 0,
+          "metadata_set": "matched_in_training",
+          "metadata_morphology": "not_applicable",
+          "predict_bpe_order2_20k": "-26.0911",
+          "predict_unigram_order2_20k": "-24.8838",
+          "predict_bpe_order2_50k": "-24.1291",
+          "predict_unigram_order2_50k": "-23.2666",
+          "predict_bpe_order3_200k": "-24.5225",
+          "predict_unigram_order3_200k": "-23.0892"
+        },
+        {
+          "input": "aachen",
+          "output": "5",
+          "metadata_fold": 0,
+          "metadata_set": "matched_in_training",
+          "metadata_morphology": "not_applicable",
+          "predict_bpe_order2_20k": "-30.4897",
+          "predict_unigram_order2_20k": "-30.4479",
+          "predict_bpe_order2_50k": "-29.8096",
+          "predict_unigram_order2_50k": "-29.2375",
+          "predict_bpe_order3_200k": "-27.3114",
+          "predict_unigram_order3_200k": "-24.6675"
+        },
+        {
+          "input": "aadahl",
+          "output": "1",
+          "metadata_fold": 0,
+          "metadata_set": "withheld",
+          "metadata_morphology": "not_listed",
+          "predict_bpe_order2_20k": "-43.671",
+          "predict_unigram_order2_20k": "-44.4726",
+          "predict_bpe_order2_50k": "-42.7219",
+          "predict_unigram_order2_50k": "-44.6238",
+          "predict_bpe_order3_200k": "-40.0464",
+          "predict_unigram_order3_200k": "-42.1065"
+        }
+      ]
+    },
+    {
+      "dataset": "gutenberg",
+      "examples": [
+        {
+          "input": "aaron",
+          "output": "6",
+          "metadata_fold": 0,
+          "metadata_set": "withheld",
+          "metadata_morphology": "other_listed",
+          "predict_bpe_order2_20k": "-35.407",
+          "predict_unigram_order2_20k": "-33.2044",
+          "predict_bpe_order2_50k": "-32.8289",
+          "predict_unigram_order2_50k": "-31.2627",
+          "predict_bpe_order3_200k": "not_bracketed",
+          "predict_unigram_order3_200k": "not_bracketed"
+        },
+        {
+          "input": "aasta",
+          "output": "6",
+          "metadata_fold": 0,
+          "metadata_set": "matched_in_training",
+          "metadata_morphology": "not_applicable",
+          "predict_bpe_order2_20k": "-34.6117",
+          "predict_unigram_order2_20k": "-31.5421",
+          "predict_bpe_order2_50k": "-27.7963",
+          "predict_unigram_order2_50k": "-30.6861",
+          "predict_bpe_order3_200k": "not_bracketed",
+          "predict_unigram_order3_200k": "not_bracketed"
+        },
+        {
+          "input": "abandon",
+          "output": "116",
+          "metadata_fold": 0,
+          "metadata_set": "withheld",
+          "metadata_morphology": "other_listed",
+          "predict_bpe_order2_20k": "-25.3567",
+          "predict_unigram_order2_20k": "-23.0341",
+          "predict_bpe_order2_50k": "-28.8477",
+          "predict_unigram_order2_50k": "-25.4413",
+          "predict_bpe_order3_200k": "not_bracketed",
+          "predict_unigram_order3_200k": "not_bracketed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "frozen_date": "2026-12-23",
+ "written_before": "any data preparation, tokenizer training or score on development or test documents",
+ "sign_convention": "G = score(BPE) - score(unigram tokenizer) in bits of conditional cross-entropy; positive = unigram tokenizer predicts better",
+ "interaction": "I = G(withheld types, matched members H_m) - G(their matched in-training partners I_m)",
+ "primary_prediction": {
+  "statement": "At order 2 and 50,000 stored n-grams the interaction I is negative in both corpora.",
+  "order": 2, "budget": 50000, "quantity": "I", "direction": "negative", "test": "two-sided"
+ },
+ "primary_family_per_corpus": [
+  {"id": "G_H_order2_20k", "quantity": "G_H", "setting": "fixed_order", "order": 2, "budget": 20000},
+  {"id": "G_H_order2_50k", "quantity": "G_H", "setting": "fixed_order", "order": 2, "budget": 50000},
+  {"id": "G_H_order3_200k", "quantity": "G_H", "setting": "fixed_order", "order": 3, "budget": 200000},
+  {"id": "G_H_best_20k", "quantity": "G_H", "setting": "best_model", "budget": 20000},
+  {"id": "G_H_best_50k", "quantity": "G_H", "setting": "best_model", "budget": 50000},
+  {"id": "G_H_best_200k", "quantity": "G_H", "setting": "best_model", "budget": 200000},
+  {"id": "I_order2_20k", "quantity": "I", "setting": "fixed_order", "order": 2, "budget": 20000},
+  {"id": "I_order2_50k", "quantity": "I", "setting": "fixed_order", "order": 2, "budget": 50000},
+  {"id": "I_order3_200k", "quantity": "I", "setting": "fixed_order", "order": 3, "budget": 200000}
+ ],
+ "multiplicity": "Holm over the 9 contrasts, separately per corpus",
+ "verdict_rule_in_order": [
+  "'equivalent' if the 90% t interval over 5 replicates lies inside [-0.02, 0.02] bits",
+  "else 'BPE better' (mean<0) or 'unigram tokenizer better' (mean>0) if the Holm-adjusted two-sided one-sample t-test p<0.05",
+  "else 'undecided'"
+ ],
+ "note": "The pilot numbers motivating the direction were unconditional surprisal of naturally unseen words under Witten-Bell, so magnitudes on the conditional score are not predicted.",
+ "smoothing_of_primary_analysis": "Kneser-Ney with discounts tuned on development documents, token-weighted training"
+}

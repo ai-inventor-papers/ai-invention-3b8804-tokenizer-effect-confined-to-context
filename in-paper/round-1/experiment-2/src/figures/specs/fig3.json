@@ -1,0 +1,92 @@
+{
+ "type": "panel",
+ "ncols": 1,
+ "aspect": "4:5",
+ "panels": [
+  {
+   "type": "forest",
+   "title": "WikiText",
+   "null_line": 0.0,
+   "xlabel": "G (bits); G > 0: unigram tokenizer better",
+   "xlim": [
+    -0.0351,
+    0.1156
+   ],
+   "categories": [
+    "order 2, 20k, Kneser-Ney",
+    "order 2, 20k, Witten-Bell",
+    "order 2, 20k, type-weighted",
+    "order 2, 50k, Kneser-Ney",
+    "order 2, 50k, Witten-Bell",
+    "order 2, 50k, type-weighted",
+    "order 3, 200k, Kneser-Ney",
+    "order 3, 200k, Witten-Bell",
+    "order 3, 200k, type-weighted"
+   ],
+   "series": [
+    {
+     "values": [
+      0.003334,
+      0.004451,
+      0.005451,
+      -0.005662,
+      -0.001133,
+      0.000243,
+      0.071921,
+      0.048857,
+      0.038102
+     ],
+     "errors": [
+      0.02247,
+      0.022819,
+      0.01813,
+      0.022576,
+      0.022602,
+      0.004945,
+      0.036861,
+      0.051171,
+      0.026526
+     ]
+    }
+   ]
+  },
+  {
+   "type": "forest",
+   "title": "Gutenberg",
+   "null_line": 0.0,
+   "xlabel": "G (bits); G > 0: unigram tokenizer better",
+   "xlim": [
+    -0.0351,
+    0.1156
+   ],
+   "categories": [
+    "order 2, 20k, Kneser-Ney",
+    "order 2, 20k, Witten-Bell",
+    "order 2, 20k, type-weighted",
+    "order 2, 50k, Kneser-Ney",
+    "order 2, 50k, Witten-Bell",
+    "order 2, 50k, type-weighted"
+   ],
+   "series": [
+    {
+     "values": [
+      0.008076,
+      0.007491,
+      -0.003264,
+      0.005386,
+      0.020247,
+      0.041473
+     ],
+     "errors": [
+      0.032276,
+      0.035165,
+      0.022311,
+      0.025274,
+      0.032949,
+      0.023352
+     ]
+    }
+   ]
+  }
+ ]
+}
