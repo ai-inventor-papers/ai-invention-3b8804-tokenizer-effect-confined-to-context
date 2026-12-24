@@ -1,0 +1,14 @@
+entries:
+- path: results/
+  keep: all result files, figures, unit models, per-word data, checks, and CSVs
+- path: scratch/
+  keep: per-word probability files, tokenizer models, lookup tables and working notes; the analysis reads them and rebuilding them takes about 100 minutes of training
+- path: .venv/
+  delete: redownloadable
+  source: uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python -r requirements.txt
+- path: __pycache__/
+  delete: regenerable
+  source: recreated by Python on import
+- path: test_run/scratch/
+  delete: regenerable
+  source: .venv/bin/python method.py units --mode test

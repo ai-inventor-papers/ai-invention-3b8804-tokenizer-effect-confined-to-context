@@ -1,0 +1,256 @@
+{
+ "segmentation": [
+  {
+   "corpus": "wikitext",
+   "V": 16000,
+   "tok": "bpe",
+   "one_piece_mean": 0.8851373250030626,
+   "one_piece_min": 0.8834661612887138,
+   "one_piece_max": 0.8877548271082456,
+   "lone_dollar_mean": 0.0017084039682461996
+  },
+  {
+   "corpus": "wikitext",
+   "V": 16000,
+   "tok": "unigram",
+   "one_piece_mean": 0.684964237920105,
+   "one_piece_min": 0.6694847910246504,
+   "one_piece_max": 0.6973668322853684,
+   "lone_dollar_mean": 0.18435249140278961
+  },
+  {
+   "corpus": "wikitext",
+   "V": 32000,
+   "tok": "bpe",
+   "one_piece_mean": 0.9329046987014771,
+   "one_piece_min": 0.9314803949105833,
+   "one_piece_max": 0.9345764548683216,
+   "lone_dollar_mean": 0.0008324159054011583
+  },
+  {
+   "corpus": "wikitext",
+   "V": 32000,
+   "tok": "unigram",
+   "one_piece_mean": 0.6988412868744215,
+   "one_piece_min": 0.6833508424885724,
+   "one_piece_max": 0.7121138488036635,
+   "lone_dollar_mean": 0.19558321501929415
+  },
+  {
+   "corpus": "gutenberg",
+   "V": 16000,
+   "tok": "bpe",
+   "one_piece_mean": 0.9287078,
+   "one_piece_min": 0.922075,
+   "one_piece_max": 0.933965,
+   "lone_dollar_mean": 0.001356303344017553
+  },
+  {
+   "corpus": "gutenberg",
+   "V": 16000,
+   "tok": "unigram",
+   "one_piece_mean": 0.7422914,
+   "one_piece_min": 0.7319,
+   "one_piece_max": 0.752368,
+   "lone_dollar_mean": 0.20537426946117332
+  },
+  {
+   "corpus": "gutenberg",
+   "V": 32000,
+   "tok": "bpe",
+   "one_piece_mean": 0.9630352,
+   "one_piece_min": 0.958139,
+   "one_piece_max": 0.9677,
+   "lone_dollar_mean": 0.0006649230249643544
+  },
+  {
+   "corpus": "gutenberg",
+   "V": 32000,
+   "tok": "unigram",
+   "one_piece_mean": 0.7494736,
+   "one_piece_min": 0.738259,
+   "one_piece_max": 0.759112,
+   "lone_dollar_mean": 0.21741950554907144
+  }
+ ],
+ "kn_above_wb_on_dev": {
+  "cells": 3788,
+  "worse": 283,
+  "share": 0.07470960929250264,
+  "max_bits": 0.006290674807537755,
+  "by_order": {
+   "2": 63,
+   "1": 220
+  }
+ },
+ "midpoint_sensitivity": [
+  {
+   "corpus": "wikitext",
+   "n": 2,
+   "B": 20000,
+   "gap_with": -0.08683118638390788,
+   "gap_without": -0.06221982121530019,
+   "moved": -0.024611365168607693
+  },
+  {
+   "corpus": "wikitext",
+   "n": 2,
+   "B": 50000,
+   "gap_with": 0.14490192110280908,
+   "gap_without": 0.13624662769623974,
+   "moved": 0.008655293406569342
+  },
+  {
+   "corpus": "wikitext",
+   "n": 3,
+   "B": 200000,
+   "gap_with": -0.03679383687755049,
+   "gap_without": -0.03929610257704894,
+   "moved": 0.0025022656994984557
+  },
+  {
+   "corpus": "gutenberg",
+   "n": 2,
+   "B": 20000,
+   "gap_with": -0.01778399647873421,
+   "gap_without": 0.01699502284385268,
+   "moved": -0.03477901932258689
+  },
+  {
+   "corpus": "gutenberg",
+   "n": 2,
+   "B": 50000,
+   "gap_with": 0.1742206790543513,
+   "gap_without": 0.1742206790543513,
+   "moved": 0.0
+  },
+  {
+   "corpus": "gutenberg",
+   "n": 3,
+   "B": 200000,
+   "gap_with": NaN,
+   "gap_without": NaN,
+   "moved": NaN
+  }
+ ],
+ "interpolation_error": [
+  {
+   "corpus": "wikitext",
+   "tok": "bpe",
+   "n": 2,
+   "B": 20000,
+   "direct_S": 19737,
+   "error_bits": 0.019514347640232188
+  },
+  {
+   "corpus": "wikitext",
+   "tok": "bpe",
+   "n": 2,
+   "B": 50000,
+   "direct_S": 49264,
+   "error_bits": -0.002053484345466927
+  },
+  {
+   "corpus": "wikitext",
+   "tok": "bpe",
+   "n": 3,
+   "B": 200000,
+   "direct_S": 197791,
+   "error_bits": -0.0015155925473990806
+  },
+  {
+   "corpus": "wikitext",
+   "tok": "unigram",
+   "n": 2,
+   "B": 20000,
+   "direct_S": 20153,
+   "error_bits": -0.020804165085483106
+  },
+  {
+   "corpus": "wikitext",
+   "tok": "unigram",
+   "n": 2,
+   "B": 50000,
+   "direct_S": 50250,
+   "error_bits": -0.032754466715806174
+  },
+  {
+   "corpus": "wikitext",
+   "tok": "unigram",
+   "n": 3,
+   "B": 200000,
+   "direct_S": 197029,
+   "error_bits": 0.012351961682208312
+  },
+  {
+   "corpus": "gutenberg",
+   "tok": "bpe",
+   "n": 2,
+   "B": 20000,
+   "direct_S": 20168,
+   "error_bits": 0.002507784882531894
+  },
+  {
+   "corpus": "gutenberg",
+   "tok": "bpe",
+   "n": 2,
+   "B": 50000,
+   "direct_S": 50113,
+   "error_bits": -0.002938851699720857
+  },
+  {
+   "corpus": "gutenberg",
+   "tok": "unigram",
+   "n": 2,
+   "B": 20000,
+   "direct_S": 19633,
+   "error_bits": -0.05525977233142143
+  },
+  {
+   "corpus": "gutenberg",
+   "tok": "unigram",
+   "n": 2,
+   "B": 50000,
+   "direct_S": 50258,
+   "error_bits": -0.005601733296586531
+  },
+  {
+   "corpus": "gutenberg",
+   "tok": "unigram",
+   "n": 3,
+   "B": 200000,
+   "direct_S": 200249,
+   "error_bits": 0.0031708481436396596
+  }
+ ],
+ "compressed_200k_wikitext": [
+  {
+   "contrast": "order3",
+   "budget_bytes": 396665,
+   "mean": -0.021485719182770778,
+   "ci_low": -0.05589944308208254,
+   "ci_high": 0.012928004716540986
+  },
+  {
+   "contrast": "best",
+   "budget_bytes": 396665,
+   "mean": -0.0006273796801927745,
+   "ci_low": -0.007428349515662904,
+   "ci_high": 0.006173590155277355
+  }
+ ],
+ "correlation_best_50k": [
+  {
+   "corpus": "wikitext",
+   "pearson_bpe_minus_unigram": -0.06068283995582352
+  },
+  {
+   "corpus": "gutenberg",
+   "pearson_bpe_minus_unigram": -0.11783314041504363
+  }
+ ],
+ "bootstrap_gutenberg_order2_20k": {
+  "low": -0.023396458568763785,
+  "high": -0.012355835166607227
+ }
+}

@@ -1,0 +1,1525 @@
+{
+  "metadata": {
+    "method_name": "SentencePiece BPE vs unigram tokenizer under isolated-word n-gram models",
+    "description": "This experiment measures whether the choice between SentencePiece BPE and SentencePiece unigram subword tokenizers changes the held-out cross-entropy of small n-gram models that predict isolated Engli...",
+    "gap_definition": "G = CE_test(BPE) - CE_test(unigram), bits per word token; positive = unigram better.",
+    "mode": "full",
+    "predict_fields": "The per-word predict_* values are log2 P(word) for replicate 0 under Kneser-Ney, and the output field is the test count. For the same-order fields (predict_*_n2_* and *_n3_*), each value is a weighted...",
+    "budgets_stored_ngrams": [
+      20000,
+      50000,
+      200000
+    ],
+    "vocabulary_grid": [
+      60,
+      100,
+      150
+    ],
+    "piece_orders": [
+      1,
+      2,
+      3
+    ],
+    "char_orders": [
+      1,
+      2,
+      3
+    ],
+    "replicates_per_corpus": 5,
+    "n_units_available": 655,
+    "contrasts": [
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "role": "primary",
+        "contrast": "fixed_n2_B20000",
+        "budget_stored_ngrams": 20000,
+        "n_replicates": 5,
+        "verdict": "BPE better",
+        "mean_gap_bits": -0.08683118638390788,
+        "sd_gap_bits": 0.04469091600389515,
+        "ci95_low": -0.14232228783269293,
+        "ci95_high": -0.03134008493512284,
+        "ci90_low": -0.12943909751164867,
+        "ci90_high": -0.04422327525616711,
+        "bootstrap95_low": -0.09279851855869302,
+        "bootstrap95_high": -0.08129080602409829,
+        "n_replicates_with_sign_of_mean": 5,
+        "t_test_p": 0.012209531660355303,
+        "holm_p": 0.012209531660355303,
+        "gap_bits_rep0": -0.05870468342487456,
+        "gap_bits_rep1": -0.15775743862953995,
+        "gap_bits_rep2": -0.04041731909369517,
+        "gap_bits_rep3": -0.08680788128972061,
+        "gap_bits_rep4": -0.0904686094817091
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "role": "primary",
+        "contrast": "fixed_n2_B50000",
+        "budget_stored_ngrams": 50000,
+        "n_replicates": 5,
+        "verdict": "unigram tokenizer better",
+        "mean_gap_bits": 0.14490192110280908,
+        "sd_gap_bits": 0.023595614808732953,
+        "ci95_low": 0.11560409567932178,
+        "ci95_high": 0.17419974652629638,
+        "ci90_low": 0.12240607745782152,
+        "ci90_high": 0.16739776474779666,
+        "bootstrap95_low": 0.1373088528185215,
+        "bootstrap95_high": 0.15250187478441238,
+        "n_replicates_with_sign_of_mean": 5,
+        "t_test_p": 0.00016294432567390166,
+        "holm_p": 0.000488832977021705,
+        "gap_bits_rep0": 0.17121011944054843,
+        "gap_bits_rep1": 0.15159038356570953,
+        "gap_bits_rep2": 0.1118813507944143,
+        "gap_bits_rep3": 0.13077532972228845,
+        "gap_bits_rep4": 0.1590524219910847
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "role": "primary",
+        "contrast": "fixed_n3_B200000",
+        "budget_stored_ngrams": 200000,
+        "n_replicates": 5,
+        "verdict": "BPE better",
+        "mean_gap_bits": -0.03679383687755049,
+        "sd_gap_bits": 0.00811178557476389,
+        "ci95_low": -0.04686594898688344,
+        "ci95_high": -0.026721724768217537,
+        "ci90_low": -0.04452753915446747,
+        "ci90_high": -0.029060134600633506,
+        "bootstrap95_low": -0.04142329607992556,
+        "bootstrap95_high": -0.03185431349015721,
+        "n_replicates_with_sign_of_mean": 5,
+        "t_test_p": 0.0005320383261329637,
+        "holm_p": 0.0010640766522659274,
+        "gap_bits_rep0": -0.04239583221327692,
+        "gap_bits_rep1": -0.024220466783203776,
+        "gap_bits_rep2": -0.037864685591820546,
+        "gap_bits_rep3": -0.03449160274104024,
+        "gap_bits_rep4": -0.04499659705841097
+      }
+    ],
+    "verdicts": [
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n2_B20000",
+        "verdict": "BPE better",
+        "n_replicates": 5,
+        "mean_gap_bits": -0.08683118638390788
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n2_B50000",
+        "verdict": "unigram tokenizer better",
+        "n_replicates": 5,
+        "mean_gap_bits": 0.14490192110280908
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n3_B200000",
+        "verdict": "BPE better",
+        "n_replicates": 5,
+        "mean_gap_bits": -0.03679383687755049
+      }
+    ],
+    "yardstick": [
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "budget_stored_ngrams": 20000,
+        "ce_char_largest_order_within_budget": 17.049599611758012,
+        "char_largest_order": 3.0,
+        "ce_char_interpolated": 16.27206973884792,
+        "ce_bpe_best": 12.70937629884968,
+        "ce_unigram_best": 13.348037004721032,
+        "ce_lookup_table_witten_bell_chars": 12.805653429974631,
+        "lookup_table_actual_size": 20000.0,
+        "n_replicates_with_bpe_and_unigram": 5,
+        "n_replicates_with_char": 5,
+        "bpe_minus_char_largest_bits": -4.340223312908332,
+        "unigram_minus_char_largest_bits": -3.70156260703698,
+        "bpe_minus_unigram_bits": -0.6386607058713523,
+        "tokenizer_gap_as_fraction_of_gain_over_char_largest": 0.1471492731657149,
+        "tokenizer_gap_as_fraction_of_gain_over_char_interpolated": 0.17926344677909403
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "budget_stored_ngrams": 50000,
+        "ce_char_largest_order_within_budget": 17.049599611758012,
+        "char_largest_order": 3.0,
+        "ce_char_interpolated": 14.888129263358021,
+        "ce_bpe_best": 12.087141829500123,
+        "ce_unigram_best": 13.099571066419145,
+        "ce_lookup_table_witten_bell_chars": 11.755748156513997,
+        "lookup_table_actual_size": 50000.0,
+        "n_replicates_with_bpe_and_unigram": 5,
+        "n_replicates_with_char": 5,
+        "bpe_minus_char_largest_bits": -4.962457782257889,
+        "unigram_minus_char_largest_bits": -3.950028545338867,
+        "bpe_minus_unigram_bits": -1.0124292369190222,
+        "tokenizer_gap_as_fraction_of_gain_over_char_largest": 0.2040177027880674,
+        "tokenizer_gap_as_fraction_of_gain_over_char_interpolated": 0.3614544016445543
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "budget_stored_ngrams": 200000,
+        "ce_char_largest_order_within_budget": 14.16836058307852,
+        "char_largest_order": 4.0,
+        "ce_char_interpolated": 12.729930790395553,
+        "ce_bpe_best": 11.450656117426472,
+        "ce_unigram_best": 11.424313499965775,
+        "ce_lookup_table_witten_bell_chars": 11.476833501892528,
+        "lookup_table_actual_size": 118705.4,
+        "n_replicates_with_bpe_and_unigram": 5,
+        "n_replicates_with_char": 5,
+        "bpe_minus_char_largest_bits": -2.717704465652048,
+        "unigram_minus_char_largest_bits": -2.7440470831127453,
+        "bpe_minus_unigram_bits": 0.026342617460697326,
+        "tokenizer_gap_as_fraction_of_gain_over_char_largest": 0.009599914528731495,
+        "tokenizer_gap_as_fraction_of_gain_over_char_interpolated": 0.02017636994683639
+      }
+    ],
+    "predictions_check": [
+      {
+        "prediction": "i",
+        "quantity": "matched-size gap order 2 at 50000 stored n-grams",
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "n_replicates": 5,
+        "observed_mean_gap_bits": 0.14490192110280908,
+        "ci95_low": 0.11560409567932178,
+        "ci95_high": 0.17419974652629638,
+        "predicted_low": 0.08,
+        "predicted_high": 0.14,
+        "sign_as_predicted": true,
+        "inside_predicted_range": false
+      },
+      {
+        "prediction": "ii",
+        "quantity": "matched-size gap order 2 at 20000 stored n-grams",
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "n_replicates": 5,
+        "observed_mean_gap_bits": -0.08683118638390788,
+        "ci95_low": -0.14232228783269293,
+        "ci95_high": -0.03134008493512284,
+        "predicted_low": -0.07,
+        "predicted_high": -0.01,
+        "sign_as_predicted": true,
+        "inside_predicted_range": false
+      },
+      {
+        "prediction": "iii",
+        "quantity": "matched-size gap order 3 at 200000 stored n-grams",
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "n_replicates": 5,
+        "observed_mean_gap_bits": -0.03679383687755049,
+        "ci95_low": -0.04686594898688344,
+        "ci95_high": -0.026721724768217537,
+        "predicted_low": -0.04,
+        "predicted_high": -0.02,
+        "sign_as_predicted": true,
+        "inside_predicted_range": true
+      }
+    ],
+    "checks": {
+      "wikitext_article_count": {
+        "value": 29443,
+        "limit": 29443,
+        "pass": true,
+        "note": "stripped heading regex ^= ([^=]+) =$ over train-00000 then train-00001; heading row belongs to its article"
+      },
+      "wikitext_word_count": {
+        "value": 83681267,
+        "limit": 83681267,
+        "pass": true,
+        "note": "clean(): lowercase, @-@/@,@/@.@ -> space, [a-z]+, drop words longer than 30 letters"
+      },
+      "wikitext_rest_size": {
+        "value": 23034,
+        "limit": 23034,
+        "pass": true,
+        "note": "pilot=6409 ids; rest = sorted(set(ids)-set(pilot))"
+      },
+      "gutenberg_eligible_books": {
+        "value": 3944,
+        "limit": 3250,
+        "pass": true,
+        "note": "books scanned=5220, eligible before title-dedupe=4016, after dedupe=3944, spare_used=False, bad_metadata=0"
+      },
+      "replicate_targets_met": {
+        "value": 30,
+        "limit": 30,
+        "pass": true,
+        "note": "30/30 (corpus, rep, split) word targets met; overshoot min=0 max=4613 words"
+      },
+      "train500k_exact": {
+        "value": 10,
+        "limit": 10,
+        "pass": true,
+        "note": "first 500000 training words in document order for every (corpus, rep)"
+      },
+      "pairwise_disjointness": {
+        "value": 0,
+        "limit": 0,
+        "pass": true,
+        "note": "wikitext ids: no overlaps among 17 groups | gutenberg text_id and lower(title): text_id: no overlaps among 16 groups; lower(title): no overlaps among 16 groups"
+      },
+      "unsmoothed_max_err": {
+        "value": 7.105427357601002e-15,
+        "limit": 1e-09,
+        "pass": true,
+        "note": "max over 655 units"
+      },
+      "dsep_assertions": {
+        "value": 68,
+        "limit": null,
+        "pass": true,
+        "note": "dsep units whose '$'-separate assertions passed; fallback (appended '$') used in 0"
+      },
+      "hard_vocab_limit_false_count": {
+        "value": 6,
+        "limit": null,
+        "pass": true,
+        "note": "of 655 units"
+      },
+      "tune_failures": {
+        "value": 0,
+        "limit": 0,
+        "pass": true,
+        "note": "(unit, order) cells with a restart/Powell flag out of 3815; Powell fallbacks: 0"
+      },
+      "kn_dev_worse_than_wb": {
+        "value": 0.0747,
+        "limit": 0.05,
+        "pass": false,
+        "note": "fraction of (unit, order) cells with tuned KN dev CE > WB dev CE (285 of 3815); the plan says 'rarely' and gives no number, 5% is our reading. Cells by order: {'1': 220, '2': 65}; max excess 0.00629 b..."
+      },
+      "predictions_frozen_before_units": {
+        "value": "5bb29cb81a02efec605819204f88b81495c00cfbcda13d92a37a11d5deb2d079",
+        "limit": null,
+        "pass": true,
+        "note": "mtime before first stored unit: True; sha256 identical in all units: True"
+      },
+      "failed_units": {
+        "value": 0,
+        "limit": 0,
+        "pass": true,
+        "note": "last units run, stages ['ref', 'tuning_check', 'determinism', 'batch1', 'batch2', 'dsep', 'interp', 'ts']: []"
+      },
+      "runtime_cut_rule": {
+        "value": 177.6,
+        "limit": 180,
+        "pass": true,
+        "note": "projected wall minutes for the whole queue with 2 workers (timing units wikitext r0 V=100/1000/11000, training-size units priced as main units, i.e. an over-estimate); at or under the plan limit of ab..."
+      },
+      "tuning_check": {
+        "value": 0.00011533953852982393,
+        "limit": 0.002,
+        "pass": true,
+        "note": "max |tuned-Powell| bits; also tuned<=closed form. n=1 tuned=17.575240 closed=17.575240 powell=17.575239 (nfev 248); n=2 tuned=13.418645 closed=13.421270 powell=13.418634 (nfev 491); n=4 tuned=11.28724..."
+      },
+      "determinism": {
+        "value": 0,
+        "limit": 0,
+        "pass": true,
+        "note": "units differing in seg/ce_dev/ce_test after a fresh-process recompute (2/2 compared)"
+      },
+      "interpolation_endpoints": {
+        "value": 0.0,
+        "limit": 1e-12,
+        "pass": true,
+        "note": "interpolation returns the endpoint values at S=B, never extrapolates or bridges a missing V"
+      },
+      "decomposition_additivity": {
+        "value": 2.220446049250313e-16,
+        "limit": 1e-09,
+        "pass": true,
+        "note": "max |sum of word-group parts - gap| bits, gap = frequency-weighted per-word loss difference (log2 P stored as float32); max |that gap - gap from the units' float64 test CE| = 5.0e-08 bits"
+      },
+      "pilot_sanity": {
+        "value": 0.12686253456868357,
+        "limit": 0.5,
+        "pass": true,
+        "note": "max |WB test CE - pilot| bits, wikitext r0 V=1000 orders 1-3 (6/6 cells); bpe V=1000 order-2 S=53443 (pilot about 53000); bpe V=330 order-2 S=23435 (pilot about 21000); unigram V=1000 order-2 S=47744 ..."
+      },
+      "incomplete_contrasts": {
+        "value": 2,
+        "limit": 0,
+        "pass": false,
+        "note": "of 24 primary and robustness contrasts with fewer than 5 usable replicates"
+      },
+      "test_run_schema_validation": {
+        "value": "PASSED",
+        "limit": "PASSED",
+        "pass": true,
+        "note": "test-mode pipeline run through to method_out.json (8.1 MB) and validated against exp_gen_sol_out before the full run finished; full file estimated at about 60 MB, under the 100 MB limit"
+      },
+      "interpolation_check": {
+        "value": 0.05525977233142143,
+        "limit": 0.01,
+        "pass": false,
+        "note": "max |direct-interpolated| KN test CE bits; rows {'ok': 11, 'unattainable': 1}; midpoints added: [('gutenberg', 406), ('wikitext', 269), ('wikitext', 612), ('wikitext', 866), ('wikitext', 1225)]"
+      },
+      "full_output_schema_validation": {
+        "value": "PASSED",
+        "limit": "PASSED",
+        "pass": true,
+        "note": "full-mode method_out.json validated against exp_gen_sol_out"
+      },
+      "full_output_size_mb": {
+        "value": 62.3,
+        "limit": 100,
+        "pass": true,
+        "note": "size of full-mode method_out.json"
+      }
+    },
+    "toy_tests": {
+      "a_kn_vs_reference": {
+        "value": 7.105427357601002e-15,
+        "limit": 1e-09,
+        "pass": true
+      },
+      "a_wb_vs_reference": {
+        "value": 0.0,
+        "limit": 1e-09,
+        "pass": true
+      },
+      "b_sums_to_one": {
+        "value": 2.3314683517128287e-15,
+        "limit": 1e-09,
+        "pass": true
+      },
+      "c_gradient": {
+        "value": 4.446165005611569e-09,
+        "limit": 1e-05,
+        "pass": true
+      },
+      "d_unsmoothed_count_over_N": {
+        "value": 1.7763568394002505e-15,
+        "limit": 1e-09,
+        "pass": true
+      },
+      "e_S_vs_set": {
+        "value": 0.0,
+        "limit": 0,
+        "pass": true
+      },
+      "f_hand_bos_raw_counts": {
+        "value": 0.0,
+        "limit": 1e-09,
+        "pass": true
+      }
+    },
+    "FIXED_HERE": [
+      "Verdict precedence: equivalent (90% t interval inside [-0.02, +0.02] bits), then Holm-adjusted p < 0.05 (unigram tokenizer better / BPE better), else undecided; fewer than 5 replicates is incomplete.",
+      "SentencePiece training rows are ordered alphabetically by the bare word.",
+      "The bare <s> unigram is not counted in S (S+1 is also stored)."
+    ],
+    "versions": {
+      "python": "3.12.14",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "pyarrow": "27.0.0",
+      "huggingface_hub": "2.8.0",
+      "sentencepiece": "0.2.3",
+      "loguru": "0.8.0",
+      "psutil": "7.2.2"
+    },
+    "predictions_sha256": "5bb29cb81a02efec605819204f88b81495c00cfbcda13d92a37a11d5deb2d079",
+    "data_manifest_summary": {
+      "schema": "data_manifest_v1",
+      "mode": "full",
+      "generated_utc": "2026-12-23T16:08:47Z",
+      "targets": {
+        "train": 5000000,
+        "dev": 500000,
+        "test": 1000000,
+        "train500k": 500000
+      },
+      "versions": {
+        "python": "3.12.14",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pandas": "3.1.2",
+        "pyarrow": "27.0.0",
+        "huggingface_hub": "2.8.0",
+        "sentencepiece": "0.2.3",
+        "loguru": "0.8.0",
+        "psutil": "7.2.2"
+      },
+      "corpora": {
+        "wikitext": {
+          "source_files": [
+            "wikitext-103-raw-v1/train-00000-of-00002.parquet",
+            "wikitext-103-raw-v1/train-00001-of-00002.parquet"
+          ],
+          "source": {
+            "repo": "Salesforce/wikitext",
+            "snapshot": "b08601e04326c79dfdd32d625aee71d232d685c3",
+            "column": "text"
+          },
+          "article_count": 29443,
+          "total_cleaned_words": 83681267,
+          "pilot_ids": "list of 6409 items",
+          "reserved_ids": "list of 11665 items",
+          "replicates": {
+            "0": {
+              "ids": {
+                "train": "list of 1743 items",
+                "dev": "list of 173 items",
+                "test": "list of 360 items"
+              },
+              "totals": {
+                "train": {
+                  "docs": 1743,
+                  "words": 5003582,
+                  "types": 107799
+                },
+                "train500k": {
+                  "docs": 166,
+                  "words": 500000,
+                  "types": 30032
+                },
+                "dev": {
+                  "docs": 173,
+                  "words": 502725,
+                  "types": 30919
+                },
+                "test": {
+                  "docs": 360,
+                  "words": 1002101,
+                  "types": 44426
+                }
+              },
+              "train_sha256": "09680be70dca1c8830fce5119e009dc2ecb77a3e3e5c5f1434447c18a7a490cb",
+              "train500k_sha256": "c27eb9ad12449aab77411e2b415d83d92e733a74bfd0b3e16e221997a9496253",
+              "files": {
+                "counts_train": "counts_wikitext_r0_train.parquet",
+                "counts_train500k": "counts_wikitext_r0_train500k.parquet",
+                "counts_dev": "counts_wikitext_r0_dev.parquet",
+                "counts_test": "counts_wikitext_r0_test.parquet",
+                "docs": "docs_wikitext_r0.parquet"
+              },
+              "seconds": 4.66
+            },
+            "1": {
+              "ids": {
+                "train": "list of 1782 items",
+                "dev": "list of 194 items",
+                "test": "list of 341 items"
+              },
+              "totals": {
+                "train": {
+                  "docs": 1782,
+                  "words": 5000312,
+                  "types": 107998
+                },
+                "train500k": {
+                  "docs": 166,
+                  "words": 500000,
+                  "types": 31705
+                },
+                "dev": {
+                  "docs": 194,
+                  "words": 500840,
+                  "types": 31730
+                },
+                "test": {
+                  "docs": 341,
+                  "words": 1002550,
+                  "types": 45874
+                }
+              },
+              "train_sha256": "a3fb8cdf328dfe7b6e5dc43c797345b49cda2e58a41581b758b277f0247a6c33",
+              "train500k_sha256": "ac5774e8ae7b564a770cd6112ad8fe086656c96648f21c7ad311b522cfb8892d",
+              "files": {
+                "counts_train": "counts_wikitext_r1_train.parquet",
+                "counts_train500k": "counts_wikitext_r1_train500k.parquet",
+                "counts_dev": "counts_wikitext_r1_dev.parquet",
+                "counts_test": "counts_wikitext_r1_test.parquet",
+                "docs": "docs_wikitext_r1.parquet"
+              },
+              "seconds": 5.43
+            },
+            "2": {
+              "ids": {
+                "train": "list of 1708 items",
+                "dev": "list of 172 items",
+                "test": "list of 350 items"
+              },
+              "totals": {
+                "train": {
+                  "docs": 1708,
+                  "words": 5003125,
+                  "types": 107077
+                },
+                "train500k": {
+                  "docs": 165,
+                  "words": 500000,
+                  "types": 31390
+                },
+                "dev": {
+                  "docs": 172,
+                  "words": 501400,
+                  "types": 30124
+                },
+                "test": {
+                  "docs": 350,
+                  "words": 1004042,
+                  "types": 45080
+                }
+              },
+              "train_sha256": "b43eff2e13c1710769ed6cd60634e1693f0050a35fae8091b251bdc3c19b4142",
+              "train500k_sha256": "8f4764d12d524461b0ad081666501f3db3ec772ab5be980d10cef2b5736ce0a4",
+              "files": {
+                "counts_train": "counts_wikitext_r2_train.parquet",
+                "counts_train500k": "counts_wikitext_r2_train500k.parquet",
+                "counts_dev": "counts_wikitext_r2_dev.parquet",
+                "counts_test": "counts_wikitext_r2_test.parquet",
+                "docs": "docs_wikitext_r2.parquet"
+              },
+              "seconds": 3.8
+            },
+            "3": {
+              "ids": {
+                "train": "list of 1714 items",
+                "dev": "list of 168 items",
+                "test": "list of 355 items"
+              },
+              "totals": {
+                "train": {
+                  "docs": 1714,
+                  "words": 5003950,
+                  "types": 105457
+                },
+                "train500k": {
+                  "docs": 177,
+                  "words": 500000,
+                  "types": 30819
+                },
+                "dev": {
+                  "docs": 168,
+                  "words": 501129,
+                  "types": 31069
+                },
+                "test": {
+                  "docs": 355,
+                  "words": 1000429,
+                  "types": 45743
+                }
+              },
+              "train_sha256": "e328cc158d00ede1927caaa1bf1ea949aec841b2a1fb25a318cfb0633e35959f",
+              "train500k_sha256": "2e260f839c384498fb25a25f5a1673e2dac151785fc2ce6e684058aaff48afdf",
+              "files": {
+                "counts_train": "counts_wikitext_r3_train.parquet",
+                "counts_train500k": "counts_wikitext_r3_train500k.parquet",
+                "counts_dev": "counts_wikitext_r3_dev.parquet",
+                "counts_test": "counts_wikitext_r3_test.parquet",
+                "docs": "docs_wikitext_r3.parquet"
+              },
+              "seconds": 5.02
+            },
+            "4": {
+              "ids": {
+                "train": "list of 1790 items",
+                "dev": "list of 174 items",
+                "test": "list of 345 items"
+              },
+              "totals": {
+                "train": {
+                  "docs": 1790,
+                  "words": 5001720,
+                  "types": 105434
+                },
+                "train500k": {
+                  "docs": 171,
+                  "words": 500000,
+                  "types": 30615
+                },
+                "dev": {
+                  "docs": 174,
+                  "words": 504613,
+                  "types": 30995
+                },
+                "test": {
+                  "docs": 345,
+                  "words": 1001600,
+                  "types": 45971
+                }
+              },
+              "train_sha256": "f8e46289fe653894181cadcd45398dc1563b7d2048c8f5cf47c2b6664895ae7a",
+              "train500k_sha256": "fbea35ceb6e3216ccdcbc49889ad96d2570a958104414e68ffab875313b32852",
+              "files": {
+                "counts_train": "counts_wikitext_r4_train.parquet",
+                "counts_train500k": "counts_wikitext_r4_train500k.parquet",
+                "counts_dev": "counts_wikitext_r4_dev.parquet",
+                "counts_test": "counts_wikitext_r4_test.parquet",
+                "docs": "docs_wikitext_r4.parquet"
+              },
+              "seconds": 3.98
+            }
+          }
+        },
+        "gutenberg": {
+          "source_files": [
+            "data/train-00000-of-00037-f5fce855b93d2d02.parquet",
+            "data/train-00001-of-00037-9f227d74fc154ce9.parquet",
+            "data/train-00002-of-00037-bea1b37be317e1da.parquet"
+          ],
+          "source": {
+            "repo": "sedthh/gutenberg_english",
+            "snapshot": "28973b04f28fd7be4a6186a042bc26159d4366ca",
+            "columns": [
+              "TEXT",
+              "METADATA"
+            ]
+          },
+          "spare_used": false,
+          "spare_file": null,
+          "books_scanned": 5220,
+          "books_bad_metadata": 0,
+          "eligible_books_before_dedupe": 4016,
+          "eligible_books": 3944,
+          "eligible_total_cleaned_words": 359083518,
+          "file_stats": {
+            "data/train-00000-of-00037-f5fce855b93d2d02.parquet": {
+              "books_scanned": 1305,
+              "books_bad_metadata": 0,
+              "eligible": 1028,
+              "seconds": 39.78
+            },
+            "data/train-00001-of-00037-9f227d74fc154ce9.parquet": {
+              "books_scanned": 1305,
+              "books_bad_metadata": 0,
+              "eligible": 1011,
+              "seconds": 40.41
+            },
+            "data/train-00002-of-00037-bea1b37be317e1da.parquet": {
+              "books_scanned": 1305,
+              "books_bad_metadata": 0,
+              "eligible": 1065,
+              "seconds": 49.21
+            },
+            "data/train-00003-of-00037-04e66b9f8137658b.parquet": {
+              "books_scanned": 1305,
+              "books_bad_metadata": 0,
+              "eligible": 912,
+              "seconds": 41.63
+            }
+          },
+          "reserved_ids": "list of 694 items",
+          "reserved_titles": "list of 694 items",
+          "replicates": {
+            "0": {
+              "ids": {
+                "train": "list of 500 items",
+                "dev": "list of 50 items",
+                "test": "list of 100 items"
+              },
+              "titles": {
+                "train": "list of 500 items",
+                "dev": "list of 50 items",
+                "test": "list of 100 items"
+              },
+              "totals": {
+                "train": {
+                  "docs": 500,
+                  "words": 5000000,
+                  "types": 72166
+                },
+                "train500k": {
+                  "docs": 50,
+                  "words": 500000,
+                  "types": 24214
+                },
+                "dev": {
+                  "docs": 50,
+                  "words": 500000,
+                  "types": 24533
+                },
+                "test": {
+                  "docs": 100,
+                  "words": 1000000,
+                  "types": 36486
+                }
+              },
+              "train_sha256": "a702681cfd56e2d4004f44f7ce0175e097159507b7efb24ed0d6c592817f36d5",
+              "train500k_sha256": "c589dceab264d031bb90485fd2008edc9f23b7eb19d2efd95521f628587afc79",
+              "files": {
+                "counts_train": "counts_gutenberg_r0_train.parquet",
+                "counts_train500k": "counts_gutenberg_r0_train500k.parquet",
+                "counts_dev": "counts_gutenberg_r0_dev.parquet",
+                "counts_test": "counts_gutenberg_r0_test.parquet",
+                "docs": "docs_gutenberg_r0.parquet"
+              },
+              "diagnostics": [],
+              "seconds": 4.66
+            },
+            "1": {
+              "ids": {
+                "train": "list of 500 items",
+                "dev": "list of 50 items",
+                "test": "list of 100 items"
+              },
+              "titles": {
+                "train": "list of 500 items",
+                "dev": "list of 50 items",
+                "test": "list of 100 items"
+              },
+              "totals": {
+                "train": {
+                  "docs": 500,
+                  "words": 5000000,
+                  "types": 69929
+                },
+                "train500k": {
+                  "docs": 50,
+                  "words": 500000,
+                  "types": 24172
+                },
+                "dev": {
+                  "docs": 50,
+                  "words": 500000,
+                  "types": 24649
+                },
+                "test": {
+                  "docs": 100,
+                  "words": 1000000,
+                  "types": 34570
+                }
+              },
+              "train_sha256": "63633c0b7edf56299d130517afae282fe4594d169c70b3b3d20ee1d67afc0d68",
+              "train500k_sha256": "de22c697ffacf3de890b227f9a0c8cf4c6dcaaf3851c3699a2c6cc57485016a3",
+              "files": {
+                "counts_train": "counts_gutenberg_r1_train.parquet",
+                "counts_train500k": "counts_gutenberg_r1_train500k.parquet",
+                "counts_dev": "counts_gutenberg_r1_dev.parquet",
+                "counts_test": "counts_gutenberg_r1_test.parquet",
+                "docs": "docs_gutenberg_r1.parquet"
+              },
+              "diagnostics": [],
+              "seconds": 5.08
+            },
+            "2": {
+              "ids": {
+                "train": "list of 500 items",
+                "dev": "list of 50 items",
+                "test": "list of 100 items"
+              },
+              "titles": {
+                "train": "list of 500 items",
+                "dev": "list of 50 items",
+                "test": "list of 100 items"
+              },
+              "totals": {
+                "train": {
+                  "docs": 500,
+                  "words": 5000000,
+                  "types": 69780
+                },
+                "train500k": {
+                  "docs": 50,
+                  "words": 500000,
+                  "types": 26770
+                },
+                "dev": {
+                  "docs": 50,
+                  "words": 500000,
+                  "types": 23593
+                },
+                "test": {
+                  "docs": 100,
+                  "words": 1000000,
+                  "types": 32776
+                }
+              },
+              "train_sha256": "a43a313095121ef968c504e4082ac01414dd93383711af5ed5381f7bed1b0bbc",
+              "train500k_sha256": "1a9e7888ca56cfc67b97226b057f915e32d56694f664dc9ffb50df606f873023",
+              "files": {
+                "counts_train": "counts_gutenberg_r2_train.parquet",
+                "counts_train500k": "counts_gutenberg_r2_train500k.parquet",
+                "counts_dev": "counts_gutenberg_r2_dev.parquet",
+                "counts_test": "counts_gutenberg_r2_test.parquet",
+                "docs": "docs_gutenberg_r2.parquet"
+              },
+              "diagnostics": [],
+              "seconds": 5.82
+            },
+            "3": {
+              "ids": {
+                "train": "list of 500 items",
+                "dev": "list of 50 items",
+                "test": "list of 100 items"
+              },
+              "titles": {
+                "train": "list of 500 items",
+                "dev": "list of 50 items",
+                "test": "list of 100 items"
+              },
+              "totals": {
+                "train": {
+                  "docs": 500,
+                  "words": 5000000,
+                  "types": 72243
+                },
+                "train500k": {
+                  "docs": 50,
+                  "words": 500000,
+                  "types": 24981
+                },
+                "dev": {
+                  "docs": 50,
+                  "words": 500000,
+                  "types": 25176
+                },
+                "test": {
+                  "docs": 100,
+                  "words": 1000000,
+                  "types": 34774
+                }
+              },
+              "train_sha256": "2e4757a7cc2c7db7a4f9e37c7595f2f800d1ed7b456a6ae49e3bc9052446c5b2",
+              "train500k_sha256": "b31ce3298022bf4cb11a7d7ac7acc58211c5a71331b9a9714d595e7cbd9fa7d0",
+              "files": {
+                "counts_train": "counts_gutenberg_r3_train.parquet",
+                "counts_train500k": "counts_gutenberg_r3_train500k.parquet",
+                "counts_dev": "counts_gutenberg_r3_dev.parquet",
+                "counts_test": "counts_gutenberg_r3_test.parquet",
+                "docs": "docs_gutenberg_r3.parquet"
+              },
+              "diagnostics": [
+                {
+                  "doc_id": 5424,
+                  "title": "Icelandic Primer with Grammar, Notes and Glossary",
+                  "tokens": 10000,
+                  "in_top5k": 3620,
+                  "fraction": 0.362
+                }
+              ],
+              "seconds": 5.39
+            },
+            "4": {
+              "ids": {
+                "train": "list of 500 items",
+                "dev": "list of 50 items",
+                "test": "list of 100 items"
+              },
+              "titles": {
+                "train": "list of 500 items",
+                "dev": "list of 50 items",
+                "test": "list of 100 items"
+              },
+              "totals": {
+                "train": {
+                  "docs": 500,
+                  "words": 5000000,
+                  "types": 68938
+                },
+                "train500k": {
+                  "docs": 50,
+                  "words": 500000,
+                  "types": 24928
+                },
+                "dev": {
+                  "docs": 50,
+                  "words": 500000,
+                  "types": 23974
+                },
+                "test": {
+                  "docs": 100,
+                  "words": 1000000,
+                  "types": 33176
+                }
+              },
+              "train_sha256": "15ae465395620f57f119dc4515f2c4d86f631f6e7f975a0c763934b50608a704",
+              "train500k_sha256": "c78bdc1d229a8d646807aa090ff5e1fd79bf027e7d5ec1ccf54fa8df6a4a086b",
+              "files": {
+                "counts_train": "counts_gutenberg_r4_train.parquet",
+                "counts_train500k": "counts_gutenberg_r4_train500k.parquet",
+                "counts_dev": "counts_gutenberg_r4_dev.parquet",
+                "counts_test": "counts_gutenberg_r4_test.parquet",
+                "docs": "docs_gutenberg_r4.parquet"
+              },
+              "diagnostics": [],
+              "seconds": 5.48
+            }
+          }
+        }
+      }
+    },
+    "interp_sensitivity": [
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n2_B20000",
+        "all_units_n_replicates": 5,
+        "all_units_mean_gap_bits": -0.08683118638390788,
+        "all_units_ci95_low": -0.14232228783269293,
+        "all_units_ci95_high": -0.03134008493512284,
+        "all_units_verdict": "BPE better",
+        "original_grid_n_replicates": 5,
+        "original_grid_mean_gap_bits": -0.06221982121530019,
+        "original_grid_ci95_low": -0.11270166943244664,
+        "original_grid_ci95_high": -0.011737972998153746,
+        "original_grid_verdict": "BPE better",
+        "mean_gap_difference_bits": -0.024611365168607693
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n2_B50000",
+        "all_units_n_replicates": 5,
+        "all_units_mean_gap_bits": 0.14490192110280908,
+        "all_units_ci95_low": 0.11560409567932178,
+        "all_units_ci95_high": 0.17419974652629638,
+        "all_units_verdict": "unigram tokenizer better",
+        "original_grid_n_replicates": 5,
+        "original_grid_mean_gap_bits": 0.13624662769623974,
+        "original_grid_ci95_low": 0.10798481560428175,
+        "original_grid_ci95_high": 0.16450843978819774,
+        "original_grid_verdict": "unigram tokenizer better",
+        "mean_gap_difference_bits": 0.008655293406569342
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n3_B200000",
+        "all_units_n_replicates": 5,
+        "all_units_mean_gap_bits": -0.03679383687755049,
+        "all_units_ci95_low": -0.04686594898688344,
+        "all_units_ci95_high": -0.026721724768217537,
+        "all_units_verdict": "BPE better",
+        "original_grid_n_replicates": 5,
+        "original_grid_mean_gap_bits": -0.03929610257704894,
+        "original_grid_ci95_low": -0.04839247917350691,
+        "original_grid_ci95_high": -0.030199725980590973,
+        "original_grid_verdict": "BPE better",
+        "mean_gap_difference_bits": 0.0025022656994984557
+      }
+    ],
+    "fixed_yardstick": [
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n2_B20000",
+        "budget_stored_ngrams": 20000,
+        "n_replicates": 5,
+        "ce_bpe": 15.38494811760593,
+        "ce_unigram": 15.471779303989837,
+        "ce_char_largest_order_within_budget": 17.049599611758012,
+        "ce_char_interpolated": 16.27206973884792,
+        "mean_gap_bits": -0.08683118638390788,
+        "gap_share_char_largest": 0.052161780822559976,
+        "gap_share_char_interpolated": 0.09787968673601048
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n2_B50000",
+        "budget_stored_ngrams": 50000,
+        "n_replicates": 5,
+        "ce_bpe": 13.624635537255893,
+        "ce_unigram": 13.479733616153084,
+        "ce_char_largest_order_within_budget": 17.049599611758012,
+        "ce_char_interpolated": 14.888129263358021,
+        "mean_gap_bits": 0.14490192110280908,
+        "gap_share_char_largest": 0.04059029702549237,
+        "gap_share_char_interpolated": 0.10288438578348165
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n3_B200000",
+        "budget_stored_ngrams": 200000,
+        "n_replicates": 5,
+        "ce_bpe": 11.74853533083596,
+        "ce_unigram": 11.78532916771351,
+        "ce_char_largest_order_within_budget": 14.16836058307852,
+        "ce_char_interpolated": 12.729930790395553,
+        "mean_gap_bits": -0.03679383687755049,
+        "gap_share_char_largest": 0.015205162787458305,
+        "gap_share_char_interpolated": 0.03749134614303386
+      }
+    ],
+    "compressed_contrasts": [
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n2_B20000",
+        "stored_ngram_budget_B": 20000,
+        "compressed_budget_bytes": 38622.62315209457,
+        "n_values_in_compressed_budget": 10,
+        "n_values_expected": 10,
+        "complete": true,
+        "n_replicates": 5,
+        "mean_gap_bits": -0.08614268100045841,
+        "sd_gap_bits": 0.05385854669187356,
+        "ci95_low": -0.15301689942333424,
+        "ci95_high": -0.01926846257758258,
+        "t_test_p": 0.02324187202708574,
+        "gap_bits_rep0": -0.026924839560448888,
+        "status_bpe_rep0": "ok",
+        "selected_bpe_rep0": "V269:n2:w0.832+V330:n2:w0.168",
+        "status_unigram_rep0": "ok",
+        "selected_unigram_rep0": "V269:n2:w0.714+V330:n2:w0.286",
+        "gap_bits_rep1": -0.16618050209601165,
+        "status_bpe_rep1": "ok",
+        "selected_bpe_rep1": "V269:n2:w0.830+V330:n2:w0.170",
+        "status_unigram_rep1": "ok",
+        "selected_unigram_rep1": "V220:n2:w0.020+V269:n2:w0.980",
+        "gap_bits_rep2": -0.04826018489381312,
+        "status_bpe_rep2": "ok",
+        "selected_bpe_rep2": "V269:n2:w0.760+V330:n2:w0.240",
+        "status_unigram_rep2": "ok",
+        "selected_unigram_rep2": "V269:n2:w0.586+V330:n2:w0.414",
+        "gap_bits_rep3": -0.1020738855573331,
+        "status_bpe_rep3": "ok",
+        "selected_bpe_rep3": "V269:n2:w0.779+V330:n2:w0.221",
+        "status_unigram_rep3": "ok",
+        "selected_unigram_rep3": "V269:n2:w0.561+V330:n2:w0.439",
+        "gap_bits_rep4": -0.08727399289468529,
+        "status_bpe_rep4": "ok",
+        "selected_bpe_rep4": "V269:n2:w0.691+V330:n2:w0.309",
+        "status_unigram_rep4": "ok",
+        "selected_unigram_rep4": "V269:n2:w0.649+V330:n2:w0.351"
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n2_B50000",
+        "stored_ngram_budget_B": 50000,
+        "compressed_budget_bytes": 94796.90221762609,
+        "n_values_in_compressed_budget": 10,
+        "n_values_expected": 10,
+        "complete": true,
+        "n_replicates": 5,
+        "mean_gap_bits": 0.09745761132913486,
+        "sd_gap_bits": 0.07742559774621258,
+        "ci95_low": 0.001321034068256205,
+        "ci95_high": 0.1935941885900135,
+        "t_test_p": 0.04809152013856223,
+        "gap_bits_rep0": 0.15849096123458395,
+        "status_bpe_rep0": "ok",
+        "selected_bpe_rep0": "V866:n2:w0.922+V1000:n2:w0.078",
+        "status_unigram_rep0": "ok",
+        "selected_unigram_rep0": "V1000:n2:w0.721+V1225:n2:w0.279",
+        "gap_bits_rep1": 0.20153381601814147,
+        "status_bpe_rep1": "ok",
+        "selected_bpe_rep1": "V866:n2:w0.883+V1000:n2:w0.117",
+        "status_unigram_rep1": "ok",
+        "selected_unigram_rep1": "V1000:n2:w0.594+V1225:n2:w0.406",
+        "gap_bits_rep2": 0.03363954643845801,
+        "status_bpe_rep2": "ok",
+        "selected_bpe_rep2": "V866:n2:w0.440+V1000:n2:w0.560",
+        "status_unigram_rep2": "ok",
+        "selected_unigram_rep2": "V1000:n2:w0.892+V1225:n2:w0.108",
+        "gap_bits_rep3": 0.03634195213451363,
+        "status_bpe_rep3": "ok",
+        "selected_bpe_rep3": "V866:n2:w0.381+V1000:n2:w0.619",
+        "status_unigram_rep3": "ok",
+        "selected_unigram_rep3": "V1000:n2:w0.673+V1225:n2:w0.327",
+        "gap_bits_rep4": 0.05728178081997726,
+        "status_bpe_rep4": "ok",
+        "selected_bpe_rep4": "V866:n2:w0.206+V1000:n2:w0.794",
+        "status_unigram_rep4": "ok",
+        "selected_unigram_rep4": "V1000:n2:w0.503+V1225:n2:w0.497"
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n3_B200000",
+        "stored_ngram_budget_B": 200000,
+        "compressed_budget_bytes": 396665.39180335274,
+        "n_values_in_compressed_budget": 10,
+        "n_values_expected": 10,
+        "complete": true,
+        "n_replicates": 5,
+        "mean_gap_bits": -0.021485719182770778,
+        "sd_gap_bits": 0.02772025432196334,
+        "ci95_low": -0.05590496099540495,
+        "ci95_high": 0.012933522629863393,
+        "t_test_p": 0.15809794034033223,
+        "gap_bits_rep0": -0.03447871814056214,
+        "status_bpe_rep0": "ok",
+        "selected_bpe_rep0": "V750:n3:w0.993+V866:n3:w0.007",
+        "status_unigram_rep0": "ok",
+        "selected_unigram_rep0": "V750:n3:w0.567+V866:n3:w0.433",
+        "gap_bits_rep1": 0.018104965375201232,
+        "status_bpe_rep1": "ok",
+        "selected_bpe_rep1": "V612:n3:w0.644+V750:n3:w0.356",
+        "status_unigram_rep1": "ok",
+        "selected_unigram_rep1": "V750:n3:w0.704+V866:n3:w0.296",
+        "gap_bits_rep2": -0.0032535619871527643,
+        "status_bpe_rep2": "ok",
+        "selected_bpe_rep2": "V612:n3:w0.381+V750:n3:w0.619",
+        "status_unigram_rep2": "ok",
+        "selected_unigram_rep2": "V750:n3:w0.407+V866:n3:w0.593",
+        "gap_bits_rep3": -0.043635391209736696,
+        "status_bpe_rep3": "ok",
+        "selected_bpe_rep3": "V750:n3:w0.844+V866:n3:w0.156",
+        "status_unigram_rep3": "ok",
+        "selected_unigram_rep3": "V750:n3:w0.072+V866:n3:w0.928",
+        "gap_bits_rep4": -0.04416588995160353,
+        "status_bpe_rep4": "ok",
+        "selected_bpe_rep4": "V612:n3:w0.016+V750:n3:w0.984",
+        "status_unigram_rep4": "ok",
+        "selected_unigram_rep4": "V750:n3:w0.427+V866:n3:w0.573"
+      }
+    ],
+    "training_size": [
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n2_B20000",
+        "small_training_words": 500000,
+        "large_training_words": 5000000,
+        "small_training_n_replicates": 5,
+        "small_training_mean_gap_bits": 0.24910922212248643,
+        "small_training_sd_gap_bits": 0.045463547157337504,
+        "small_training_ci95_low": 0.19265877238658136,
+        "small_training_ci95_high": 0.3055596718583915,
+        "large_training_n_replicates": 5,
+        "large_training_mean_gap_bits": -0.08683118638390788,
+        "large_training_sd_gap_bits": 0.04469091600389515,
+        "large_training_ci95_low": -0.14232228783269293,
+        "large_training_ci95_high": -0.03134008493512284,
+        "complete": true,
+        "small_training_gap_bits_rep0": 0.2417611811485223,
+        "small_training_status_bpe_rep0": "ok",
+        "small_training_selected_bpe_rep0": "V330:n2:w0.333+V750:n2:w0.667",
+        "small_training_status_unigram_rep0": "ok",
+        "small_training_selected_unigram_rep0": "V330:n2:w0.070+V750:n2:w0.930",
+        "small_training_gap_bits_rep1": 0.26541737041759106,
+        "small_training_status_bpe_rep1": "ok",
+        "small_training_selected_bpe_rep1": "V330:n2:w0.416+V750:n2:w0.584",
+        "small_training_status_unigram_rep1": "ok",
+        "small_training_selected_unigram_rep1": "V330:n2:w0.091+V750:n2:w0.909",
+        "small_training_gap_bits_rep2": 0.2924285264540458,
+        "small_training_status_bpe_rep2": "ok",
+        "small_training_selected_bpe_rep2": "V330:n2:w0.361+V750:n2:w0.639",
+        "small_training_status_unigram_rep2": "ok",
+        "small_training_selected_unigram_rep2": "V330:n2:w0.053+V750:n2:w0.947",
+        "small_training_gap_bits_rep3": 0.27147032301310325,
+        "small_training_status_bpe_rep3": "ok",
+        "small_training_selected_bpe_rep3": "V330:n2:w0.355+V750:n2:w0.645",
+        "small_training_status_unigram_rep3": "ok",
+        "small_training_selected_unigram_rep3": "V750:n2:w0.971+V1500:n2:w0.029",
+        "small_training_gap_bits_rep4": 0.1744687095791697,
+        "small_training_status_bpe_rep4": "ok",
+        "small_training_selected_bpe_rep4": "V330:n2:w0.318+V750:n2:w0.682",
+        "small_training_status_unigram_rep4": "ok",
+        "small_training_selected_unigram_rep4": "V330:n2:w0.124+V750:n2:w0.876"
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n2_B50000",
+        "small_training_words": 500000,
+        "large_training_words": 5000000,
+        "small_training_n_replicates": 5,
+        "small_training_mean_gap_bits": 0.026014055830690098,
+        "small_training_sd_gap_bits": 0.005917054581942805,
+        "small_training_ci95_low": 0.018667062180885093,
+        "small_training_ci95_high": 0.033361049480495106,
+        "large_training_n_replicates": 5,
+        "large_training_mean_gap_bits": 0.14490192110280908,
+        "large_training_sd_gap_bits": 0.023595614808732953,
+        "large_training_ci95_low": 0.11560409567932178,
+        "large_training_ci95_high": 0.17419974652629638,
+        "complete": true,
+        "small_training_gap_bits_rep0": 0.027023046306837273,
+        "small_training_status_bpe_rep0": "ok",
+        "small_training_selected_bpe_rep0": "V7500:n2:w0.678+V16000:n2:w0.322",
+        "small_training_status_unigram_rep0": "ok",
+        "small_training_selected_unigram_rep0": "V7500:n2:w0.865+V16000:n2:w0.135",
+        "small_training_gap_bits_rep1": 0.025615053477725525,
+        "small_training_status_bpe_rep1": "ok",
+        "small_training_selected_bpe_rep1": "V7500:n2:w0.967+V16000:n2:w0.033",
+        "small_training_status_unigram_rep1": "ok",
+        "small_training_selected_unigram_rep1": "V3300:n2:w0.055+V7500:n2:w0.945",
+        "small_training_gap_bits_rep2": 0.033776786034611206,
+        "small_training_status_bpe_rep2": "ok",
+        "small_training_selected_bpe_rep2": "V7500:n2:w0.868+V16000:n2:w0.132",
+        "small_training_status_unigram_rep2": "ok",
+        "small_training_selected_unigram_rep2": "V3300:n2:w0.027+V7500:n2:w0.973",
+        "small_training_gap_bits_rep3": 0.01716091572452072,
+        "small_training_status_bpe_rep3": "ok",
+        "small_training_selected_bpe_rep3": "V7500:n2:w0.769+V16000:n2:w0.231",
+        "small_training_status_unigram_rep3": "ok",
+        "small_training_selected_unigram_rep3": "V7500:n2:w0.944+V16000:n2:w0.056",
+        "small_training_gap_bits_rep4": 0.026494477609755762,
+        "small_training_status_bpe_rep4": "ok",
+        "small_training_selected_bpe_rep4": "V7500:n2:w0.719+V16000:n2:w0.281",
+        "small_training_status_unigram_rep4": "ok",
+        "small_training_selected_unigram_rep4": "V7500:n2:w0.902+V16000:n2:w0.098"
+      },
+      {
+        "corpus": "wikitext",
+        "smoother": "kn",
+        "contrast": "fixed_n3_B200000",
+        "small_training_words": 500000,
+        "large_training_words": 5000000,
+        "small_training_n_replicates": 0,
+        "small_training_mean_gap_bits": null,
+        "small_training_sd_gap_bits": null,
+        "small_training_ci95_low": null,
+        "small_training_ci95_high": null,
+        "large_training_n_replicates": 5,
+        "large_training_mean_gap_bits": -0.03679383687755049,
+        "large_training_sd_gap_bits": 0.00811178557476389,
+        "large_training_ci95_low": -0.04686594898688344,
+        "large_training_ci95_high": -0.026721724768217537,
+        "complete": false,
+        "small_training_gap_bits_rep0": null,
+        "small_training_status_bpe_rep0": "unattainable",
+        "small_training_selected_bpe_rep0": "",
+        "small_training_status_unigram_rep0": "unattainable",
+        "small_training_selected_unigram_rep0": "",
+        "small_training_gap_bits_rep1": null,
+        "small_training_status_bpe_rep1": "unattainable",
+        "small_training_selected_bpe_rep1": "",
+        "small_training_status_unigram_rep1": "unattainable",
+        "small_training_selected_unigram_rep1": "",
+        "small_training_gap_bits_rep2": null,
+        "small_training_status_bpe_rep2": "unattainable",
+        "small_training_selected_bpe_rep2": "",
+        "small_training_status_unigram_rep2": "unattainable",
+        "small_training_selected_unigram_rep2": "",
+        "small_training_gap_bits_rep3": null,
+        "small_training_status_bpe_rep3": "unattainable",
+        "small_training_selected_bpe_rep3": "",
+        "small_training_status_unigram_rep3": "unattainable",
+        "small_training_selected_unigram_rep3": "",
+        "small_training_gap_bits_rep4": null,
+        "small_training_status_bpe_rep4": "unattainable",
+        "small_training_selected_bpe_rep4": "",
+        "small_training_status_unigram_rep4": "unattainable",
+        "small_training_selected_unigram_rep4": ""
+      }
+    ],
+    "dsep": [
+      {
+        "corpus": "wikitext",
+        "replicate": 0,
+        "smoother": "kn",
+        "contrast": "fixed_n2_B20000",
+        "gap_bits_dollar_separate": 0.4041945033232093,
+        "gap_bits_main": -0.05870468342487456,
+        "dollar_separate_minus_main_bits": 0.46289918674808384,
+        "status_dollar_separate_bpe": "ok",
+        "selected_dollar_separate_bpe": "V220:n2:w0.952+V330:n2:w0.048",
+        "status_dollar_separate_unigram": "ok",
+        "selected_dollar_separate_unigram": "V330:n2:w0.502+V500:n2:w0.498",
+        "ce_test_bpe_dollar_separate": 15.641011833330053,
+        "ce_test_unigram_dollar_separate": 15.236817330006843,
+        "ce_test_bpe_main": 15.32420093188199,
+        "ce_test_unigram_main": 15.382905615306864
+      },
+      {
+        "corpus": "wikitext",
+        "replicate": 0,
+        "smoother": "kn",
+        "contrast": "fixed_n2_B50000",
+        "gap_bits_dollar_separate": 0.4778051395091918,
+        "gap_bits_main": 0.17121011944054843,
+        "dollar_separate_minus_main_bits": 0.30659502006864336,
+        "status_dollar_separate_bpe": "ok",
+        "selected_dollar_separate_bpe": "V750:n2:w0.681+V1000:n2:w0.319",
+        "status_dollar_separate_unigram": "ok",
+        "selected_dollar_separate_unigram": "V1500:n2:w0.752+V2200:n2:w0.248",
+        "ce_test_bpe_dollar_separate": 13.609781222685573,
+        "ce_test_unigram_dollar_separate": 13.131976083176381,
+        "ce_test_bpe_main": 13.574228212568865,
+        "ce_test_unigram_main": 13.403018093128317
+      },
+      {
+        "corpus": "wikitext",
+        "replicate": 0,
+        "smoother": "kn",
+        "contrast": "fixed_n3_B200000",
+        "gap_bits_dollar_separate": -0.12433997829305987,
+        "gap_bits_main": -0.04239583221327692,
+        "dollar_separate_minus_main_bits": -0.08194414607978295,
+        "status_dollar_separate_bpe": "ok",
+        "selected_dollar_separate_bpe": "V500:n3:w0.901+V750:n3:w0.099",
+        "status_dollar_separate_unigram": "ok",
+        "selected_dollar_separate_unigram": "V1000:n3:w0.160+V1500:n3:w0.840",
+        "ce_test_bpe_dollar_separate": 11.765067229228446,
+        "ce_test_unigram_dollar_separate": 11.889407207521506,
+        "ce_test_bpe_main": 11.711674879983043,
+        "ce_test_unigram_main": 11.75407071219632
+      }
+    ],
+    "kept_on_run_volume_not_published": [
+      "logs/",
+      "test_run/logs/",
+      "scratch/SPEC.md"
+    ],
+    "summary": "The tokenizer choice measurably changes the cross-entropy, but neither tokenizer wins across the board. The gap is CE(BPE) minus CE(unigram) in bits per word token (held-out cross-entropy averaged ove...",
+    "deviations": [
+      "FAILED check interpolation_check: maximum interpolation error was 0.055 bits against a 0.01-bit limit. Midpoint vocabulary sizes were added for all replicates and both tokenizers on WikiText (V=269, 6...",
+      "FAILED check kn_dev_worse_than_wb: tuned Kneser-Ney gave higher dev cross-entropy than Witten-Bell in 285 of 3,815 cells (7.5%), against a 5% limit. All affected cells were at orders 1 and 2, by at mo...",
+      "FAILED check incomplete_contrasts: Gutenberg order-3 at 200,000 stored n-grams is unattainable because BPE order-3 models reach at most about 188,000 stored n-grams. No verdict is given for that row. ..."
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "wikitext103_rep0_test_words",
+      "examples": [
+        {
+          "input": "a",
+          "output": "21670",
+          "metadata_train_count": 107949,
+          "predict_bpe_n2_B20000": "-5.5345",
+          "predict_unigram_n2_B20000": "-5.5345",
+          "predict_bpe_n2_B50000": "-5.5345",
+          "predict_unigram_n2_B50000": "-5.5345",
+          "predict_bpe_n3_B200000": "-5.5345",
+          "predict_unigram_n3_B200000": "-5.5345",
+          "predict_bpe_best_B20000": "-5.6566",
+          "predict_unigram_best_B20000": "-5.7514",
+          "predict_bpe_best_B50000": "-5.6035",
+          "predict_unigram_best_B50000": "-5.7482",
+          "predict_bpe_best_B200000": "-5.5330",
+          "predict_unigram_best_B200000": "-5.5298",
+          "predict_char_B20000": "-5.5345",
+          "predict_lookup_table_B20000": "-5.5369",
+          "predict_char_B50000": "-5.5345",
+          "predict_lookup_table_B50000": "-5.5455",
+          "predict_char_B200000": "-5.5345",
+          "predict_lookup_table_B200000": "-5.5653"
+        },
+        {
+          "input": "aa",
+          "output": "20",
+          "metadata_train_count": 66,
+          "predict_bpe_n2_B20000": "-16.1250",
+          "predict_unigram_n2_B20000": "-16.0073",
+          "predict_bpe_n2_B50000": "-15.9064",
+          "predict_unigram_n2_B50000": "-15.5834",
+          "predict_bpe_n3_B200000": "-16.2120",
+          "predict_unigram_n3_B200000": "-16.1991",
+          "predict_bpe_best_B20000": "-15.3943",
+          "predict_unigram_best_B20000": "-15.3982",
+          "predict_bpe_best_B50000": "-16.0268",
+          "predict_unigram_best_B50000": "-15.3064",
+          "predict_bpe_best_B200000": "-16.1707",
+          "predict_unigram_best_B200000": "-15.5624",
+          "predict_char_B20000": "-16.1664",
+          "predict_lookup_table_B20000": "-16.2125",
+          "predict_char_B50000": "-16.1664",
+          "predict_lookup_table_B50000": "-16.2211",
+          "predict_char_B200000": "-16.1957",
+          "predict_lookup_table_B200000": "-16.2409"
+        },
+        {
+          "input": "aaa",
+          "output": "12",
+          "metadata_train_count": 37,
+          "predict_bpe_n2_B20000": "-25.9766",
+          "predict_unigram_n2_B20000": "-25.5784",
+          "predict_bpe_n2_B50000": "-24.9813",
+          "predict_unigram_n2_B50000": "-24.0201",
+          "predict_bpe_n3_B200000": "-18.0648",
+          "predict_unigram_n3_B200000": "-18.1411",
+          "predict_bpe_best_B20000": "-26.3552",
+          "predict_unigram_best_B20000": "-25.0450",
+          "predict_bpe_best_B50000": "-17.1409",
+          "predict_unigram_best_B50000": "-24.8646",
+          "predict_bpe_best_B200000": "-17.0841",
+          "predict_unigram_best_B200000": "-22.8792",
+          "predict_char_B20000": "-21.7586",
+          "predict_lookup_table_B20000": "-24.2320",
+          "predict_char_B50000": "-21.7586",
+          "predict_lookup_table_B50000": "-17.0560",
+          "predict_char_B200000": "-17.1447",
+          "predict_lookup_table_B200000": "-17.0758"
+        }
+      ]
+    },
+    {
+      "dataset": "gutenberg_rep0_test_words",
+      "examples": [
+        {
+          "input": "a",
+          "output": "21613",
+          "metadata_train_count": 108046,
+          "predict_bpe_n2_B20000": "-5.5322",
+          "predict_unigram_n2_B20000": "-5.5322",
+          "predict_bpe_n2_B50000": "-5.5321",
+          "predict_unigram_n2_B50000": "-5.5321",
+          "predict_unigram_n3_B200000": "-5.5320",
+          "predict_bpe_best_B20000": "-5.6176",
+          "predict_unigram_best_B20000": "-5.7824",
+          "predict_bpe_best_B50000": "-5.5647",
+          "predict_unigram_best_B50000": "-5.5321",
+          "predict_bpe_best_B200000": "-5.5318",
+          "predict_unigram_best_B200000": "-5.5319",
+          "predict_char_B20000": "-5.5322",
+          "predict_lookup_table_B20000": "-5.5355",
+          "predict_char_B50000": "-5.5322",
+          "predict_lookup_table_B50000": "-5.5441",
+          "predict_char_B200000": "-5.5322",
+          "predict_lookup_table_B200000": "-5.5529"
+        },
+        {
+          "input": "aam",
+          "output": "1",
+          "metadata_train_count": 0,
+          "predict_bpe_n2_B20000": "-23.2104",
+          "predict_unigram_n2_B20000": "-22.0986",
+          "predict_bpe_n2_B50000": "-20.8327",
+          "predict_unigram_n2_B50000": "-24.0255",
+          "predict_unigram_n3_B200000": "-24.7762",
+          "predict_bpe_best_B20000": "-21.3478",
+          "predict_unigram_best_B20000": "-19.0870",
+          "predict_bpe_best_B50000": "-23.3940",
+          "predict_unigram_best_B50000": "-24.0627",
+          "predict_bpe_best_B200000": "-25.0658",
+          "predict_unigram_best_B200000": "-24.8952",
+          "predict_char_B20000": "-23.3223",
+          "predict_lookup_table_B20000": "-26.5201",
+          "predict_char_B50000": "-23.3223",
+          "predict_lookup_table_B50000": "-28.1242",
+          "predict_char_B200000": "-28.4951",
+          "predict_lookup_table_B200000": "-28.1029"
+        },
+        {
+          "input": "aar",
+          "output": "2",
+          "metadata_train_count": 1,
+          "predict_bpe_n2_B20000": "-20.1457",
+          "predict_unigram_n2_B20000": "-20.9381",
+          "predict_bpe_n2_B50000": "-19.8155",
+          "predict_unigram_n2_B50000": "-20.4680",
+          "predict_unigram_n3_B200000": "-22.7672",
+          "predict_bpe_best_B20000": "-24.4989",
+          "predict_unigram_best_B20000": "-22.9721",
+          "predict_bpe_best_B50000": "-27.9613",
+          "predict_unigram_best_B50000": "-20.5619",
+          "predict_bpe_best_B200000": "-22.7000",
+          "predict_unigram_best_B200000": "-22.7190",
+          "predict_char_B20000": "-21.1743",
+          "predict_lookup_table_B20000": "-24.4626",
+          "predict_char_B50000": "-21.1743",
+          "predict_lookup_table_B50000": "-26.0667",
+          "predict_char_B200000": "-22.5847",
+          "predict_lookup_table_B200000": "-22.2742"
+        }
+      ]
+    }
+  ]
+}

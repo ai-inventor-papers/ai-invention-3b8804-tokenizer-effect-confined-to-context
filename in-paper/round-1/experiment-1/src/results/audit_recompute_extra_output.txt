@@ -1,0 +1,43 @@
+== segmentation
+   corpus     V     tok  one_piece_mean  one_piece_min  one_piece_max  lone_dollar_mean
+ wikitext 16000     bpe        0.885137       0.883466       0.887755          0.001708
+ wikitext 16000 unigram        0.684964       0.669485       0.697367          0.184352
+ wikitext 32000     bpe        0.932905       0.931480       0.934576          0.000832
+ wikitext 32000 unigram        0.698841       0.683351       0.712114          0.195583
+gutenberg 16000     bpe        0.928708       0.922075       0.933965          0.001356
+gutenberg 16000 unigram        0.742291       0.731900       0.752368          0.205374
+gutenberg 32000     bpe        0.963035       0.958139       0.967700          0.000665
+gutenberg 32000 unigram        0.749474       0.738259       0.759112          0.217420
+== kn_above_wb_on_dev
+{"cells": 3788, "worse": 283, "share": 0.07470960929250264, "max_bits": 0.006290674807537755, "by_order": {"2": 63, "1": 220}}
+== midpoint_sensitivity
+   corpus  n      B  gap_with  gap_without     moved
+ wikitext  2  20000 -0.086831    -0.062220 -0.024611
+ wikitext  2  50000  0.144902     0.136247  0.008655
+ wikitext  3 200000 -0.036794    -0.039296  0.002502
+gutenberg  2  20000 -0.017784     0.016995 -0.034779
+gutenberg  2  50000  0.174221     0.174221  0.000000
+gutenberg  3 200000       NaN          NaN       NaN
+== interpolation_error
+   corpus     tok  n      B  direct_S  error_bits
+ wikitext     bpe  2  20000     19737    0.019514
+ wikitext     bpe  2  50000     49264   -0.002053
+ wikitext     bpe  3 200000    197791   -0.001516
+ wikitext unigram  2  20000     20153   -0.020804
+ wikitext unigram  2  50000     50250   -0.032754
+ wikitext unigram  3 200000    197029    0.012352
+gutenberg     bpe  2  20000     20168    0.002508
+gutenberg     bpe  2  50000     50113   -0.002939
+gutenberg unigram  2  20000     19633   -0.055260
+gutenberg unigram  2  50000     50258   -0.005602
+gutenberg unigram  3 200000    200249    0.003171
+== compressed_200k_wikitext
+contrast  budget_bytes      mean    ci_low  ci_high
+  order3        396665 -0.021486 -0.055899 0.012928
+    best        396665 -0.000627 -0.007428 0.006174
+== correlation_best_50k
+   corpus  pearson_bpe_minus_unigram
+ wikitext                  -0.060683
+gutenberg                  -0.117833
+== bootstrap_gutenberg_order2_20k
+{"low": -0.023396458568763785, "high": -0.012355835166607227}

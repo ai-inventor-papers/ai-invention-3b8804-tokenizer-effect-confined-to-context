@@ -1,0 +1,267 @@
+=== 0. Input integrity
+wikitext r0: word set equal=True test_count equal=True train_count equal=True types=44426 tokens=1002101
+wikitext r1: word set equal=True test_count equal=True train_count equal=True types=45874 tokens=1002550
+wikitext r2: word set equal=True test_count equal=True train_count equal=True types=45080 tokens=1004042
+wikitext r3: word set equal=True test_count equal=True train_count equal=True types=45743 tokens=1000429
+wikitext r4: word set equal=True test_count equal=True train_count equal=True types=45971 tokens=1001600
+gutenberg r0: word set equal=True test_count equal=True train_count equal=True types=36486 tokens=1000000
+gutenberg r1: word set equal=True test_count equal=True train_count equal=True types=34570 tokens=1000000
+gutenberg r2: word set equal=True test_count equal=True train_count equal=True types=32776 tokens=1000000
+gutenberg r3: word set equal=True test_count equal=True train_count equal=True types=34774 tokens=1000000
+gutenberg r4: word set equal=True test_count equal=True train_count equal=True types=33176 tokens=1000000
+per_word vs npz ce_test, all log2p columns: 337 compared, max |diff| = 5.110e-08 bits (wikitext r2 log2p_unigram_n1_V32000)
+
+=== 1. Primary contrasts  G = CE(BPE) - CE(unigram), bits/word token, test
+
+-- KN wikitext  (Holm family = 6 contrasts)
+matched(n=2,B=20000)     reps [-0.0587 -0.1578 -0.0404 -0.0868 -0.0905] mean -0.0868 95%CI [-0.1423,-0.0313] p 1.22e-02 Holm 1.22e-02 -> bpe better; share char-largest 0.0522 char-interp 0.0979; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(269, 330, 0.226), (269, 330, 0.123), (269, 330, 0.219), (269, 330, 0.184), (269, 330, 0.272)]
+                                                                         uni [(269, 330, 0.242), (220, 269, 0.965), (269, 330, 0.419), (269, 330, 0.453), (269, 330, 0.309)]
+matched(n=2,B=50000)     reps [+0.1712 +0.1516 +0.1119 +0.1308 +0.1591] mean +0.1449 95%CI [+0.1156,+0.1742] p 1.63e-04 Holm 4.89e-04 -> unigram better; share char-largest 0.0406 char-interp 0.1029; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(866, 1000, 0.182), (866, 1000, 0.206), (866, 1000, 0.32), (866, 1000, 0.397), (866, 1000, 0.369)]
+                                                                         uni [(1000, 1225, 0.4), (1000, 1225, 0.273), (1000, 1225, 0.251), (1000, 1225, 0.528), (1000, 1225, 0.571)]
+matched(n=3,B=200000)    reps [-0.0424 -0.0242 -0.0379 -0.0345 -0.0450] mean -0.0368 95%CI [-0.0469,-0.0267] p 5.32e-04 Holm 1.06e-03 -> bpe better; share char-largest 0.0152 char-interp 0.0375; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(612, 750, 0.793), (612, 750, 0.656), (612, 750, 0.888), (750, 866, 0.199), (750, 866, 0.197)]
+                                                                         uni [(612, 750, 0.995), (750, 866, 0.039), (750, 866, 0.349), (866, 1000, 0.135), (750, 866, 0.829)]
+best(B=20000)            reps [-0.6089 -0.5964 -0.6691 -0.6876 -0.6313] mean -0.6387 95%CI [-0.6869,-0.5904] p 3.28e-06 Holm 1.64e-05 -> bpe better; share char-largest 0.1471 char-interp 0.1793; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]
+                                                                         uni [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]
+best(B=50000)            reps [-0.9736 -0.9909 -1.0419 -1.0532 -1.0026] mean -1.0124 95%CI [-1.0545,-0.9703] p 3.01e-07 Holm 1.81e-06 -> bpe better; share char-largest 0.2040 char-interp 0.3615; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(1, 32000), (1, 32000), (1, 32000), (1, 32000), (1, 32000)]
+                                                                         uni [(1, 32000), (1, 32000), (1, 32000), (1, 32000), (1, 32000)]
+best(B=200000)           reps [+0.0241 +0.0270 +0.0209 +0.0301 +0.0296] mean +0.0263 95%CI [+0.0216,+0.0311] p 1.07e-04 Holm 4.29e-04 -> unigram better; share char-largest 0.0096 char-interp 0.0202; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(2, 32000), (2, 32000), (2, 32000), (2, 32000), (2, 32000)]
+                                                                         uni [(2, 32000), (2, 32000), (2, 32000), (2, 32000), (2, 32000)]
+
+-- KN gutenberg  (Holm family = 5 contrasts)
+matched(n=2,B=20000)     reps [-0.0660 +0.0290 -0.1070 +0.0126 +0.0424] mean -0.0178 95%CI [-0.0988,+0.0632] p 5.75e-01 Holm 5.75e-01 -> undecided; share char-largest 0.0103 char-interp 0.0272; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(330, 406, 0.691), (330, 406, 0.759), (330, 406, 0.833), (330, 406, 0.64), (330, 406, 0.794)]
+                                                                         uni [(406, 500, 0.157), (406, 500, 0.53), (406, 500, 0.049), (406, 500, 0.362), (406, 500, 0.595)]
+matched(n=2,B=50000)     reps [+0.1553 +0.1795 +0.1746 +0.1706 +0.1912] mean +0.1742 95%CI [+0.1579,+0.1905] p 7.65e-06 Holm 2.29e-05 -> unigram better; share char-largest 0.0524 char-interp 0.1604; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(1500, 2200, 0.119), (1500, 2200, 0.211), (1500, 2200, 0.209), (1500, 2200, 0.039), (1500, 2200, 0.274)]
+                                                                         uni [(2200, 3300, 0.141), (2200, 3300, 0.317), (2200, 3300, 0.193), (2200, 3300, 0.052), (2200, 3300, 0.302)]
+matched(n=3,B=200000): INCOMPLETE (0/5)
+best(B=20000)            reps [-0.6653 -0.6601 -0.6468 -0.6322 -0.7387] mean -0.6686 95%CI [-0.7198,-0.6174] p 3.45e-06 Holm 1.38e-05 -> bpe better; share char-largest 0.2041 char-interp 0.3031; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]
+                                                                         uni [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]
+best(B=50000)            reps [-0.4357 -0.4392 -0.4471 -0.4406 -0.4916] mean -0.4508 95%CI [-0.4796,-0.4221] p 1.66e-06 Holm 8.32e-06 -> bpe better; share char-largest 0.1211 char-interp 0.3033; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(1, 32000), (1, 32000), (1, 32000), (1, 32000), (1, 32000)]
+                                                                         uni [(2, 2200), (2, 2200), (2, 2200), (2, 2200), (2, 2200)]
+best(B=200000)           reps [-0.0085 -0.0064 -0.0055 -0.0038 -0.0087] mean -0.0066 95%CI [-0.0092,-0.0040] p 2.12e-03 Holm 4.25e-03 -> equivalent; share char-largest 0.0116 char-interp 0.0161; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(3, 16000), (3, 16000), (3, 11000), (3, 11000), (3, 11000)]
+                                                                         uni [(3, 16000), (3, 16000), (3, 11000), (3, 11000), (3, 16000)]
+
+-- WB wikitext  (Holm family = 6 contrasts)
+matched(n=2,B=20000)     reps [-0.0585 -0.1576 -0.0408 -0.0869 -0.0910] mean -0.0870 95%CI [-0.1423,-0.0316] p 1.21e-02 Holm 1.21e-02 -> bpe better; share char-largest 0.0522 char-interp 0.0972; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(269, 330, 0.226), (269, 330, 0.123), (269, 330, 0.219), (269, 330, 0.184), (269, 330, 0.272)]
+                                                                         uni [(269, 330, 0.242), (220, 269, 0.965), (269, 330, 0.419), (269, 330, 0.453), (269, 330, 0.309)]
+matched(n=2,B=50000)     reps [+0.1703 +0.1496 +0.1108 +0.1295 +0.1565] mean +0.1434 95%CI [+0.1143,+0.1724] p 1.64e-04 Holm 5.70e-04 -> unigram better; share char-largest 0.0402 char-interp 0.1008; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(866, 1000, 0.182), (866, 1000, 0.206), (866, 1000, 0.32), (866, 1000, 0.397), (866, 1000, 0.369)]
+                                                                         uni [(1000, 1225, 0.4), (1000, 1225, 0.273), (1000, 1225, 0.251), (1000, 1225, 0.528), (1000, 1225, 0.571)]
+matched(n=3,B=200000)    reps [-0.0389 -0.0230 -0.0348 -0.0339 -0.0491] mean -0.0359 95%CI [-0.0476,-0.0242] p 1.04e-03 Holm 2.07e-03 -> bpe better; share char-largest 0.0150 char-interp 0.0358; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(612, 750, 0.793), (612, 750, 0.656), (612, 750, 0.888), (750, 866, 0.199), (750, 866, 0.197)]
+                                                                         uni [(612, 750, 0.995), (750, 866, 0.039), (750, 866, 0.349), (866, 1000, 0.135), (750, 866, 0.829)]
+best(B=20000)            reps [-0.6089 -0.5964 -0.6692 -0.6876 -0.6314] mean -0.6387 95%CI [-0.6870,-0.5904] p 3.29e-06 Holm 1.65e-05 -> bpe better; share char-largest 0.1471 char-interp 0.1789; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]
+                                                                         uni [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]
+best(B=50000)            reps [-0.9737 -0.9909 -1.0418 -1.0531 -1.0023] mean -1.0124 95%CI [-1.0544,-0.9703] p 3.00e-07 Holm 1.80e-06 -> bpe better; share char-largest 0.2039 char-interp 0.3593; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(1, 32000), (1, 32000), (1, 32000), (1, 32000), (1, 32000)]
+                                                                         uni [(1, 32000), (1, 32000), (1, 32000), (1, 32000), (1, 32000)]
+best(B=200000)           reps [+0.0326 +0.0353 +0.0312 +0.0431 +0.0436] mean +0.0372 95%CI [+0.0299,+0.0444] p 1.43e-04 Holm 5.70e-04 -> unigram better; share char-largest 0.0137 char-interp 0.0281; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(2, 32000), (2, 32000), (2, 32000), (2, 32000), (2, 32000)]
+                                                                         uni [(2, 32000), (2, 32000), (2, 32000), (2, 32000), (2, 32000)]
+
+-- WB gutenberg  (Holm family = 5 contrasts)
+matched(n=2,B=20000)     reps [-0.0663 +0.0290 -0.1070 +0.0126 +0.0424] mean -0.0179 95%CI [-0.0989,+0.0632] p 5.74e-01 Holm 5.74e-01 -> undecided; share char-largest 0.0103 char-interp 0.0269; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(330, 406, 0.691), (330, 406, 0.759), (330, 406, 0.833), (330, 406, 0.64), (330, 406, 0.794)]
+                                                                         uni [(406, 500, 0.157), (406, 500, 0.53), (406, 500, 0.049), (406, 500, 0.362), (406, 500, 0.595)]
+matched(n=2,B=50000)     reps [+0.1538 +0.1779 +0.1736 +0.1696 +0.1898] mean +0.1729 95%CI [+0.1566,+0.1892] p 7.90e-06 Holm 2.37e-05 -> unigram better; share char-largest 0.0521 char-interp 0.1573; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(1500, 2200, 0.119), (1500, 2200, 0.211), (1500, 2200, 0.209), (1500, 2200, 0.039), (1500, 2200, 0.274)]
+                                                                         uni [(2200, 3300, 0.141), (2200, 3300, 0.317), (2200, 3300, 0.193), (2200, 3300, 0.052), (2200, 3300, 0.302)]
+matched(n=3,B=200000): INCOMPLETE (0/5)
+best(B=20000)            reps [-0.6654 -0.6601 -0.6469 -0.6323 -0.7389] mean -0.6687 95%CI [-0.7199,-0.6175] p 3.46e-06 Holm 1.38e-05 -> bpe better; share char-largest 0.2039 char-interp 0.3016; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]
+                                                                         uni [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]
+best(B=50000)            reps [-0.4398 -0.4451 -0.4542 -0.4474 -0.4978] mean -0.4569 95%CI [-0.4860,-0.4278] p 1.66e-06 Holm 8.29e-06 -> bpe better; share char-largest 0.1226 char-interp 0.3034; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(1, 32000), (1, 32000), (1, 32000), (1, 32000), (1, 32000)]
+                                                                         uni [(2, 2200), (2, 2200), (2, 2200), (2, 2200), (2, 2200)]
+best(B=200000)           reps [-0.0052 -0.0082 -0.0053 +0.0006 -0.0090] mean -0.0054 95%CI [-0.0101,-0.0007] p 3.24e-02 Holm 6.48e-02 -> equivalent; share char-largest 0.0094 char-interp 0.0124; source per_word
+                         selections (per rep; matched: V1,V2,a  best: n,V) bpe [(3, 7500), (3, 7500), (3, 7500), (3, 7500), (3, 7500)]
+                                                                         uni [(3, 11000), (3, 11000), (3, 11000), (3, 11000), (3, 11000)]
+
+Largest per_word-vs-npz disagreement, contrast CE: 5.110e-08 (kn wikitext best(B=50000) r2 unigram); contrast gap: 5.011e-08 (kn wikitext best(B=50000) r2)
+Primary selections lacking a per_word column (npz used): none
+
+=== 2. CE per corpus and budget (mean over 5 replicates, KN for n-gram models)
+wikitext B=20000: char 17.0496 (orders [3, 3, 3, 3, 3]; interp 16.2721) | bpe 12.7094 (n,V [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]) | unigram 13.3480 (n,V [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]) | lookup 12.8057
+    lookup lower CE than bpe in 0/5, than unigram in 5/5 reps; max-min(bpe,unigram,lookup) 0.6387; max-min(char,bpe,unigram) 4.3402
+wikitext B=50000: char 17.0496 (orders [3, 3, 3, 3, 3]; interp 14.8881) | bpe 12.0871 (n,V [(1, 32000), (1, 32000), (1, 32000), (1, 32000), (1, 32000)]) | unigram 13.0996 (n,V [(1, 32000), (1, 32000), (1, 32000), (1, 32000), (1, 32000)]) | lookup 11.7557
+    lookup lower CE than bpe in 5/5, than unigram in 5/5 reps; max-min(bpe,unigram,lookup) 1.3438; max-min(char,bpe,unigram) 4.9625
+wikitext B=200000: char 14.1684 (orders [4, 4, 4, 4, 4]; interp 12.7299) | bpe 11.4507 (n,V [(2, 32000), (2, 32000), (2, 32000), (2, 32000), (2, 32000)]) | unigram 11.4243 (n,V [(2, 32000), (2, 32000), (2, 32000), (2, 32000), (2, 32000)]) | lookup 11.4768
+    lookup lower CE than bpe in 0/5, than unigram in 0/5 reps; max-min(bpe,unigram,lookup) 0.0525; max-min(char,bpe,unigram) 2.7440
+gutenberg B=20000: char 14.5236 (orders [3, 3, 3, 3, 3]; interp 13.4533) | bpe 11.2470 (n,V [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]) | unigram 11.9157 (n,V [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]) | lookup 11.1319
+    lookup lower CE than bpe in 5/5, than unigram in 5/5 reps; max-min(bpe,unigram,lookup) 0.7838; max-min(char,bpe,unigram) 3.2766
+gutenberg B=50000: char 14.5236 (orders [3, 3, 3, 3, 3]; interp 12.287) | bpe 10.8008 (n,V [(1, 32000), (1, 32000), (1, 32000), (1, 32000), (1, 32000)]) | unigram 11.2516 (n,V [(2, 2200), (2, 2200), (2, 2200), (2, 2200), (2, 2200)]) | lookup 10.5662
+    lookup lower CE than bpe in 5/5, than unigram in 5/5 reps; max-min(bpe,unigram,lookup) 0.6854; max-min(char,bpe,unigram) 3.7229
+gutenberg B=200000: char 10.9864 (orders [5, 5, 5, 5, 5]; interp 10.8267) | bpe 10.4166 (n,V [(3, 16000), (3, 16000), (3, 11000), (3, 11000), (3, 11000)]) | unigram 10.4232 (n,V [(3, 16000), (3, 16000), (3, 11000), (3, 11000), (3, 16000)]) | lookup 10.4842
+    lookup lower CE than bpe in 0/5, than unigram in 0/5 reps; max-min(bpe,unigram,lookup) 0.0676; max-min(char,bpe,unigram) 0.5698
+
+=== 3. Matched-size gap over budget grid (KN), only budgets with all 5 replicates attainable
+wikitext n=1: 17 budgets [5000,29390]; max|mean G| 0.9908 (G=-0.9908) at B=29390; range [-0.9908 @29390, +0.0609 @5000]
+wikitext n=2: 32 budgets [5000,153515]; max|mean G| 0.1817 (G=+0.1817) at B=67170; range [-0.0868 @20000, +0.1817 @67170]
+wikitext n=3: 18 budgets [47133,277051]; max|mean G| 0.0667 (G=-0.0667) at B=153515; range [-0.0667 @153515, -0.0002 @75589]
+wikitext n=4: 7 budgets [194408,350852]; max|mean G| 0.0248 (G=-0.0248) at B=311775; range [-0.0248 @311775, -0.0008 @194408]
+wikitext n=5: 3 budgets [350852,444312]; max|mean G| 0.0046 (G=-0.0046) at B=350852; range [-0.0046 @350852, -0.0030 @394826]
+wikitext n=6: 4 budgets [350852,500000]; max|mean G| 0.0039 (G=-0.0039) at B=350852; range [-0.0039 @350852, -0.0028 @444312]
+gutenberg n=1: 17 budgets [5000,29390]; max|mean G| 0.9599 (G=-0.9599) at B=29390; range [-0.9599 @29390, -0.1934 @5000]
+gutenberg n=2: 29 budgets [5000,107722]; max|mean G| 0.2004 (G=+0.2004) at B=41884; range [-0.0714 @11427, +0.2004 @41884]
+gutenberg n=3: 17 budgets [29390,172755]; max|mean G| 0.0456 (G=-0.0456) at B=41884; range [-0.0456 @41884, -0.0058 @136417]
+gutenberg n=4: 7 budgets [121223,218774]; max|mean G| 0.0251 (G=-0.0251) at B=200000; range [-0.0251 @200000, -0.0008 @121223]
+gutenberg n=5: 3 budgets [218774,277051]; max|mean G| 0.0130 (G=-0.0130) at B=218774; range [-0.0130 @218774, -0.0045 @277051]
+gutenberg n=6: 5 budgets [218774,350852]; max|mean G| 0.0130 (G=-0.0130) at B=218774; range [-0.0130 @218774, -0.0029 @350852]
+wikitext order-2 sign changes, 40-pt grid: ['between 26117 (-0.0183) and 29390 (+0.0290)']
+wikitext order-2 sign changes, 600-pt grid: ['between 27134 (-0.0030) and 27344 (+0.0001)']
+wikitext order-2 grid values: 5000:-0.010 5627:-0.003 6332:-0.023 7126:-0.042 8019:-0.061 9024:-0.080 10155:-0.086 11427:-0.074 12860:-0.062 14471:-0.056 16285:-0.067 18326:-0.086 20000:-0.087 20623:-0.084 23208:-0.064 26117:-0.018 29390:+0.029 33074:+0.072 37219:+0.107 41884:+0.152 47133:+0.134 50000:+0.145 53041:+0.162 59689:+0.160 67170:+0.182 75589:+0.159 85063:+0.116 95724:+0.092 107722:+0.070 121223:+0.047 136417:+0.029 153515:+0.014
+gutenberg order-2 sign changes, 40-pt grid: ['between 5000 (-0.0106) and 5627 (+0.0112)', 'between 7126 (+0.0137) and 8019 (-0.0122)', 'between 20623 (-0.0005) and 23208 (+0.0497)', 'between 95724 (+0.0089) and 107722 (-0.0031)']
+gutenberg order-2 sign changes, 600-pt grid: ['between 5276 (-0.0007) and 5317 (+0.0007)', 'between 7573 (+0.0013) and 7631 (-0.0005)', 'between 20574 (-0.0019) and 20733 (+0.0026)', 'between 104996 (+0.0006) and 105806 (-0.0002)']
+gutenberg order-2 grid values: 5000:-0.011 5627:+0.011 6332:+0.019 7126:+0.014 8019:-0.012 9024:-0.040 10155:-0.066 11427:-0.071 12860:-0.065 14471:-0.059 16285:-0.049 18326:-0.037 20000:-0.018 20623:-0.001 23208:+0.050 26117:+0.074 29390:+0.093 33074:+0.139 37219:+0.177 41884:+0.200 47133:+0.186 50000:+0.174 53041:+0.161 59689:+0.131 67170:+0.096 75589:+0.057 85063:+0.028 95724:+0.009 107722:-0.003
+
+-- Equal V (same V both tokenizers, no interpolation), KN
+wikitext order 2 V=1000: mean -0.0905 95%CI [-0.1201,-0.0608] reps [-0.0868 -0.0659 -0.0703 -0.1213 -0.1080]
+wikitext order 1 V=220: mean +0.3533 95%CI [+0.2921,+0.4146] reps [+0.3931 +0.3113 +0.4076 +0.2950 +0.3597]
+wikitext order 1 V=330: mean +0.3762 95%CI [+0.3179,+0.4345] reps [+0.4356 +0.3783 +0.3485 +0.3150 +0.4038]
+wikitext order 1 V=500: mean +0.5621 95%CI [+0.5059,+0.6184] reps [+0.5962 +0.5915 +0.5449 +0.4899 +0.5880]
+wikitext order 1 V=750: mean +0.6154 95%CI [+0.5250,+0.7059] reps [+0.6922 +0.6483 +0.5875 +0.5034 +0.6458]
+wikitext order 1 V=1000: mean +0.6129 95%CI [+0.5206,+0.7051] reps [+0.6868 +0.6654 +0.5971 +0.4964 +0.6186]
+wikitext order 2 V=100: mean +0.0061 95%CI [-0.0266,+0.0389] reps [-0.0043 -0.0273 +0.0395 -0.0026 +0.0254]
+wikitext order 3 V=100: mean +0.0002 95%CI [-0.0549,+0.0552] reps [+0.0368 -0.0432 +0.0183 -0.0515 +0.0406]
+wikitext order 4 V=100: mean +0.0026 95%CI [-0.0345,+0.0397] reps [+0.0222 -0.0395 +0.0273 -0.0186 +0.0214]
+wikitext order-1 equal-V mean G (V: mean, #reps negative): 60: +0.1431 (0); 100: +0.2596 (0); 150: +0.2385 (0); 220: +0.3533 (0); 269: +0.3874 (0); 330: +0.3762 (0); 500: +0.5621 (0); 612: +0.5933 (0); 750: +0.6154 (0); 866: +0.6302 (0); 1000: +0.6129 (0); 1225: +0.5879 (0); 1500: +0.5344 (0); 2200: +0.4663 (0); 3300: +0.2738 (0); 5000: +0.0650 (0); 7500: -0.1964 (5); 11000: -0.4264 (5); 16000: -0.6387 (5); 24000: -0.8660 (5); 32000: -1.0124 (5)
+wikitext order-1 V with negative mean G: [7500, 11000, 16000, 24000, 32000]
+gutenberg order 2 V=1000: mean -0.1137 95%CI [-0.1233,-0.1040] reps [-0.1080 -0.1231 -0.1140 -0.1041 -0.1191]
+gutenberg order 1 V=220: mean +0.2467 95%CI [+0.2135,+0.2800] reps [+0.2113 +0.2662 +0.2724 +0.2581 +0.2256]
+gutenberg order 1 V=330: mean +0.2402 95%CI [+0.2039,+0.2764] reps [+0.1917 +0.2428 +0.2702 +0.2521 +0.2440]
+gutenberg order 1 V=500: mean +0.2425 95%CI [+0.2103,+0.2748] reps [+0.2045 +0.2712 +0.2488 +0.2580 +0.2301]
+gutenberg order 1 V=750: mean +0.2290 95%CI [+0.1878,+0.2702] reps [+0.1960 +0.2546 +0.2629 +0.2400 +0.1916]
+gutenberg order 1 V=1000: mean +0.1953 95%CI [+0.1465,+0.2441] reps [+0.1611 +0.2077 +0.2400 +0.2198 +0.1479]
+gutenberg order 2 V=100: mean -0.1613 95%CI [-0.1996,-0.1231] reps [-0.1551 -0.1734 -0.1564 -0.1186 -0.2032]
+gutenberg order 3 V=100: mean -0.1013 95%CI [-0.1797,-0.0229] reps [-0.0370 -0.0912 -0.0719 -0.1008 -0.2054]
+gutenberg order 4 V=100: mean -0.0192 95%CI [-0.0602,+0.0218] reps [+0.0111 -0.0178 -0.0008 -0.0139 -0.0746]
+gutenberg order-1 equal-V mean G (V: mean, #reps negative): 60: +0.3691 (0); 100: +0.4433 (0); 150: +0.3505 (0); 220: +0.2467 (0); 330: +0.2402 (0); 406: +0.2121 (0); 500: +0.2425 (0); 750: +0.2290 (0); 1000: +0.1953 (0); 1500: +0.1367 (0); 2200: +0.0525 (0); 3300: -0.0484 (5); 5000: -0.1914 (5); 7500: -0.3449 (5); 11000: -0.5058 (5); 16000: -0.6686 (5); 24000: -0.8478 (5); 32000: -0.9794 (5)
+gutenberg order-1 V with negative mean G: [3300, 5000, 7500, 11000, 16000, 24000, 32000]
+
+=== 4. '$'-separate (dsep), replicate 0, best-within-budget gap (KN)
+wikitext B=20000: dsep -0.5260 (bpe (1, 16000), uni (1, 16000)) | main r0 -0.6089 | main r0 restricted to dsep V set -0.6089
+wikitext B=50000: dsep +0.4819 (bpe (2, 750), uni (2, 1500)) | main r0 -0.9736 | main r0 restricted to dsep V set -0.9736
+wikitext B=200000: dsep -0.1294 (bpe (2, 32000), uni (2, 32000)) | main r0 +0.0241 | main r0 restricted to dsep V set +0.0241
+wikitext dsep units with fallback flag or V_actual != requested: none
+gutenberg B=20000: dsep +0.0622 (bpe (1, 16000), uni (2, 500)) | main r0 -0.6653 | main r0 restricted to dsep V set -0.6653
+gutenberg B=50000: dsep +0.2005 (bpe (2, 1500), uni (2, 3300)) | main r0 -0.4357 | main r0 restricted to dsep V set -0.4357
+gutenberg B=200000: dsep -0.0206 (bpe (3, 2200), uni (3, 7500)) | main r0 -0.0085 | main r0 restricted to dsep V set -0.0085
+gutenberg dsep units with fallback flag or V_actual != requested: [('unigram', 32000)]
+
+=== 5. 500k training (ts500k) vs main: matched-size order-2 gap at B=20000 (KN, mean over reps)
+wikitext ts500k                           mean +0.2491 95%CI [+0.1927,+0.3056] reps [+0.2418 +0.2654 +0.2924 +0.2715 +0.1745]
+wikitext main                             mean -0.0868 95%CI [-0.1423,-0.0313] reps [-0.0587 -0.1578 -0.0404 -0.0868 -0.0905]
+wikitext main restricted to ts500k V set  mean -0.0707 95%CI [-0.1040,-0.0375] reps [-0.0377 -0.1016 -0.0504 -0.0729 -0.0911]
+wikitext ts500k V set [60, 150, 330, 750, 1500, 3300, 7500, 16000]
+gutenberg ts500k                           mean +0.2310 95%CI [+0.2092,+0.2529] reps [+0.2287 +0.2081 +0.2335 +0.2275 +0.2573]
+gutenberg main                             mean -0.0178 95%CI [-0.0988,+0.0632] reps [-0.0660 +0.0290 -0.1070 +0.0126 +0.0424]
+gutenberg main restricted to ts500k V set  mean +0.0129 95%CI [-0.0423,+0.0681] reps [-0.0255 +0.0598 -0.0320 +0.0032 +0.0591]
+gutenberg ts500k V set [60, 150, 330, 750, 1500, 3300, 7500, 16000]
+
+=== 6. Compressed-size budgets
+wikitext n=2 B=20000: bytes* = 38623 (inputs 38379..39085); best-within-bytes gap mean -0.1964 95%CI [-0.2241,-0.1687] reps [-0.1688 -0.1790 -0.1989 -0.2196 -0.2159] bpe [(1, 7500), (1, 7500), (1, 7500), (1, 7500), (1, 7500)] uni [(1, 7500), (1, 7500), (1, 7500), (1, 7500), (1, 7500)]
+wikitext n=2 B=50000: bytes* = 94797 (inputs 92222..97050); best-within-bytes gap mean -0.6387 95%CI [-0.6869,-0.5904] reps [-0.6089 -0.5964 -0.6691 -0.6876 -0.6313] bpe [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)] uni [(1, 16000), (1, 16000), (1, 16000), (1, 16000), (1, 16000)]
+wikitext n=3 B=200000: bytes* = 396665 (inputs 384432..406883)
+gutenberg n=2 B=20000: bytes* = 39644 (inputs 39265..40462); best-within-bytes gap mean -0.3449 95%CI [-0.3827,-0.3071] reps [-0.3488 -0.3527 -0.3143 -0.3188 -0.3898] bpe [(1, 7500), (1, 7500), (1, 7500), (1, 7500), (1, 7500)] uni [(1, 7500), (1, 7500), (1, 7500), (1, 7500), (1, 7500)]
+gutenberg n=2 B=50000: bytes* = 99405 (inputs 96451..101400); best-within-bytes gap mean -0.1751 95%CI [-0.4948,+0.1446] reps [+0.0198 +0.0028 -0.2918 -0.5763 -0.0301] bpe [(1, 16000), (1, 16000), (1, 24000), (1, 24000), (1, 16000)] uni [(2, 2200), (2, 2200), (2, 2200), (2, 1500), (2, 2200)]
+gutenberg n=3 B=200000: unattainable for ['r0 bpe', 'r1 bpe', 'r1 unigram', 'r2 bpe', 'r2 unigram', 'r3 bpe', 'r4 bpe', 'r4 unigram']; geometric mean below uses only the 2 attainable values (not the defined bytes*)
+gutenberg n=3 B=200000: partial mean = 455474 (inputs 452070..458904)
+comp_bytes NaN among main bpe/unigram units, by order: {1: 0, 2: 0, 3: 0, 4: 0, 5: 55, 6: 138} of 390 units
+
+=== 7. Seen vs unseen
+wikitext share of test tokens unseen: 0.02185 .. 0.02435
+gutenberg share of test tokens unseen: 0.01246 .. 0.01879
+all main bpe+unigram kn: n=2340; max pear_unseen 0.1422 (gutenberg r3 bpe V330 n2); pear_seen range 0.2191 (wikitext r3 unigram V60 n1) .. 0.8314 (gutenberg r4 bpe V7500 n5); NaN unseen 0, seen 0
+    models with pear_unseen > 0.1: 199, > 0.2: 0
+    order 1: max unseen 0.1318; seen 0.2191..0.6653
+    order 2: max unseen 0.1422; seen 0.2779..0.7930
+    order 3: max unseen 0.1351; seen 0.3981..0.8278
+    order 4: max unseen 0.1301; seen 0.5078..0.8309
+    order 5: max unseen 0.1291; seen 0.6259..0.8314
+    order 6: max unseen 0.1294; seen 0.7289..0.8314
+all main bpe+unigram wb: n=2340; max pear_unseen 0.1434 (gutenberg r3 bpe V330 n2); pear_seen range 0.2191 (wikitext r3 unigram V60 n1) .. 0.8469 (gutenberg r4 bpe V5000 n6); NaN unseen 0, seen 0
+    models with pear_unseen > 0.1: 223, > 0.2: 0
+    order 1: max unseen 0.1318; seen 0.2191..0.6652
+    order 2: max unseen 0.1434; seen 0.2779..0.8072
+    order 3: max unseen 0.1359; seen 0.3978..0.8435
+    order 4: max unseen 0.1251; seen 0.5096..0.8453
+    order 5: max unseen 0.1337; seen 0.6340..0.8469
+    order 6: max unseen 0.1321; seen 0.7428..0.8469
+all main char kn: n=80; max pear_unseen 0.1438 (gutenberg r3 char V27 n3); pear_seen range 0.2180 (wikitext r3 char V27 n1) .. 0.8198 (gutenberg r4 char V27 n8); NaN unseen 0, seen 0
+all main char wb: n=80; max pear_unseen 0.1433 (gutenberg r3 char V27 n3); pear_seen range 0.2180 (wikitext r3 char V27 n1) .. 0.8360 (gutenberg r2 char V27 n8); NaN unseen 0, seen 0
+best-within-budget models only, kn: n=60; max pear_unseen 0.1029 (gutenberg r3 unigram V2200 n2 B50000); pear_seen range 0.4291 (wikitext r2 bpe V32000 n1 B50000) .. 0.8233 (gutenberg r4 bpe V11000 n3 B200000); NaN unseen 0, seen 0
+best-within-budget models only, wb: n=60; max pear_unseen 0.1002 (gutenberg r3 bpe V16000 n1 B20000); pear_seen range 0.4276 (wikitext r2 bpe V32000 n1 B50000) .. 0.8286 (gutenberg r4 bpe V7500 n3 B200000); NaN unseen 0, seen 0
+
+-- split of KN primary gap into seen + unseen contributions (mean over reps; from per_word)
+wikitext matched(n=2,B=20000)     total -0.0868 = seen -0.0821 + unseen -0.0047; unseen reps [-0.0015 -0.0069 -0.0095 -0.0034 -0.0023]
+wikitext matched(n=2,B=50000)     total +0.1449 = seen +0.1475 + unseen -0.0026; unseen reps [-0.0022 +0.0015 -0.0042 -0.0014 -0.0065]
+wikitext matched(n=3,B=200000)    total -0.0368 = seen -0.0352 + unseen -0.0016; unseen reps [-0.0031 -0.0008 -0.0058 +0.0012 +0.0007]
+wikitext best(B=20000)            total -0.6387 = seen -0.6476 + unseen +0.0090; unseen reps [+0.0067 +0.0161 +0.0031 +0.0062 +0.0128]
+wikitext best(B=50000)            total -1.0124 = seen -1.0463 + unseen +0.0339; unseen reps [+0.0290 +0.0392 +0.0307 +0.0291 +0.0416]
+wikitext best(B=200000)           total +0.0263 = seen +0.0373 + unseen -0.0109; unseen reps [-0.0114 -0.0085 -0.0158 -0.0097 -0.0094]
+gutenberg matched(n=2,B=20000)     total -0.0178 = seen -0.0156 + unseen -0.0022; unseen reps [-0.0019 -0.0037 -0.0022 -0.0030 -0.0003]
+gutenberg matched(n=2,B=50000)     total +0.1742 = seen +0.1761 + unseen -0.0019; unseen reps [-0.0047 -0.0030 +0.0038 -0.0034 -0.0022]
+gutenberg matched(n=3,B=200000): per_word columns missing
+gutenberg best(B=20000)            total -0.6686 = seen -0.6663 + unseen -0.0023; unseen reps [-0.0040 -0.0012 +0.0020 -0.0025 -0.0057]
+gutenberg best(B=50000)            total -0.4508 = seen -0.5303 + unseen +0.0795; unseen reps [+0.0867 +0.0840 +0.0766 +0.0865 +0.0636]
+gutenberg best(B=200000)           total -0.0066 = seen -0.0018 + unseen -0.0048; unseen reps [-0.0078 -0.0047 -0.0014 +0.0001 -0.0101]
+
+=== 8. Segmentation at V=32000 (per replicate, then mean)
+wikitext bpe: one-piece token share 0.93290 (reps [0.9346, 0.9325, 0.9332, 0.9315, 0.9327]); lone-'$' last piece type share 0.00083 (reps [0.001, 0.0009, 0.0007, 0.0005, 0.0011]); V_actual [32000, 32000, 32000, 32000, 32000]; segmentations not concatenating to word+'$': 0
+wikitext unigram: one-piece token share 0.69884 (reps [0.7121, 0.7011, 0.695, 0.6834, 0.7026]); lone-'$' last piece type share 0.19558 (reps [0.194, 0.1965, 0.1947, 0.1995, 0.1931]); V_actual [32000, 32000, 32000, 32000, 32000]; segmentations not concatenating to word+'$': 0
+gutenberg bpe: one-piece token share 0.96304 (reps [0.9581, 0.9634, 0.9656, 0.9603, 0.9677]); lone-'$' last piece type share 0.00066 (reps [0.0008, 0.0005, 0.0005, 0.0011, 0.0006]); V_actual [32000, 32000, 32000, 32000, 32000]; segmentations not concatenating to word+'$': 0
+gutenberg unigram: seg_unigram_V32000 MISSING in per_word for replicates [0, 1, 2, 3, 4]; not recomputable from the listed raw files. V_actual [32000, 32000, 32000, 32000, 32000]
+
+=== 9a. All 32 sign flips of the 5 replicate gaps: raw two-sided p<0.05 (pattern: + keep, - flip; r0..r4)
+kn wikitext matched(n=2,B=20000)     2/32 ['+++++', '-----']  observed gap signs -----
+kn wikitext matched(n=2,B=50000)     2/32 ['+++++', '-----']  observed gap signs +++++
+kn wikitext matched(n=3,B=200000)    2/32 ['+++++', '-----']  observed gap signs -----
+kn wikitext best(B=20000)            2/32 ['+++++', '-----']  observed gap signs -----
+kn wikitext best(B=50000)            2/32 ['+++++', '-----']  observed gap signs -----
+kn wikitext best(B=200000)           2/32 ['+++++', '-----']  observed gap signs +++++
+kn gutenberg matched(n=2,B=20000)     2/32 ['+-+--', '-+-++']  observed gap signs -+-++
+kn gutenberg matched(n=2,B=50000)     2/32 ['+++++', '-----']  observed gap signs +++++
+kn gutenberg best(B=20000)            2/32 ['+++++', '-----']  observed gap signs -----
+kn gutenberg best(B=50000)            2/32 ['+++++', '-----']  observed gap signs -----
+kn gutenberg best(B=200000)           2/32 ['+++++', '-----']  observed gap signs -----
+wb wikitext matched(n=2,B=20000)     2/32 ['+++++', '-----']  observed gap signs -----
+wb wikitext matched(n=2,B=50000)     2/32 ['+++++', '-----']  observed gap signs +++++
+wb wikitext matched(n=3,B=200000)    2/32 ['+++++', '-----']  observed gap signs -----
+wb wikitext best(B=20000)            2/32 ['+++++', '-----']  observed gap signs -----
+wb wikitext best(B=50000)            2/32 ['+++++', '-----']  observed gap signs -----
+wb wikitext best(B=200000)           2/32 ['+++++', '-----']  observed gap signs +++++
+wb gutenberg matched(n=2,B=20000)     2/32 ['+-+--', '-+-++']  observed gap signs -+-++
+wb gutenberg matched(n=2,B=50000)     2/32 ['+++++', '-----']  observed gap signs +++++
+wb gutenberg best(B=20000)            2/32 ['+++++', '-----']  observed gap signs -----
+wb gutenberg best(B=50000)            2/32 ['+++++', '-----']  observed gap signs -----
+wb gutenberg best(B=200000)           4/32 ['+++++', '+++-+', '---+-', '-----']  observed gap signs ---+-
+
+=== 9b. Per-word swap placebo, KN, 1000 draws, seed 12345 (independent per word type and replicate)
+wikitext: 6/6 contrasts have per_word columns
+wikitext matched(n=2,B=20000)     better 0.011 (unigram 0.008, bpe 0.003) equivalent 0.032 undecided 0.957; raw p<.05 0.046; SD of placebo replicate gap 0.0321; observed mean -0.0868
+wikitext matched(n=2,B=50000)     better 0.009 (unigram 0.006, bpe 0.003) equivalent 0.222 undecided 0.769; raw p<.05 0.053; SD of placebo replicate gap 0.0223; observed mean +0.1449
+wikitext matched(n=3,B=200000)    better 0.000 (unigram 0.000, bpe 0.000) equivalent 0.999 undecided 0.001; raw p<.05 0.053; SD of placebo replicate gap 0.0067; observed mean -0.0368
+wikitext best(B=20000)            better 0.010 (unigram 0.005, bpe 0.005) equivalent 0.007 undecided 0.983; raw p<.05 0.045; SD of placebo replicate gap 0.0524; observed mean -0.6387
+wikitext best(B=50000)            better 0.005 (unigram 0.003, bpe 0.002) equivalent 0.003 undecided 0.992; raw p<.05 0.058; SD of placebo replicate gap 0.0560; observed mean -1.0124
+wikitext best(B=200000)           better 0.000 (unigram 0.000, bpe 0.000) equivalent 1.000 undecided 0.000; raw p<.05 0.045; SD of placebo replicate gap 0.0039; observed mean +0.0263
+wikitext: fraction of draws with any 'better' among the 6 = 0.030
+gutenberg: 5/6 contrasts have per_word columns
+gutenberg matched(n=2,B=20000)     better 0.005 (unigram 0.002, bpe 0.003) equivalent 0.198 undecided 0.797; raw p<.05 0.048; SD of placebo replicate gap 0.0222; observed mean -0.0178
+gutenberg matched(n=2,B=50000)     better 0.000 (unigram 0.000, bpe 0.000) equivalent 0.917 undecided 0.083; raw p<.05 0.041; SD of placebo replicate gap 0.0106; observed mean +0.1742
+gutenberg best(B=20000)            better 0.008 (unigram 0.007, bpe 0.001) equivalent 0.005 undecided 0.987; raw p<.05 0.057; SD of placebo replicate gap 0.0545; observed mean -0.6686
+gutenberg best(B=50000)            better 0.004 (unigram 0.003, bpe 0.001) equivalent 0.758 undecided 0.238; raw p<.05 0.049; SD of placebo replicate gap 0.0132; observed mean -0.4508
+gutenberg best(B=200000)           better 0.000 (unigram 0.000, bpe 0.000) equivalent 1.000 undecided 0.000; raw p<.05 0.046; SD of placebo replicate gap 0.0020; observed mean -0.0066
+gutenberg: fraction of draws with any 'better' among the 5 = 0.017
+[exit 0 in 24 s]

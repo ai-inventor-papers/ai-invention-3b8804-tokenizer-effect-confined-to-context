@@ -1,0 +1,152 @@
+{
+  "wikitext_article_count": {
+    "value": 29443,
+    "limit": 29443,
+    "pass": true,
+    "note": "stripped heading regex ^= ([^=]+) =$ over train-00000 then train-00001; heading row belongs to its article"
+  },
+  "wikitext_word_count": {
+    "value": 83681267,
+    "limit": 83681267,
+    "pass": true,
+    "note": "clean(): lowercase, @-@/@,@/@.@ -> space, [a-z]+, drop words longer than 30 letters"
+  },
+  "wikitext_rest_size": {
+    "value": 23034,
+    "limit": 23034,
+    "pass": true,
+    "note": "pilot=6409 ids; rest = sorted(set(ids)-set(pilot))"
+  },
+  "gutenberg_eligible_books": {
+    "value": 3944,
+    "limit": 3250,
+    "pass": true,
+    "note": "books scanned=5220, eligible before title-dedupe=4016, after dedupe=3944, spare_used=False, bad_metadata=0"
+  },
+  "replicate_targets_met": {
+    "value": 30,
+    "limit": 30,
+    "pass": true,
+    "note": "30/30 (corpus, rep, split) word targets met; overshoot min=0 max=4613 words"
+  },
+  "train500k_exact": {
+    "value": 10,
+    "limit": 10,
+    "pass": true,
+    "note": "first 500000 training words in document order for every (corpus, rep)"
+  },
+  "pairwise_disjointness": {
+    "value": 0,
+    "limit": 0,
+    "pass": true,
+    "note": "wikitext ids: no overlaps among 17 groups | gutenberg text_id and lower(title): text_id: no overlaps among 16 groups; lower(title): no overlaps among 16 groups"
+  },
+  "unsmoothed_max_err": {
+    "value": 7.105427357601002e-15,
+    "limit": 1e-09,
+    "pass": true,
+    "note": "max over 655 units"
+  },
+  "dsep_assertions": {
+    "value": 68,
+    "limit": null,
+    "pass": true,
+    "note": "dsep units whose '$'-separate assertions passed; fallback (appended '$') used in 0"
+  },
+  "hard_vocab_limit_false_count": {
+    "value": 6,
+    "limit": null,
+    "pass": true,
+    "note": "of 655 units"
+  },
+  "tune_failures": {
+    "value": 0,
+    "limit": 0,
+    "pass": true,
+    "note": "(unit, order) cells with a restart/Powell flag out of 3815; Powell fallbacks: 0"
+  },
+  "kn_dev_worse_than_wb": {
+    "value": 0.0747,
+    "limit": 0.05,
+    "pass": false,
+    "note": "fraction of (unit, order) cells with tuned KN dev CE > WB dev CE (285 of 3815); the plan says 'rarely' and gives no number, 5% is our reading. Cells by order: {'1': 220, '2': 65}; max excess 0.00629 bits; largest: wikitext_r0_unigram_V16000_ts500k n=1 +0.00629; wikitext_r3_unigram_V16000_ts500k n=1 +0.00595; wikitext_r4_unigram_V16000_ts500k n=1 +0.00588; wikitext_r1_unigram_V16000_ts500k n=1 +0.00535; wikitext_r2_unigram_V16000_ts500k n=1 +0.00479"
+  },
+  "predictions_frozen_before_units": {
+    "value": "5bb29cb81a02efec605819204f88b81495c00cfbcda13d92a37a11d5deb2d079",
+    "limit": null,
+    "pass": true,
+    "note": "mtime before first stored unit: True; sha256 identical in all units: True"
+  },
+  "failed_units": {
+    "value": 0,
+    "limit": 0,
+    "pass": true,
+    "note": "last units run, stages ['ref', 'tuning_check', 'determinism', 'batch1', 'batch2', 'dsep', 'interp', 'ts']: []"
+  },
+  "runtime_cut_rule": {
+    "value": 177.6,
+    "limit": 180,
+    "pass": true,
+    "note": "projected wall minutes for the whole queue with 2 workers (timing units wikitext r0 V=100/1000/11000, training-size units priced as main units, i.e. an over-estimate); at or under the plan limit of about 3 h, so nothing was cut (order 6, full V grid, training-size study and second corpus all kept)"
+  },
+  "tuning_check": {
+    "value": 0.00011533953852982393,
+    "limit": 0.002,
+    "pass": true,
+    "note": "max |tuned-Powell| bits; also tuned<=closed form. n=1 tuned=17.575240 closed=17.575240 powell=17.575239 (nfev 248); n=2 tuned=13.418645 closed=13.421270 powell=13.418634 (nfev 491); n=4 tuned=11.287245 closed=11.291460 powell=11.287360 (nfev 1361)"
+  },
+  "determinism": {
+    "value": 0,
+    "limit": 0,
+    "pass": true,
+    "note": "units differing in seg/ce_dev/ce_test after a fresh-process recompute (2/2 compared)"
+  },
+  "interpolation_endpoints": {
+    "value": 0.0,
+    "limit": 1e-12,
+    "pass": true,
+    "note": "interpolation returns the endpoint values at S=B, never extrapolates or bridges a missing V"
+  },
+  "decomposition_additivity": {
+    "value": 2.220446049250313e-16,
+    "limit": 1e-09,
+    "pass": true,
+    "note": "max |sum of word-group parts - gap| bits, gap = frequency-weighted per-word loss difference (log2 P stored as float32); max |that gap - gap from the units' float64 test CE| = 5.0e-08 bits"
+  },
+  "pilot_sanity": {
+    "value": 0.12686253456868357,
+    "limit": 0.5,
+    "pass": true,
+    "note": "max |WB test CE - pilot| bits, wikitext r0 V=1000 orders 1-3 (6/6 cells); bpe V=1000 order-2 S=53443 (pilot about 53000); bpe V=330 order-2 S=23435 (pilot about 21000); unigram V=1000 order-2 S=47744 (pilot about 48000); unigram V=330 order-2 S=23559 (pilot about 21000)"
+  },
+  "incomplete_contrasts": {
+    "value": 2,
+    "limit": 0,
+    "pass": false,
+    "note": "of 24 primary and robustness contrasts with fewer than 5 usable replicates"
+  },
+  "test_run_schema_validation": {
+    "value": "PASSED",
+    "limit": "PASSED",
+    "pass": true,
+    "note": "test-mode pipeline run through to method_out.json (8.1 MB) and validated against exp_gen_sol_out before the full run finished; full file estimated at about 60 MB, under the 100 MB limit"
+  },
+  "interpolation_check": {
+    "value": 0.05525977233142143,
+    "limit": 0.01,
+    "pass": false,
+    "note": "max |direct-interpolated| KN test CE bits; rows {'ok': 11, 'unattainable': 1}; midpoints added: [('gutenberg', 406), ('wikitext', 269), ('wikitext', 612), ('wikitext', 866), ('wikitext', 1225)]"
+  },
+  "full_output_schema_validation": {
+    "value": "PASSED",
+    "limit": "PASSED",
+    "pass": true,
+    "note": "full-mode method_out.json validated against exp_gen_sol_out"
+  },
+  "full_output_size_mb": {
+    "value": 62.3,
+    "limit": 100,
+    "pass": true,
+    "note": "size of full-mode method_out.json"
+  }
+}

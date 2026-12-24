@@ -1,0 +1,27 @@
+[
+  [
+    "wikitext_r0_unigram_V16000_ts500k",
+    "07016a6d074f17652264adc6975ed5e9abaf95cc79a7098e4cf33c16560b365f",
+    0
+  ],
+  [
+    "wikitext_r3_unigram_V16000_ts500k",
+    "c49031ae7911940125251d4cd55d10273fe6236940d51782e2f5e9492d9a336b",
+    0
+  ],
+  [
+    "wikitext_r4_unigram_V16000_ts500k",
+    "f5f4cb9d7a93f3c988f520a2f5326d38a59f6806398ee87de7d4bc87dbca1b69",
+    0
+  ],
+  [
+    "wikitext_r1_unigram_V16000_ts500k",
+    "fee81f5dac166d9b704ecda26d06379f344673542c50ffff1f96dec4dd989b1c",
+    0
+  ],
+  [
+    "wikitext_r2_unigram_V16000_ts500k",
+    "cbfafefff7fb0ab20221bdc1df27747a36985e307f24d7f5cb37919d9f6dbe56",
+    0
+  ]
+]

@@ -1,0 +1,37 @@
+{
+ "a_kn_vs_reference": {
+  "value": 7.105427357601002e-15,
+  "limit": 1e-09,
+  "pass": true
+ },
+ "a_wb_vs_reference": {
+  "value": 0.0,
+  "limit": 1e-09,
+  "pass": true
+ },
+ "b_sums_to_one": {
+  "value": 2.3314683517128287e-15,
+  "limit": 1e-09,
+  "pass": true
+ },
+ "c_gradient": {
+  "value": 4.446165005611569e-09,
+  "limit": 1e-05,
+  "pass": true
+ },
+ "d_unsmoothed_count_over_N": {
+  "value": 1.7763568394002505e-15,
+  "limit": 1e-09,
+  "pass": true
+ },
+ "e_S_vs_set": {
+  "value": 0.0,
+  "limit": 0,
+  "pass": true
+ },
+ "f_hand_bos_raw_counts": {
+  "value": 0.0,
+  "limit": 1e-09,
+  "pass": true
+ }
+}
