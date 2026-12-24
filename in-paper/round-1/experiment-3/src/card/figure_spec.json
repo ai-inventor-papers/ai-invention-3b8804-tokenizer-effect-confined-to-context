@@ -1,0 +1,72 @@
+{
+ "points": [
+  {
+   "label": "Wikipedia, 20,000 stored n-grams",
+   "corpus": "wikitext",
+   "n": 2,
+   "stored_ngrams": 20000,
+   "mean": -0.06471725980989618,
+   "ci95_lo": -0.14013720808346158,
+   "ci95_hi": 0.010702688463669244
+  },
+  {
+   "label": "Books, 20,000 stored n-grams",
+   "corpus": "gutenberg",
+   "n": 2,
+   "stored_ngrams": 20000,
+   "mean": -0.022891090136542048,
+   "ci95_lo": -0.08598515568331046,
+   "ci95_hi": 0.04020297541022637
+  },
+  {
+   "label": "Wikipedia, 50,000 stored n-grams",
+   "corpus": "wikitext",
+   "n": 2,
+   "stored_ngrams": 50000,
+   "mean": 0.162827194948245,
+   "ci95_lo": 0.1358657293856497,
+   "ci95_hi": 0.18978866051084028
+  },
+  {
+   "label": "Books, 50,000 stored n-grams",
+   "corpus": "gutenberg",
+   "n": 2,
+   "stored_ngrams": 50000,
+   "mean": 0.17532485642136528,
+   "ci95_lo": 0.15645472262001303,
+   "ci95_hi": 0.19419499022271752
+  },
+  {
+   "label": "Wikipedia, 200,000 stored n-grams",
+   "corpus": "wikitext",
+   "n": 3,
+   "stored_ngrams": 200000,
+   "mean": -0.034057761804355734,
+   "ci95_lo": -0.03943929520791862,
+   "ci95_hi": -0.02867622840079285
+  },
+  {
+   "label": "Books, 200,000 stored n-grams",
+   "corpus": "gutenberg",
+   "n": 3,
+   "stored_ngrams": 200000,
+   "mean": null,
+   "ci95_lo": null,
+   "ci95_hi": null
+  }
+ ],
+ "labels": {
+  "figure_rows": [
+   "Wikipedia, 20,000 stored n-grams",
+   "Books, 20,000 stored n-grams",
+   "Wikipedia, 50,000 stored n-grams",
+   "Books, 50,000 stored n-grams",
+   "Wikipedia, 200,000 stored n-grams",
+   "Books, 200,000 stored n-grams"
+  ],
+  "figure_left": "Byte pair\nencoding\npredicts better",
+  "figure_right": "The unigram\nmethod\npredicts better",
+  "figure_xlabel": "Difference in bits per word",
+  "figure_missing_note": "No book model\nthis large"
+ }
+}

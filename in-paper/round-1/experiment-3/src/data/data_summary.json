@@ -1,0 +1,365 @@
+{
+  "wikitext": {
+    "n_articles": 29443,
+    "total_words": 83681267,
+    "pilot_n": 6409,
+    "reserved_n": 11665,
+    "replicates": {
+      "r0": {
+        "train": {
+          "docs": 1743,
+          "tokens": 5003582,
+          "types": 107799
+        },
+        "dev": {
+          "docs": 173,
+          "tokens": 502725,
+          "types": 30919
+        },
+        "test": {
+          "docs": 360,
+          "tokens": 1002101,
+          "types": 44426
+        }
+      },
+      "r1": {
+        "train": {
+          "docs": 1782,
+          "tokens": 5000312,
+          "types": 107998
+        },
+        "dev": {
+          "docs": 194,
+          "tokens": 500840,
+          "types": 31730
+        },
+        "test": {
+          "docs": 341,
+          "tokens": 1002550,
+          "types": 45874
+        }
+      },
+      "r2": {
+        "train": {
+          "docs": 1708,
+          "tokens": 5003125,
+          "types": 107077
+        },
+        "dev": {
+          "docs": 172,
+          "tokens": 501400,
+          "types": 30124
+        },
+        "test": {
+          "docs": 350,
+          "tokens": 1004042,
+          "types": 45080
+        }
+      },
+      "r3": {
+        "train": {
+          "docs": 1714,
+          "tokens": 5003950,
+          "types": 105457
+        },
+        "dev": {
+          "docs": 168,
+          "tokens": 501129,
+          "types": 31069
+        },
+        "test": {
+          "docs": 355,
+          "tokens": 1000429,
+          "types": 45743
+        }
+      },
+      "r4": {
+        "train": {
+          "docs": 1790,
+          "tokens": 5001720,
+          "types": 105434
+        },
+        "dev": {
+          "docs": 174,
+          "tokens": 504613,
+          "types": 30995
+        },
+        "test": {
+          "docs": 345,
+          "tokens": 1001600,
+          "types": 45971
+        }
+      }
+    }
+  },
+  "gutenberg": {
+    "n_books_seen": 5220,
+    "n_eligible": 3944,
+    "shards_used": [
+      "data/train-00000-of-00037-f5fce855b93d2d02.parquet",
+      "data/train-00001-of-00037-9f227d74fc154ce9.parquet",
+      "data/train-00002-of-00037-bea1b37be317e1da.parquet",
+      "data/train-00003-of-00037-04e66b9f8137658b.parquet"
+    ],
+    "extra_shard_added": false,
+    "duplicates_dropped": 72,
+    "reserved_n": 694,
+    "replicates": {
+      "r0": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 72166
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 24533
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 36486
+        }
+      },
+      "r1": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 69929
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 24649
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 34570
+        }
+      },
+      "r2": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 69780
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 23593
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 32776
+        }
+      },
+      "r3": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 72243
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 25176
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 34774
+        }
+      },
+      "r4": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 68938
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 23974
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 33176
+        }
+      }
+    }
+  },
+  "wikitext_r0": {
+    "train": {
+      "docs": 1743,
+      "tokens": 5003582,
+      "types": 107799
+    },
+    "dev": {
+      "docs": 173,
+      "tokens": 502725,
+      "types": 30919
+    },
+    "test": {
+      "docs": 360,
+      "tokens": 1002101,
+      "types": 44426
+    }
+  },
+  "wikitext_r1": {
+    "train": {
+      "docs": 1782,
+      "tokens": 5000312,
+      "types": 107998
+    },
+    "dev": {
+      "docs": 194,
+      "tokens": 500840,
+      "types": 31730
+    },
+    "test": {
+      "docs": 341,
+      "tokens": 1002550,
+      "types": 45874
+    }
+  },
+  "wikitext_r2": {
+    "train": {
+      "docs": 1708,
+      "tokens": 5003125,
+      "types": 107077
+    },
+    "dev": {
+      "docs": 172,
+      "tokens": 501400,
+      "types": 30124
+    },
+    "test": {
+      "docs": 350,
+      "tokens": 1004042,
+      "types": 45080
+    }
+  },
+  "wikitext_r3": {
+    "train": {
+      "docs": 1714,
+      "tokens": 5003950,
+      "types": 105457
+    },
+    "dev": {
+      "docs": 168,
+      "tokens": 501129,
+      "types": 31069
+    },
+    "test": {
+      "docs": 355,
+      "tokens": 1000429,
+      "types": 45743
+    }
+  },
+  "wikitext_r4": {
+    "train": {
+      "docs": 1790,
+      "tokens": 5001720,
+      "types": 105434
+    },
+    "dev": {
+      "docs": 174,
+      "tokens": 504613,
+      "types": 30995
+    },
+    "test": {
+      "docs": 345,
+      "tokens": 1001600,
+      "types": 45971
+    }
+  },
+  "gutenberg_r0": {
+    "train": {
+      "docs": 500,
+      "tokens": 5000000,
+      "types": 72166
+    },
+    "dev": {
+      "docs": 50,
+      "tokens": 500000,
+      "types": 24533
+    },
+    "test": {
+      "docs": 100,
+      "tokens": 1000000,
+      "types": 36486
+    }
+  },
+  "gutenberg_r1": {
+    "train": {
+      "docs": 500,
+      "tokens": 5000000,
+      "types": 69929
+    },
+    "dev": {
+      "docs": 50,
+      "tokens": 500000,
+      "types": 24649
+    },
+    "test": {
+      "docs": 100,
+      "tokens": 1000000,
+      "types": 34570
+    }
+  },
+  "gutenberg_r2": {
+    "train": {
+      "docs": 500,
+      "tokens": 5000000,
+      "types": 69780
+    },
+    "dev": {
+      "docs": 50,
+      "tokens": 500000,
+      "types": 23593
+    },
+    "test": {
+      "docs": 100,
+      "tokens": 1000000,
+      "types": 32776
+    }
+  },
+  "gutenberg_r3": {
+    "train": {
+      "docs": 500,
+      "tokens": 5000000,
+      "types": 72243
+    },
+    "dev": {
+      "docs": 50,
+      "tokens": 500000,
+      "types": 25176
+    },
+    "test": {
+      "docs": 100,
+      "tokens": 1000000,
+      "types": 34774
+    }
+  },
+  "gutenberg_r4": {
+    "train": {
+      "docs": 500,
+      "tokens": 5000000,
+      "types": 68938
+    },
+    "dev": {
+      "docs": 50,
+      "tokens": 500000,
+      "types": 23974
+    },
+    "test": {
+      "docs": 100,
+      "tokens": 1000000,
+      "types": 33176
+    }
+  }
+}

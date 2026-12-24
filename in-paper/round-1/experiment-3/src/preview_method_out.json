@@ -1,0 +1,981 @@
+{
+  "metadata": {
+    "method_name": "tokenizer_gap_ngram_decomposition",
+    "description": "We train SentencePiece BPE and SentencePiece unigram tokenizers at eight vocabulary sizes (150 to 6000, plus 9000 on Gutenberg) on lowercased English text from WikiText-103 and Project Gutenberg, with...",
+    "parameters": {
+      "V_grid": [
+        150,
+        250,
+        400
+      ],
+      "orders": [
+        1,
+        2,
+        3
+      ],
+      "budgets": [
+        20000,
+        50000,
+        150000
+      ],
+      "exploratory_budgets": [
+        150000
+      ],
+      "n_samples": 100000,
+      "smoothing": [
+        "kn",
+        "wb"
+      ],
+      "bootstrap_resamples": 1000,
+      "bootstrap_seed": 20261223
+    },
+    "data_hashes": {
+      "wikitext_r0": "09680be70dca1c8830fce5119e009dc2ecb77a3e3e5c5f1434447c18a7a490cb",
+      "gutenberg_r0": "a702681cfd56e2d4004f44f7ce0175e097159507b7efb24ed0d6c592817f36d5",
+      "wikitext_r1": "a3fb8cdf328dfe7b6e5dc43c797345b49cda2e58a41581b758b277f0247a6c33",
+      "gutenberg_r1": "63633c0b7edf56299d130517afae282fe4594d169c70b3b3d20ee1d67afc0d68",
+      "wikitext_r2": "b43eff2e13c1710769ed6cd60634e1693f0050a35fae8091b251bdc3c19b4142",
+      "gutenberg_r2": "a43a313095121ef968c504e4082ac01414dd93383711af5ed5381f7bed1b0bbc",
+      "wikitext_r3": "e328cc158d00ede1927caaa1bf1ea949aec841b2a1fb25a318cfb0633e35959f",
+      "gutenberg_r3": "2e4757a7cc2c7db7a4f9e37c7595f2f800d1ed7b456a6ae49e3bc9052446c5b2",
+      "wikitext_r4": "f8e46289fe653894181cadcd45398dc1563b7d2048c8f5cf47c2b6664895ae7a",
+      "gutenberg_r4": "15ae465395620f57f119dc4515f2c4d86f631f6e7f975a0c763934b50608a704"
+    },
+    "data_summary": {
+      "wikitext": {
+        "n_articles": 29443,
+        "total_words": 83681267,
+        "pilot_n": 6409,
+        "reserved_n": 11665,
+        "replicates": {
+          "r0": {
+            "train": {
+              "docs": 1743,
+              "tokens": 5003582,
+              "types": 107799
+            },
+            "dev": {
+              "docs": 173,
+              "tokens": 502725,
+              "types": 30919
+            },
+            "test": {
+              "docs": 360,
+              "tokens": 1002101,
+              "types": 44426
+            }
+          },
+          "r1": {
+            "train": {
+              "docs": 1782,
+              "tokens": 5000312,
+              "types": 107998
+            },
+            "dev": {
+              "docs": 194,
+              "tokens": 500840,
+              "types": 31730
+            },
+            "test": {
+              "docs": 341,
+              "tokens": 1002550,
+              "types": 45874
+            }
+          },
+          "r2": {
+            "train": {
+              "docs": 1708,
+              "tokens": 5003125,
+              "types": 107077
+            },
+            "dev": {
+              "docs": 172,
+              "tokens": 501400,
+              "types": 30124
+            },
+            "test": {
+              "docs": 350,
+              "tokens": 1004042,
+              "types": 45080
+            }
+          },
+          "r3": {
+            "train": {
+              "docs": 1714,
+              "tokens": 5003950,
+              "types": 105457
+            },
+            "dev": {
+              "docs": 168,
+              "tokens": 501129,
+              "types": 31069
+            },
+            "test": {
+              "docs": 355,
+              "tokens": 1000429,
+              "types": 45743
+            }
+          },
+          "r4": {
+            "train": {
+              "docs": 1790,
+              "tokens": 5001720,
+              "types": 105434
+            },
+            "dev": {
+              "docs": 174,
+              "tokens": 504613,
+              "types": 30995
+            },
+            "test": {
+              "docs": 345,
+              "tokens": 1001600,
+              "types": 45971
+            }
+          }
+        }
+      },
+      "gutenberg": {
+        "n_books_seen": 5220,
+        "n_eligible": 3944,
+        "shards_used": [
+          "data/train-00000-of-00037-f5fce855b93d2d02.parquet",
+          "data/train-00001-of-00037-9f227d74fc154ce9.parquet",
+          "data/train-00002-of-00037-bea1b37be317e1da.parquet"
+        ],
+        "extra_shard_added": false,
+        "duplicates_dropped": 72,
+        "reserved_n": 694,
+        "replicates": {
+          "r0": {
+            "train": {
+              "docs": 500,
+              "tokens": 5000000,
+              "types": 72166
+            },
+            "dev": {
+              "docs": 50,
+              "tokens": 500000,
+              "types": 24533
+            },
+            "test": {
+              "docs": 100,
+              "tokens": 1000000,
+              "types": 36486
+            }
+          },
+          "r1": {
+            "train": {
+              "docs": 500,
+              "tokens": 5000000,
+              "types": 69929
+            },
+            "dev": {
+              "docs": 50,
+              "tokens": 500000,
+              "types": 24649
+            },
+            "test": {
+              "docs": 100,
+              "tokens": 1000000,
+              "types": 34570
+            }
+          },
+          "r2": {
+            "train": {
+              "docs": 500,
+              "tokens": 5000000,
+              "types": 69780
+            },
+            "dev": {
+              "docs": 50,
+              "tokens": 500000,
+              "types": 23593
+            },
+            "test": {
+              "docs": 100,
+              "tokens": 1000000,
+              "types": 32776
+            }
+          },
+          "r3": {
+            "train": {
+              "docs": 500,
+              "tokens": 5000000,
+              "types": 72243
+            },
+            "dev": {
+              "docs": 50,
+              "tokens": 500000,
+              "types": 25176
+            },
+            "test": {
+              "docs": 100,
+              "tokens": 1000000,
+              "types": 34774
+            }
+          },
+          "r4": {
+            "train": {
+              "docs": 500,
+              "tokens": 5000000,
+              "types": 68938
+            },
+            "dev": {
+              "docs": 50,
+              "tokens": 500000,
+              "types": 23974
+            },
+            "test": {
+              "docs": 100,
+              "tokens": 1000000,
+              "types": 33176
+            }
+          }
+        }
+      },
+      "wikitext_r0": {
+        "train": {
+          "docs": 1743,
+          "tokens": 5003582,
+          "types": 107799
+        },
+        "dev": {
+          "docs": 173,
+          "tokens": 502725,
+          "types": 30919
+        },
+        "test": {
+          "docs": 360,
+          "tokens": 1002101,
+          "types": 44426
+        }
+      },
+      "wikitext_r1": {
+        "train": {
+          "docs": 1782,
+          "tokens": 5000312,
+          "types": 107998
+        },
+        "dev": {
+          "docs": 194,
+          "tokens": 500840,
+          "types": 31730
+        },
+        "test": {
+          "docs": 341,
+          "tokens": 1002550,
+          "types": 45874
+        }
+      },
+      "wikitext_r2": {
+        "train": {
+          "docs": 1708,
+          "tokens": 5003125,
+          "types": 107077
+        },
+        "dev": {
+          "docs": 172,
+          "tokens": 501400,
+          "types": 30124
+        },
+        "test": {
+          "docs": 350,
+          "tokens": 1004042,
+          "types": 45080
+        }
+      },
+      "wikitext_r3": {
+        "train": {
+          "docs": 1714,
+          "tokens": 5003950,
+          "types": 105457
+        },
+        "dev": {
+          "docs": 168,
+          "tokens": 501129,
+          "types": 31069
+        },
+        "test": {
+          "docs": 355,
+          "tokens": 1000429,
+          "types": 45743
+        }
+      },
+      "wikitext_r4": {
+        "train": {
+          "docs": 1790,
+          "tokens": 5001720,
+          "types": 105434
+        },
+        "dev": {
+          "docs": 174,
+          "tokens": 504613,
+          "types": 30995
+        },
+        "test": {
+          "docs": 345,
+          "tokens": 1001600,
+          "types": 45971
+        }
+      },
+      "gutenberg_r0": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 72166
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 24533
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 36486
+        }
+      },
+      "gutenberg_r1": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 69929
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 24649
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 34570
+        }
+      },
+      "gutenberg_r2": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 69780
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 23593
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 32776
+        }
+      },
+      "gutenberg_r3": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 72243
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 25176
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 34774
+        }
+      },
+      "gutenberg_r4": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 68938
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 23974
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 33176
+        }
+      }
+    },
+    "versions": {
+      "python": "3.12.14",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "sentencepiece": "0.2.3",
+      "pandas": "3.1.2"
+    },
+    "primary_results": [
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.07032261622360458,
+          "1": 0.008801549146603804,
+          "2": -0.07718033094063692,
+          "3": -0.0168152002554649,
+          "4": 0.041061147590392366
+        },
+        "k": 5,
+        "mean": -0.022891090136542048,
+        "sd": 0.05081412172539638,
+        "ci95_lo": -0.08598515568331046,
+        "ci95_hi": 0.04020297541022637,
+        "ci90_lo": -0.07133680967205543,
+        "ci90_hi": 0.025554629398971327,
+        "n_majority": 3,
+        "p": 0.3707701958997474,
+        "p_holm": null,
+        "boot_lo": -0.02869676271300929,
+        "boot_hi": -0.01715688378099375,
+        "wb_mean": -0.02303511868430803,
+        "wb_check": "same sign",
+        "primary_test": false,
+        "verdict": "undecided"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G_C",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.022795858007235128,
+          "1": -0.021185214122564324,
+          "2": -0.02520482907575985,
+          "3": -0.022862791369308733,
+          "4": -0.02077892933879965
+        },
+        "k": 5,
+        "mean": -0.022565524382733536,
+        "sd": 0.0017467490351973716,
+        "ci95_lo": -0.02473439977363527,
+        "ci95_hi": -0.0203966489918318,
+        "ci90_lo": -0.024230858958728126,
+        "ci90_hi": -0.020900189806738946,
+        "n_majority": 5,
+        "p": 8.548497786355257e-06,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G_all",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.04803871820347183,
+          "1": 0.026350233028813008,
+          "2": -0.058011201003767,
+          "3": 0.0011148544379242509,
+          "4": 0.05962917545191715
+        },
+        "k": 5,
+        "mean": -0.0037911312577168844,
+        "sd": 0.049629554586032375,
+        "ci95_lo": -0.0654143624340818,
+        "ci95_hi": 0.05783209991864803,
+        "ci90_lo": -0.05110749530196075,
+        "ci90_hi": 0.04352523278652698,
+        "n_majority": 3,
+        "p": 0.872665219832679,
+        "p_holm": null,
+        "boot_lo": -0.009587430546666957,
+        "boot_hi": 0.0018103823166264838,
+        "wb_mean": null,
+        "wb_check": "not available",
+        "primary_test": false,
+        "verdict": "undecided"
+      }
+    ],
+    "attribution": [
+      {
+        "corpus": "gutenberg",
+        "n": 2,
+        "budget": 20000,
+        "primary": true,
+        "mean_G": -0.022891090136542048,
+        "mean_vocab_viterbi": 0.08049156810166949,
+        "mean_seg_viterbi": -0.10338265823821154,
+        "larger_term_viterbi": "segmentation_rule",
+        "share_viterbi": -3.5162837427815323,
+        "share_per_replicate_viterbi": {
+          "0": -0.4707999368261071,
+          "1": 12.697737859812543,
+          "2": -0.4347662222685374,
+          "3": -4.912638865155703,
+          "4": 3.4443213229924066
+        },
+        "mean_vocab_longest": 0.08501963445091257,
+        "mean_seg_longest": -0.10791072458745461,
+        "larger_term_longest": "segmentation_rule",
+        "share_longest": -3.714092860749869,
+        "share_per_replicate_longest": {
+          "0": -0.6201812508889657,
+          "1": 11.03054621237817,
+          "2": -0.6378517865977917,
+          "3": -5.7548769015257975,
+          "4": 3.3705947873720863
+        },
+        "attribution_stands": true,
+        "removed_fraction": 0.8343839793079607
+      },
+      {
+        "corpus": "gutenberg",
+        "n": 2,
+        "budget": 50000,
+        "primary": true,
+        "mean_G": 0.17532485642136528,
+        "mean_vocab_viterbi": 0.2650796188104163,
+        "mean_seg_viterbi": -0.08975476238905103,
+        "larger_term_viterbi": "vocabulary",
+        "share_viterbi": 1.5119340418756129,
+        "share_per_replicate_viterbi": {
+          "0": 1.5535847276855201,
+          "1": 1.4746336755018803,
+          "2": 1.5000504331783278,
+          "3": 1.5956608085302844,
+          "4": 1.4537759460026554
+        },
+        "mean_vocab_longest": 0.268951261963117,
+        "mean_seg_longest": -0.09362640554175172,
+        "larger_term_longest": "vocabulary",
+        "share_longest": 1.5340167244554055,
+        "share_per_replicate_longest": {
+          "0": 1.6191517574969412,
+          "1": 1.4856935237575155,
+          "2": 1.5564776042275212,
+          "3": 1.6376176341037505,
+          "4": 1.4034713297528034
+        },
+        "attribution_stands": true,
+        "removed_fraction": -0.058781611462087824
+      },
+      {
+        "corpus": "wikitext",
+        "n": 2,
+        "budget": 20000,
+        "primary": true,
+        "mean_G": -0.06471725980989618,
+        "mean_vocab_viterbi": 0.03628028467221149,
+        "mean_seg_viterbi": -0.10099754448210767,
+        "larger_term_viterbi": "segmentation_rule",
+        "share_viterbi": -0.5605967369258691,
+        "share_per_replicate_viterbi": {
+          "0": -0.9445834355612936,
+          "1": 0.36892059074926387,
+          "2": 25.84070277090699,
+          "3": -1.4462757568815978,
+          "4": -0.44189164899933747
+        },
+        "mean_vocab_longest": 0.09869390306932466,
+        "mean_seg_longest": -0.16341116287922083,
+        "larger_term_longest": "segmentation_rule",
+        "share_longest": -1.52500126487483,
+        "share_per_replicate_longest": {
+          "0": -2.6342159653661823,
+          "1": -0.03483166652235774,
+          "2": 39.55162982916612,
+          "3": -1.945727536629003,
+          "4": -1.7781092975991621
+        },
+        "attribution_stands": true,
+        "removed_fraction": 0.5279572812841871
+      }
+    ],
+    "prediction_outcomes": {
+      "P1": {
+        "wikitext": {
+          "outcome": "holds",
+          "mean_G": 0.162827194948245,
+          "mean_vocab_viterbi": 0.3568736048371942,
+          "mean_vocab_longest": 0.4018169942318444,
+          "ratio_viterbi": 2.19173219160735,
+          "ratio_longest": 2.467751129407854,
+          "share_viterbi_per_replicate": {
+            "0": 2.1245675861551474,
+            "1": 2.3281014923516707,
+            "2": 2.308995267281859,
+            "3": 2.2168212610338,
+            "4": 2.0383342541609104
+          },
+          "n_replicates": 5,
+          "n_replicates_share_ge_0.70": 5,
+          "n_required": 4
+        },
+        "gutenberg": {
+          "outcome": "holds",
+          "mean_G": 0.17532485642136528,
+          "mean_vocab_viterbi": 0.2650796188104163,
+          "mean_vocab_longest": 0.268951261963117,
+          "ratio_viterbi": 1.5119340418756129,
+          "ratio_longest": 1.5340167244554055,
+          "share_viterbi_per_replicate": {
+            "0": 1.5535847276855201,
+            "1": 1.4746336755018803,
+            "2": 1.5000504331783278,
+            "3": 1.5956608085302844,
+            "4": 1.4537759460026554
+          },
+          "n_replicates": 5,
+          "n_replicates_share_ge_0.70": 5,
+          "n_required": 4
+        }
+      },
+      "P2": {
+        "wikitext": {
+          "outcome": "holds",
+          "budgets_tested": 3,
+          "positive_at_all_reached": true,
+          "within_range_at_order2": true,
+          "canonical_widens_where_unigram_better": true,
+          "cells": {
+            "n2_S20000": {
+              "mean_neg_G_C": 0.036810027082387606,
+              "mean_G": -0.06471725980989618,
+              "mean_G_can": -0.027907232727507746,
+              "positive": true,
+              "within_0.02_0.04": true,
+              "canonical_widens_lead": null
+            },
+            "n2_S50000": {
+              "mean_neg_G_C": 0.02931297661177738,
+              "mean_G": 0.162827194948245,
+              "mean_G_can": 0.1921401715600215,
+              "positive": true,
+              "within_0.02_0.04": true,
+              "canonical_widens_lead": true
+            },
+            "n3_S200000": {
+              "mean_neg_G_C": 0.0028220068595573604,
+              "mean_G": -0.034057761804355734,
+              "mean_G_can": -0.031235754944798088,
+              "positive": true,
+              "within_0.02_0.04": null,
+              "canonical_widens_lead": null
+            }
+          }
+        },
+        "gutenberg": {
+          "outcome": "fails",
+          "budgets_tested": 2,
+          "positive_at_all_reached": true,
+          "within_range_at_order2": false,
+          "canonical_widens_where_unigram_better": true,
+          "cells": {
+            "n2_S20000": {
+              "mean_neg_G_C": 0.022565524382733536,
+              "mean_G": -0.022891090136542048,
+              "mean_G_can": -0.000325565753808732,
+              "positive": true,
+              "within_0.02_0.04": true,
+              "canonical_widens_lead": null
+            },
+            "n2_S50000": {
+              "mean_neg_G_C": 0.0130932622488568,
+              "mean_G": 0.17532485642136528,
+              "mean_G_can": 0.18841811867022215,
+              "positive": true,
+              "within_0.02_0.04": false,
+              "canonical_widens_lead": true
+            }
+          }
+        }
+      },
+      "rival": {
+        "outcome": "not supported",
+        "cells_inside": {
+          "wikitext": {
+            "primary_inside": 0,
+            "primary_total": 3,
+            "primary_available": 3,
+            "equal_V_inside": 2,
+            "equal_V_total": 16
+          },
+          "gutenberg": {
+            "primary_inside": 0,
+            "primary_total": 3,
+            "primary_available": 2,
+            "equal_V_inside": 3,
+            "equal_V_total": 18
+          }
+        }
+      }
+    },
+    "checks": [
+      {
+        "name": "decomposition_identity_max_error",
+        "value": 1.7763568394002505e-15,
+        "limit": 1e-09,
+        "pass": true
+      },
+      {
+        "name": "canonical_identity_max_error",
+        "value": 3.0808688933348094e-15,
+        "limit": 1e-09,
+        "pass": true
+      },
+      {
+        "name": "bootstrap_point_estimate_max_error",
+        "value": 3.353521627058598e-11,
+        "limit": 1e-06,
+        "pass": true
+      }
+    ],
+    "deviations": [
+      "The order-3, 200,000 stored-n-gram budget was not reached on Gutenberg: even after adding vocabulary size 9000, models saturated at 176,000-189,000 stored n-grams, so that cell is reported as not reac...",
+      "An exploratory budget of 150,000 stored n-grams at order 3 was added after seeing the Gutenberg shortfall; it is labelled exploratory and used for no prediction.",
+      "Per-document word counts are stored as one Parquet file per corpus and replicate (in data/doc_counts/), not as a single file."
+    ],
+    "matched_size_not_reached": [
+      {
+        "corpus": "gutenberg",
+        "rep": 0,
+        "condition": "bpe_longest",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 0,
+        "condition": "bpe_native",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 0,
+        "condition": "bpe_viterbi",
+        "n": 3,
+        "budget": 200000
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "WikiText-103",
+      "examples": [
+        {
+          "input": "{\"corpus\": \"wikitext\", \"replicate\": 0, \"doc_id\": 96, \"n_words\": 2295}",
+          "output": "2295",
+          "metadata_fold": 0,
+          "predict_bpe_longest_n2_S20000": "15.422351",
+          "predict_bpe_longest_n2_S50000": "13.477624",
+          "predict_bpe_longest_n3_S200000": "11.30608",
+          "predict_bpe_native_n2_S20000": "15.352929",
+          "predict_bpe_native_n2_S50000": "13.339026",
+          "predict_bpe_native_n3_S200000": "11.306027",
+          "predict_bpe_viterbi_n2_S20000": "15.444749",
+          "predict_bpe_viterbi_n2_S50000": "13.520172",
+          "predict_bpe_viterbi_n3_S200000": "11.340814",
+          "predict_character_baseline_n1": "24.442111",
+          "predict_character_baseline_n2": "20.217774",
+          "predict_character_baseline_n3": "17.175187",
+          "predict_character_baseline_n4": "14.116304",
+          "predict_character_baseline_n5": "12.00531",
+          "predict_character_baseline_n6": "11.238073",
+          "predict_character_baseline_n7": "11.053953",
+          "predict_marginal_bpe_n2_S20000": "15.352377",
+          "predict_marginal_bpe_n2_S50000": "13.336407",
+          "predict_marginal_bpe_n3_S200000": "11.305537",
+          "predict_marginal_unigram_n2_S20000": "15.45582",
+          "predict_marginal_unigram_n2_S50000": "13.057179",
+          "predict_marginal_unigram_n3_S200000": "11.322295",
+          "predict_unigram_longest_n2_S20000": "15.396198",
+          "predict_unigram_longest_n2_S50000": "13.022488",
+          "predict_unigram_longest_n3_S200000": "11.324227",
+          "predict_unigram_native_n2_S20000": "15.490305",
+          "predict_unigram_native_n2_S50000": "13.072376",
+          "predict_unigram_native_n3_S200000": "11.322966",
+          "predict_unigram_viterbi_n2_S20000": "15.501095",
+          "predict_unigram_viterbi_n2_S50000": "13.062453",
+          "predict_unigram_viterbi_n3_S200000": "11.323653"
+        },
+        {
+          "input": "{\"corpus\": \"wikitext\", \"replicate\": 0, \"doc_id\": 289, \"n_words\": 1740}",
+          "output": "1740",
+          "metadata_fold": 0,
+          "predict_bpe_longest_n2_S20000": "14.728683",
+          "predict_bpe_longest_n2_S50000": "13.107579",
+          "predict_bpe_longest_n3_S200000": "11.102574",
+          "predict_bpe_native_n2_S20000": "14.608239",
+          "predict_bpe_native_n2_S50000": "13.057859",
+          "predict_bpe_native_n3_S200000": "11.139681",
+          "predict_bpe_viterbi_n2_S20000": "14.671462",
+          "predict_bpe_viterbi_n2_S50000": "13.197748",
+          "predict_bpe_viterbi_n3_S200000": "11.141716",
+          "predict_character_baseline_n1": "23.988432",
+          "predict_character_baseline_n2": "19.435123",
+          "predict_character_baseline_n3": "16.238684",
+          "predict_character_baseline_n4": "13.410776",
+          "predict_character_baseline_n5": "11.776905",
+          "predict_character_baseline_n6": "11.004179",
+          "predict_character_baseline_n7": "10.733163",
+          "predict_marginal_bpe_n2_S20000": "14.606258",
+          "predict_marginal_bpe_n2_S50000": "13.05229",
+          "predict_marginal_bpe_n3_S200000": "11.121779",
+          "predict_marginal_unigram_n2_S20000": "14.675517",
+          "predict_marginal_unigram_n2_S50000": "12.701421",
+          "predict_marginal_unigram_n3_S200000": "11.130776",
+          "predict_unigram_longest_n2_S20000": "14.65292",
+          "predict_unigram_longest_n2_S50000": "12.583972",
+          "predict_unigram_longest_n3_S200000": "11.109645",
+          "predict_unigram_native_n2_S20000": "14.750043",
+          "predict_unigram_native_n2_S50000": "12.73892",
+          "predict_unigram_native_n3_S200000": "11.1348",
+          "predict_unigram_viterbi_n2_S20000": "14.758265",
+          "predict_unigram_viterbi_n2_S50000": "12.725963",
+          "predict_unigram_viterbi_n3_S200000": "11.162669"
+        },
+        {
+          "input": "{\"corpus\": \"wikitext\", \"replicate\": 0, \"doc_id\": 400, \"n_words\": 1405}",
+          "output": "1405",
+          "metadata_fold": 0,
+          "predict_bpe_longest_n2_S20000": "14.52942",
+          "predict_bpe_longest_n2_S50000": "13.073936",
+          "predict_bpe_longest_n3_S200000": "11.336993",
+          "predict_bpe_native_n2_S20000": "14.432283",
+          "predict_bpe_native_n2_S50000": "12.893294",
+          "predict_bpe_native_n3_S200000": "11.272558",
+          "predict_bpe_viterbi_n2_S20000": "14.477789",
+          "predict_bpe_viterbi_n2_S50000": "13.065365",
+          "predict_bpe_viterbi_n3_S200000": "11.291739",
+          "predict_character_baseline_n1": "22.336224",
+          "predict_character_baseline_n2": "18.631198",
+          "predict_character_baseline_n3": "15.679768",
+          "predict_character_baseline_n4": "13.148591",
+          "predict_character_baseline_n5": "11.686057",
+          "predict_character_baseline_n6": "11.176042",
+          "predict_character_baseline_n7": "11.045486",
+          "predict_marginal_bpe_n2_S20000": "14.431775",
+          "predict_marginal_bpe_n2_S50000": "12.892655",
+          "predict_marginal_bpe_n3_S200000": "11.272426",
+          "predict_marginal_unigram_n2_S20000": "14.533457",
+          "predict_marginal_unigram_n2_S50000": "12.759206",
+          "predict_marginal_unigram_n3_S200000": "11.30455",
+          "predict_unigram_longest_n2_S20000": "14.545269",
+          "predict_unigram_longest_n2_S50000": "12.732563",
+          "predict_unigram_longest_n3_S200000": "11.283252",
+          "predict_unigram_native_n2_S20000": "14.56617",
+          "predict_unigram_native_n2_S50000": "12.784976",
+          "predict_unigram_native_n3_S200000": "11.305376",
+          "predict_unigram_viterbi_n2_S20000": "14.564917",
+          "predict_unigram_viterbi_n2_S50000": "12.792839",
+          "predict_unigram_viterbi_n3_S200000": "11.302158"
+        }
+      ]
+    },
+    {
+      "dataset": "Project Gutenberg",
+      "examples": [
+        {
+          "input": "{\"corpus\": \"gutenberg\", \"replicate\": 0, \"doc_id\": 119, \"n_words\": 10000}",
+          "output": "10000",
+          "metadata_fold": 0,
+          "predict_bpe_longest_n2_S20000": "13.289868",
+          "predict_bpe_longest_n2_S50000": "11.821252",
+          "predict_bpe_native_n2_S20000": "13.191064",
+          "predict_bpe_native_n2_S50000": "11.786836",
+          "predict_bpe_viterbi_n2_S20000": "13.313669",
+          "predict_bpe_viterbi_n2_S50000": "11.875052",
+          "predict_character_baseline_n1": "21.847541",
+          "predict_character_baseline_n2": "17.825744",
+          "predict_character_baseline_n3": "14.859616",
+          "predict_character_baseline_n4": "12.63833",
+          "predict_character_baseline_n5": "11.317685",
+          "predict_character_baseline_n6": "10.816527",
+          "predict_character_baseline_n7": "10.671646",
+          "predict_marginal_bpe_n2_S20000": "13.18821",
+          "predict_marginal_bpe_n2_S50000": "11.776494",
+          "predict_marginal_unigram_n2_S20000": "13.308782",
+          "predict_marginal_unigram_n2_S50000": "11.61519",
+          "predict_unigram_longest_n2_S20000": "13.301243",
+          "predict_unigram_longest_n2_S50000": "11.59576",
+          "predict_unigram_native_n2_S20000": "13.332992",
+          "predict_unigram_native_n2_S50000": "11.635981",
+          "predict_unigram_viterbi_n2_S20000": "13.323971",
+          "predict_unigram_viterbi_n2_S50000": "11.631413"
+        },
+        {
+          "input": "{\"corpus\": \"gutenberg\", \"replicate\": 0, \"doc_id\": 124, \"n_words\": 10000}",
+          "output": "10000",
+          "metadata_fold": 0,
+          "predict_bpe_longest_n2_S20000": "12.044142",
+          "predict_bpe_longest_n2_S50000": "10.851263",
+          "predict_bpe_native_n2_S20000": "11.978761",
+          "predict_bpe_native_n2_S50000": "10.859059",
+          "predict_bpe_viterbi_n2_S20000": "12.063754",
+          "predict_bpe_viterbi_n2_S50000": "10.918621",
+          "predict_character_baseline_n1": "20.502124",
+          "predict_character_baseline_n2": "16.452186",
+          "predict_character_baseline_n3": "13.585788",
+          "predict_character_baseline_n4": "11.640992",
+          "predict_character_baseline_n5": "10.477757",
+          "predict_character_baseline_n6": "10.115261",
+          "predict_character_baseline_n7": "10.030402",
+          "predict_marginal_bpe_n2_S20000": "11.977767",
+          "predict_marginal_bpe_n2_S50000": "10.850526",
+          "predict_marginal_unigram_n2_S20000": "12.107668",
+          "predict_marginal_unigram_n2_S50000": "10.67729",
+          "predict_unigram_longest_n2_S20000": "12.109977",
+          "predict_unigram_longest_n2_S50000": "10.662959",
+          "predict_unigram_native_n2_S20000": "12.128119",
+          "predict_unigram_native_n2_S50000": "10.686511",
+          "predict_unigram_viterbi_n2_S20000": "12.121265",
+          "predict_unigram_viterbi_n2_S50000": "10.68652"
+        },
+        {
+          "input": "{\"corpus\": \"gutenberg\", \"replicate\": 0, \"doc_id\": 175, \"n_words\": 10000}",
+          "output": "10000",
+          "metadata_fold": 0,
+          "predict_bpe_longest_n2_S20000": "12.149327",
+          "predict_bpe_longest_n2_S50000": "10.718898",
+          "predict_bpe_native_n2_S20000": "12.039655",
+          "predict_bpe_native_n2_S50000": "10.730022",
+          "predict_bpe_viterbi_n2_S20000": "12.115009",
+          "predict_bpe_viterbi_n2_S50000": "10.758032",
+          "predict_character_baseline_n1": "20.537658",
+          "predict_character_baseline_n2": "16.726237",
+          "predict_character_baseline_n3": "13.760374",
+          "predict_character_baseline_n4": "11.499573",
+          "predict_character_baseline_n5": "10.316927",
+          "predict_character_baseline_n6": "10.053203",
+          "predict_character_baseline_n7": "9.931517",
+          "predict_marginal_bpe_n2_S20000": "12.038116",
+          "predict_marginal_bpe_n2_S50000": "10.728219",
+          "predict_marginal_unigram_n2_S20000": "12.063656",
+          "predict_marginal_unigram_n2_S50000": "10.498278",
+          "predict_unigram_longest_n2_S20000": "12.036986",
+          "predict_unigram_longest_n2_S50000": "10.462813",
+          "predict_unigram_native_n2_S20000": "12.075096",
+          "predict_unigram_native_n2_S50000": "10.506027",
+          "predict_unigram_viterbi_n2_S20000": "12.068197",
+          "predict_unigram_viterbi_n2_S50000": "10.502521"
+        }
+      ]
+    }
+  ]
+}

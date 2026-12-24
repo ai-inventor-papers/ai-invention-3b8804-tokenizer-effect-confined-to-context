@@ -1,0 +1,37 @@
+17:53:26 | INFO | 3710 rows, corpora ['wikitext', 'gutenberg']
+17:53:34 | INFO | figure fig1_ce_vs_size rendered
+17:53:38 | INFO | figure fig2_decomposition rendered
+17:53:41 | INFO | figure fig3_scoring rendered
+17:53:41 | INFO | gutenberg n=2 S=20000 G: k=5 mean=-0.0229 undecided
+17:53:41 | INFO | gutenberg n=2 S=20000 G_all: k=5 mean=-0.0038 undecided
+17:53:41 | INFO | gutenberg n=2 S=20000 G_can: k=5 mean=-0.0003 undecided
+17:53:41 | INFO | gutenberg n=2 S=20000 G_minus_Gall: k=5 mean=-0.0191 unigram tokenizer gains more
+17:53:41 | INFO | gutenberg n=2 S=20000 seg_viterbi: k=5 mean=-0.1034 favours BPE
+17:53:41 | INFO | gutenberg n=2 S=20000 vocab_viterbi: k=5 mean=+0.0805 undecided
+17:53:41 | INFO | gutenberg n=2 S=50000 G: k=5 mean=+0.1753 unigram tokenizer better
+17:53:41 | INFO | gutenberg n=2 S=50000 G_all: k=5 mean=+0.1856 unigram tokenizer better
+17:53:41 | INFO | gutenberg n=2 S=50000 G_can: k=5 mean=+0.1884 unigram tokenizer better
+17:53:41 | INFO | gutenberg n=2 S=50000 G_minus_Gall: k=5 mean=-0.0103 equivalent
+17:53:41 | INFO | gutenberg n=2 S=50000 seg_viterbi: k=5 mean=-0.0898 favours BPE
+17:53:41 | INFO | gutenberg n=2 S=50000 vocab_viterbi: k=5 mean=+0.2651 favours unigram
+17:53:41 | INFO | wikitext n=2 S=20000 G: k=5 mean=-0.0647 undecided
+17:53:41 | INFO | wikitext n=2 S=20000 G_all: k=5 mean=-0.0305 undecided
+17:53:41 | INFO | wikitext n=2 S=20000 G_can: k=5 mean=-0.0279 undecided
+17:53:41 | INFO | wikitext n=2 S=20000 G_minus_Gall: k=5 mean=-0.0342 unigram tokenizer gains more
+17:53:41 | INFO | wikitext n=2 S=20000 seg_viterbi: k=5 mean=-0.1010 favours BPE
+17:53:41 | INFO | wikitext n=2 S=20000 vocab_viterbi: k=5 mean=+0.0363 undecided
+17:53:41 | INFO | wikitext n=2 S=50000 G: k=5 mean=+0.1628 unigram tokenizer better
+17:53:41 | INFO | wikitext n=2 S=50000 G_all: k=5 mean=+0.1904 unigram tokenizer better
+17:53:41 | INFO | wikitext n=2 S=50000 G_can: k=5 mean=+0.1921 unigram tokenizer better
+17:53:41 | INFO | wikitext n=2 S=50000 G_minus_Gall: k=5 mean=-0.0276 unigram tokenizer gains more
+17:53:41 | INFO | wikitext n=2 S=50000 seg_viterbi: k=5 mean=-0.1940 favours BPE
+17:53:41 | INFO | wikitext n=2 S=50000 vocab_viterbi: k=5 mean=+0.3569 favours unigram
+17:53:41 | INFO | wikitext n=3 S=200000 G: k=5 mean=-0.0341 BPE better
+17:53:41 | INFO | wikitext n=3 S=200000 G_all: k=5 mean=-0.0316 BPE better
+17:53:41 | INFO | wikitext n=3 S=200000 G_can: k=5 mean=-0.0312 BPE better
+17:53:41 | INFO | wikitext n=3 S=200000 G_minus_Gall: k=5 mean=-0.0025 equivalent
+17:53:41 | INFO | wikitext n=3 S=200000 seg_viterbi: k=5 mean=-0.0204 favours BPE
+17:53:41 | INFO | wikitext n=3 S=200000 vocab_viterbi: k=5 mean=-0.0137 favours BPE
+17:53:41 | INFO | predictions: {"P1": {"wikitext": "holds", "gutenberg": "holds"}, "P2": {"wikitext": "holds", "gutenberg": "fails"}} rival=not supported
+17:53:41 | INFO | check failed: primary_not_reached limit=0 value=30
+17:53:41 | INFO | method_out 3.92 MB, examples 2250

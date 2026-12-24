@@ -1,0 +1,14 @@
+{
+ "figure_rows": [
+  "Wikipedia, 20,000 stored n-grams",
+  "Books, 20,000 stored n-grams",
+  "Wikipedia, 50,000 stored n-grams",
+  "Books, 50,000 stored n-grams",
+  "Wikipedia, 200,000 stored n-grams",
+  "Books, 200,000 stored n-grams"
+ ],
+ "figure_left": "Byte pair\nencoding\npredicts better",
+ "figure_right": "The unigram\nmethod\npredicts better",
+ "figure_xlabel": "Difference in bits per word",
+ "figure_missing_note": "No book model\nthis large"
+}

@@ -1,0 +1,4214 @@
+{
+  "metadata": {
+    "method_name": "tokenizer_gap_ngram_decomposition",
+    "description": "We train SentencePiece BPE and SentencePiece unigram tokenizers at eight vocabulary sizes (150 to 6000, plus 9000 on Gutenberg) on lowercased English text from WikiText-103 and Project Gutenberg, with five disjoint replicates per corpus. Each word is split into subword pieces and scored by a count-based n-gram model (orders 1 to 3) over those pieces, using modified Kneser-Ney smoothing with discounts tuned on held-out development words and Witten-Bell as a robustness check. A character n-gram baseline (orders 1 to 7, 26 letters plus end-of-word) provides scale. The primary measure is held-out cross-entropy in bits per word token, compared at matched numbers of stored n-grams (20,000, 50,000, and 200,000) by interpolating on log model size, so the two tokenizers are compared at equal model capacity rather than equal vocabulary size. A decomposition crosses each tokenizer's vocabulary with a common segmentation rule (Viterbi or greedy longest match) to separate the vocabulary term from the segmentation-rule term. We also compute an all-segmentations score that sums over every segmentation of a word to test whether the gap is an artifact of scoring a single segmentation.",
+    "parameters": {
+      "V_grid": [
+        150,
+        250,
+        400,
+        700,
+        1200,
+        2000,
+        3500,
+        6000,
+        9000
+      ],
+      "orders": [
+        1,
+        2,
+        3
+      ],
+      "budgets": [
+        20000,
+        50000,
+        150000,
+        200000
+      ],
+      "exploratory_budgets": [
+        150000
+      ],
+      "n_samples": 100000,
+      "smoothing": [
+        "kn",
+        "wb"
+      ],
+      "bootstrap_resamples": 1000,
+      "bootstrap_seed": 20261223
+    },
+    "data_hashes": {
+      "wikitext_r0": "09680be70dca1c8830fce5119e009dc2ecb77a3e3e5c5f1434447c18a7a490cb",
+      "gutenberg_r0": "a702681cfd56e2d4004f44f7ce0175e097159507b7efb24ed0d6c592817f36d5",
+      "wikitext_r1": "a3fb8cdf328dfe7b6e5dc43c797345b49cda2e58a41581b758b277f0247a6c33",
+      "gutenberg_r1": "63633c0b7edf56299d130517afae282fe4594d169c70b3b3d20ee1d67afc0d68",
+      "wikitext_r2": "b43eff2e13c1710769ed6cd60634e1693f0050a35fae8091b251bdc3c19b4142",
+      "gutenberg_r2": "a43a313095121ef968c504e4082ac01414dd93383711af5ed5381f7bed1b0bbc",
+      "wikitext_r3": "e328cc158d00ede1927caaa1bf1ea949aec841b2a1fb25a318cfb0633e35959f",
+      "gutenberg_r3": "2e4757a7cc2c7db7a4f9e37c7595f2f800d1ed7b456a6ae49e3bc9052446c5b2",
+      "wikitext_r4": "f8e46289fe653894181cadcd45398dc1563b7d2048c8f5cf47c2b6664895ae7a",
+      "gutenberg_r4": "15ae465395620f57f119dc4515f2c4d86f631f6e7f975a0c763934b50608a704"
+    },
+    "data_summary": {
+      "wikitext": {
+        "n_articles": 29443,
+        "total_words": 83681267,
+        "pilot_n": 6409,
+        "reserved_n": 11665,
+        "replicates": {
+          "r0": {
+            "train": {
+              "docs": 1743,
+              "tokens": 5003582,
+              "types": 107799
+            },
+            "dev": {
+              "docs": 173,
+              "tokens": 502725,
+              "types": 30919
+            },
+            "test": {
+              "docs": 360,
+              "tokens": 1002101,
+              "types": 44426
+            }
+          },
+          "r1": {
+            "train": {
+              "docs": 1782,
+              "tokens": 5000312,
+              "types": 107998
+            },
+            "dev": {
+              "docs": 194,
+              "tokens": 500840,
+              "types": 31730
+            },
+            "test": {
+              "docs": 341,
+              "tokens": 1002550,
+              "types": 45874
+            }
+          },
+          "r2": {
+            "train": {
+              "docs": 1708,
+              "tokens": 5003125,
+              "types": 107077
+            },
+            "dev": {
+              "docs": 172,
+              "tokens": 501400,
+              "types": 30124
+            },
+            "test": {
+              "docs": 350,
+              "tokens": 1004042,
+              "types": 45080
+            }
+          },
+          "r3": {
+            "train": {
+              "docs": 1714,
+              "tokens": 5003950,
+              "types": 105457
+            },
+            "dev": {
+              "docs": 168,
+              "tokens": 501129,
+              "types": 31069
+            },
+            "test": {
+              "docs": 355,
+              "tokens": 1000429,
+              "types": 45743
+            }
+          },
+          "r4": {
+            "train": {
+              "docs": 1790,
+              "tokens": 5001720,
+              "types": 105434
+            },
+            "dev": {
+              "docs": 174,
+              "tokens": 504613,
+              "types": 30995
+            },
+            "test": {
+              "docs": 345,
+              "tokens": 1001600,
+              "types": 45971
+            }
+          }
+        }
+      },
+      "gutenberg": {
+        "n_books_seen": 5220,
+        "n_eligible": 3944,
+        "shards_used": [
+          "data/train-00000-of-00037-f5fce855b93d2d02.parquet",
+          "data/train-00001-of-00037-9f227d74fc154ce9.parquet",
+          "data/train-00002-of-00037-bea1b37be317e1da.parquet",
+          "data/train-00003-of-00037-04e66b9f8137658b.parquet"
+        ],
+        "extra_shard_added": false,
+        "duplicates_dropped": 72,
+        "reserved_n": 694,
+        "replicates": {
+          "r0": {
+            "train": {
+              "docs": 500,
+              "tokens": 5000000,
+              "types": 72166
+            },
+            "dev": {
+              "docs": 50,
+              "tokens": 500000,
+              "types": 24533
+            },
+            "test": {
+              "docs": 100,
+              "tokens": 1000000,
+              "types": 36486
+            }
+          },
+          "r1": {
+            "train": {
+              "docs": 500,
+              "tokens": 5000000,
+              "types": 69929
+            },
+            "dev": {
+              "docs": 50,
+              "tokens": 500000,
+              "types": 24649
+            },
+            "test": {
+              "docs": 100,
+              "tokens": 1000000,
+              "types": 34570
+            }
+          },
+          "r2": {
+            "train": {
+              "docs": 500,
+              "tokens": 5000000,
+              "types": 69780
+            },
+            "dev": {
+              "docs": 50,
+              "tokens": 500000,
+              "types": 23593
+            },
+            "test": {
+              "docs": 100,
+              "tokens": 1000000,
+              "types": 32776
+            }
+          },
+          "r3": {
+            "train": {
+              "docs": 500,
+              "tokens": 5000000,
+              "types": 72243
+            },
+            "dev": {
+              "docs": 50,
+              "tokens": 500000,
+              "types": 25176
+            },
+            "test": {
+              "docs": 100,
+              "tokens": 1000000,
+              "types": 34774
+            }
+          },
+          "r4": {
+            "train": {
+              "docs": 500,
+              "tokens": 5000000,
+              "types": 68938
+            },
+            "dev": {
+              "docs": 50,
+              "tokens": 500000,
+              "types": 23974
+            },
+            "test": {
+              "docs": 100,
+              "tokens": 1000000,
+              "types": 33176
+            }
+          }
+        }
+      },
+      "wikitext_r0": {
+        "train": {
+          "docs": 1743,
+          "tokens": 5003582,
+          "types": 107799
+        },
+        "dev": {
+          "docs": 173,
+          "tokens": 502725,
+          "types": 30919
+        },
+        "test": {
+          "docs": 360,
+          "tokens": 1002101,
+          "types": 44426
+        }
+      },
+      "wikitext_r1": {
+        "train": {
+          "docs": 1782,
+          "tokens": 5000312,
+          "types": 107998
+        },
+        "dev": {
+          "docs": 194,
+          "tokens": 500840,
+          "types": 31730
+        },
+        "test": {
+          "docs": 341,
+          "tokens": 1002550,
+          "types": 45874
+        }
+      },
+      "wikitext_r2": {
+        "train": {
+          "docs": 1708,
+          "tokens": 5003125,
+          "types": 107077
+        },
+        "dev": {
+          "docs": 172,
+          "tokens": 501400,
+          "types": 30124
+        },
+        "test": {
+          "docs": 350,
+          "tokens": 1004042,
+          "types": 45080
+        }
+      },
+      "wikitext_r3": {
+        "train": {
+          "docs": 1714,
+          "tokens": 5003950,
+          "types": 105457
+        },
+        "dev": {
+          "docs": 168,
+          "tokens": 501129,
+          "types": 31069
+        },
+        "test": {
+          "docs": 355,
+          "tokens": 1000429,
+          "types": 45743
+        }
+      },
+      "wikitext_r4": {
+        "train": {
+          "docs": 1790,
+          "tokens": 5001720,
+          "types": 105434
+        },
+        "dev": {
+          "docs": 174,
+          "tokens": 504613,
+          "types": 30995
+        },
+        "test": {
+          "docs": 345,
+          "tokens": 1001600,
+          "types": 45971
+        }
+      },
+      "gutenberg_r0": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 72166
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 24533
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 36486
+        }
+      },
+      "gutenberg_r1": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 69929
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 24649
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 34570
+        }
+      },
+      "gutenberg_r2": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 69780
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 23593
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 32776
+        }
+      },
+      "gutenberg_r3": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 72243
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 25176
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 34774
+        }
+      },
+      "gutenberg_r4": {
+        "train": {
+          "docs": 500,
+          "tokens": 5000000,
+          "types": 68938
+        },
+        "dev": {
+          "docs": 50,
+          "tokens": 500000,
+          "types": 23974
+        },
+        "test": {
+          "docs": 100,
+          "tokens": 1000000,
+          "types": 33176
+        }
+      }
+    },
+    "versions": {
+      "python": "3.12.14",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "sentencepiece": "0.2.3",
+      "pandas": "3.1.2"
+    },
+    "primary_results": [
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.07032261622360458,
+          "1": 0.008801549146603804,
+          "2": -0.07718033094063692,
+          "3": -0.0168152002554649,
+          "4": 0.041061147590392366
+        },
+        "k": 5,
+        "mean": -0.022891090136542048,
+        "sd": 0.05081412172539638,
+        "ci95_lo": -0.08598515568331046,
+        "ci95_hi": 0.04020297541022637,
+        "ci90_lo": -0.07133680967205543,
+        "ci90_hi": 0.025554629398971327,
+        "n_majority": 3,
+        "p": 0.3707701958997474,
+        "p_holm": null,
+        "boot_lo": -0.02869676271300929,
+        "boot_hi": -0.01715688378099375,
+        "wb_mean": -0.02303511868430803,
+        "wb_check": "same sign",
+        "primary_test": false,
+        "verdict": "undecided"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G_C",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.022795858007235128,
+          "1": -0.021185214122564324,
+          "2": -0.02520482907575985,
+          "3": -0.022862791369308733,
+          "4": -0.02077892933879965
+        },
+        "k": 5,
+        "mean": -0.022565524382733536,
+        "sd": 0.0017467490351973716,
+        "ci95_lo": -0.02473439977363527,
+        "ci95_hi": -0.0203966489918318,
+        "ci90_lo": -0.024230858958728126,
+        "ci90_hi": -0.020900189806738946,
+        "n_majority": 5,
+        "p": 8.548497786355257e-06,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G_all",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.04803871820347183,
+          "1": 0.026350233028813008,
+          "2": -0.058011201003767,
+          "3": 0.0011148544379242509,
+          "4": 0.05962917545191715
+        },
+        "k": 5,
+        "mean": -0.0037911312577168844,
+        "sd": 0.049629554586032375,
+        "ci95_lo": -0.0654143624340818,
+        "ci95_hi": 0.05783209991864803,
+        "ci90_lo": -0.05110749530196075,
+        "ci90_hi": 0.04352523278652698,
+        "n_majority": 3,
+        "p": 0.872665219832679,
+        "p_holm": null,
+        "boot_lo": -0.009587430546666957,
+        "boot_hi": 0.0018103823166264838,
+        "wb_mean": null,
+        "wb_check": "not available",
+        "primary_test": false,
+        "verdict": "undecided"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G_can",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.04752675821637098,
+          "1": 0.029986763269167938,
+          "2": -0.05197550186487554,
+          "3": 0.006047591113844675,
+          "4": 0.061840076929190246
+        },
+        "k": 5,
+        "mean": -0.000325565753808732,
+        "sd": 0.04929424413562993,
+        "ci95_lo": -0.061532454015687445,
+        "ci95_hi": 0.060881322508069984,
+        "ci90_lo": -0.047322247877241104,
+        "ci90_hi": 0.04667111636962364,
+        "n_majority": 3,
+        "p": 0.9889243547580365,
+        "p_holm": null,
+        "boot_lo": -0.006131238330275755,
+        "boot_hi": 0.005408640601739786,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "undecided"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G_minus_Gall",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.022283898020132753,
+          "1": -0.017548683882209204,
+          "2": -0.019169129936869922,
+          "3": -0.017930054693389152,
+          "4": -0.018568027861524783
+        },
+        "k": 5,
+        "mean": -0.019099958878825162,
+        "sd": 0.0018841665011494007,
+        "ci95_lo": -0.021439460589923923,
+        "ci95_hi": -0.0167604571677264,
+        "ci90_lo": -0.020896306011737874,
+        "ci90_hi": -0.01730361174591245,
+        "n_majority": 5,
+        "p": 2.2435952043203107e-05,
+        "p_holm": 0.00013461571225921866,
+        "boot_lo": -0.019942491389094315,
+        "boot_hi": -0.018222435506324245,
+        "wb_mean": null,
+        "wb_check": "not available",
+        "primary_test": true,
+        "verdict": "unigram tokenizer gains more"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "b1_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.08225465342185423,
+          "1": -0.0762223365354675,
+          "2": -0.08199981845331195,
+          "3": -0.08318113093279678,
+          "4": -0.08209376771674748
+        },
+        "k": 5,
+        "mean": -0.08115034141203559,
+        "sd": 0.0027946604262512787,
+        "ci95_lo": -0.08462037065051659,
+        "ci95_hi": -0.07768031217355459,
+        "ci90_lo": -0.08381474513702414,
+        "ci90_hi": -0.07848593768704704,
+        "n_majority": 5,
+        "p": 3.3703854890700233e-07,
+        "p_holm": null,
+        "boot_lo": -0.08376065414487652,
+        "boot_hi": -0.07850712291534793,
+        "wb_mean": -0.08109728342654705,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "b1_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.09785333415481823,
+          "1": -0.09642890322143671,
+          "2": -0.1018998397973494,
+          "3": -0.09324403579189955,
+          "4": -0.09424550844286195
+        },
+        "k": 5,
+        "mean": -0.09673432428167317,
+        "sd": 0.0034060363211615855,
+        "ci95_lo": -0.1009634769582339,
+        "ci95_hi": -0.09250517160511243,
+        "ci90_lo": -0.09998160820078687,
+        "ci90_hi": -0.09348704036255946,
+        "n_majority": 5,
+        "p": 3.682717272318306e-07,
+        "p_holm": null,
+        "boot_lo": -0.09867628364708875,
+        "boot_hi": -0.09481316041242423,
+        "wb_mean": -0.09665636297062327,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "b3_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.031680730897090115,
+          "1": -0.012062008920059597,
+          "2": -0.04441012446801906,
+          "3": -0.03040347686737377,
+          "4": -0.015245574724552569
+        },
+        "k": 5,
+        "mean": -0.026760383175419022,
+        "sd": 0.013206327465054237,
+        "ci95_lo": -0.043158204537266445,
+        "ci95_hi": -0.010362561813571598,
+        "ci90_lo": -0.03935117515886886,
+        "ci90_hi": -0.014169591191969186,
+        "n_majority": 5,
+        "p": 0.010569185831488932,
+        "p_holm": null,
+        "boot_lo": -0.02951581719539463,
+        "boot_hi": -0.02370378831753181,
+        "wb_mean": -0.026642234395341545,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "b3_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.005577165344305968,
+          "1": -0.006529311455791387,
+          "2": -0.008835892059783745,
+          "3": -0.00617817076393834,
+          "4": -0.00612113015887239
+        },
+        "k": 5,
+        "mean": -0.006648333956538366,
+        "sd": 0.0012694463634336571,
+        "ci95_lo": -0.008224559803664629,
+        "ci95_hi": -0.005072108109412103,
+        "ci90_lo": -0.007858612524780305,
+        "ci90_hi": -0.005438055388296427,
+        "n_majority": 5,
+        "p": 0.00030408504657914365,
+        "p_holm": null,
+        "boot_lo": -0.0074316940262547865,
+        "boot_hi": -0.005793743861102846,
+        "wb_mean": -0.0066345113730900355,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "equivalent"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "gain_bpe",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.0022910671691480644,
+          "1": 0.0025324794818892826,
+          "2": 0.0016385930267333038,
+          "3": 0.001904610856403366,
+          "4": 0.0017194705972318758
+        },
+        "k": 5,
+        "mean": 0.0020172442262811783,
+        "sd": 0.00038248480811272056,
+        "ci95_lo": 0.0015423266101877381,
+        "ci95_hi": 0.0024921618423746185,
+        "ci90_lo": 0.0016525867037019278,
+        "ci90_hi": 0.0023819017488604286,
+        "n_majority": 5,
+        "p": 0.0002958679382237659,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": null
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "gain_unigram",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.024574965189280817,
+          "1": 0.020081163364098487,
+          "2": 0.020807722963603226,
+          "3": 0.01983466554979252,
+          "4": 0.02028749845875666
+        },
+        "k": 5,
+        "mean": 0.02111720310510634,
+        "sd": 0.0019658705014987403,
+        "ci95_lo": 0.018676252478264578,
+        "ci95_hi": 0.023558153731948105,
+        "ci90_lo": 0.019242960124514825,
+        "ci90_hi": 0.022991446085697857,
+        "n_majority": 5,
+        "p": 1.7819008467388733e-05,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": null
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "seg_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.11393538431894434,
+          "1": -0.0882843454555271,
+          "2": -0.126409942921331,
+          "3": -0.11358460780017055,
+          "4": -0.09733934244130005
+        },
+        "k": 5,
+        "mean": -0.10791072458745461,
+        "sd": 0.015063693379002353,
+        "ci95_lo": -0.12661477033614224,
+        "ci95_hi": -0.08920667883876698,
+        "ci90_lo": -0.12227231226876616,
+        "ci90_hi": -0.09354913690614307,
+        "n_majority": 5,
+        "p": 8.881335530530448e-05,
+        "p_holm": null,
+        "boot_lo": -0.11124714526858014,
+        "boot_hi": -0.10467163283231982,
+        "wb_mean": -0.10773951782188859,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "seg_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.1034304994991242,
+          "1": -0.1029582146772281,
+          "2": -0.11073573185713315,
+          "3": -0.09942220655583789,
+          "4": -0.10036663860173434
+        },
+        "k": 5,
+        "mean": -0.10338265823821154,
+        "sd": 0.004444988322369905,
+        "ci95_lo": -0.1089018402105344,
+        "ci95_hi": -0.09786347626588868,
+        "ci90_lo": -0.10762046950587219,
+        "ci90_hi": -0.09914484697055088,
+        "n_majority": 5,
+        "p": 8.181506155220172e-07,
+        "p_holm": 7.3633555396981545e-06,
+        "boot_lo": -0.10570434156403838,
+        "boot_hi": -0.10114497774210968,
+        "wb_mean": -0.10329087434371331,
+        "wb_check": "same sign",
+        "primary_test": true,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "vocab_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.04361276809533976,
+          "1": 0.0970858946021309,
+          "2": 0.04922961198069409,
+          "3": 0.09676940754470564,
+          "4": 0.1384004900316924
+        },
+        "k": 5,
+        "mean": 0.08501963445091257,
+        "sd": 0.03914275742118709,
+        "ci95_lo": 0.03641748177060135,
+        "ci95_hi": 0.1336217871312238,
+        "ci90_lo": 0.047701287041087836,
+        "ci90_hi": 0.1223379818607373,
+        "n_majority": 5,
+        "p": 0.008298301519708028,
+        "p_holm": null,
+        "boot_lo": 0.07925943255506931,
+        "boot_hi": 0.09058970671091422,
+        "wb_mean": 0.08470439913758057,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours unigram"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "vocab_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.03310788327551961,
+          "1": 0.1117597638238319,
+          "2": 0.033555400916496225,
+          "3": 0.08260700630037299,
+          "4": 0.1414277861921267
+        },
+        "k": 5,
+        "mean": 0.08049156810166949,
+        "sd": 0.04781112630810478,
+        "ci95_lo": 0.02112621385132294,
+        "ci95_hi": 0.13985692235201605,
+        "ci90_lo": 0.03490887696874741,
+        "ci90_hi": 0.1260742592345916,
+        "n_majority": 5,
+        "p": 0.019698110767116424,
+        "p_holm": 0.0787924430684657,
+        "boot_lo": 0.07480712220104728,
+        "boot_hi": 0.08625841730848383,
+        "wb_mean": 0.08025575565940528,
+        "wb_check": "same sign",
+        "primary_test": true,
+        "verdict": "undecided"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "G",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.15682084812500108,
+          "1": 0.18436193667530887,
+          "2": 0.17612625544755645,
+          "3": 0.16446559047709108,
+          "4": 0.19484965138186894
+        },
+        "k": 5,
+        "mean": 0.17532485642136528,
+        "sd": 0.01519745585653644,
+        "ci95_lo": 0.15645472262001303,
+        "ci95_hi": 0.19419499022271752,
+        "ci90_lo": 0.16083574081570995,
+        "ci90_hi": 0.1898139720270206,
+        "n_majority": 5,
+        "p": 1.3414745308070496e-05,
+        "p_holm": null,
+        "boot_lo": 0.1691152955185002,
+        "boot_hi": 0.1822429080500981,
+        "wb_mean": 0.17394880114571976,
+        "wb_check": "same sign",
+        "primary_test": false,
+        "verdict": "unigram tokenizer better"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "G_C",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.013636804788792664,
+          "1": -0.012062877192044212,
+          "2": -0.014268655744254257,
+          "3": -0.01393835310441544,
+          "4": -0.011559620414777415
+        },
+        "k": 5,
+        "mean": -0.0130932622488568,
+        "sd": 0.001204669825764769,
+        "ci95_lo": -0.014589057401231315,
+        "ci95_hi": -0.011597467096482284,
+        "ci90_lo": -0.014241783457730266,
+        "ci90_hi": -0.011944741039983333,
+        "n_majority": 5,
+        "p": 1.7006144056833e-05,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "equivalent"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "G_all",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.16983166803687588,
+          "1": 0.19178086955358964,
+          "2": 0.1870813645587841,
+          "3": 0.1750178630650261,
+          "4": 0.20444190484158575
+        },
+        "k": 5,
+        "mean": 0.1856307340111723,
+        "sd": 0.01374801948978918,
+        "ci95_lo": 0.1685603131640974,
+        "ci95_hi": 0.20270115485824722,
+        "ci90_lo": 0.1725234977989557,
+        "ci90_hi": 0.1987379702233889,
+        "n_majority": 5,
+        "p": 7.168078634381065e-06,
+        "p_holm": null,
+        "boot_lo": 0.17942889958688255,
+        "boot_hi": 0.19212598545621873,
+        "wb_mean": null,
+        "wb_check": "not available",
+        "primary_test": false,
+        "verdict": "unigram tokenizer better"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "G_can",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.1704576529137931,
+          "1": 0.19642481386735433,
+          "2": 0.1903949111918113,
+          "3": 0.1784039435815057,
+          "4": 0.20640927179664637
+        },
+        "k": 5,
+        "mean": 0.18841811867022215,
+        "sd": 0.014270235635466602,
+        "ci95_lo": 0.17069928083577884,
+        "ci95_hi": 0.20613695650466546,
+        "ci90_lo": 0.1748130063544467,
+        "ci90_hi": 0.20202323098599761,
+        "n_majority": 5,
+        "p": 7.836658189203183e-06,
+        "p_holm": null,
+        "boot_lo": 0.182208557767357,
+        "boot_hi": 0.1953361702989549,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "unigram tokenizer better"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "G_minus_Gall",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.013010819911874805,
+          "1": -0.007418932878280771,
+          "2": -0.010955109111227657,
+          "3": -0.010552272587935008,
+          "4": -0.009592253459716815
+        },
+        "k": 5,
+        "mean": -0.01030587758980701,
+        "sd": 0.0020397692391345697,
+        "ci95_lo": -0.01283858561868389,
+        "ci95_hi": -0.00777316956093013,
+        "ci90_lo": -0.012250574951896664,
+        "ci90_hi": -0.008361180227717356,
+        "n_majority": 5,
+        "p": 0.0003498207088514787,
+        "p_holm": 0.0017491035442573934,
+        "boot_lo": -0.011200687582971394,
+        "boot_hi": -0.00934769683902398,
+        "wb_mean": null,
+        "wb_check": "not available",
+        "primary_test": true,
+        "verdict": "equivalent"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "b1_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.053746777065990514,
+          "1": -0.05746009521683071,
+          "2": -0.052896855239991325,
+          "3": -0.06129444003987139,
+          "4": -0.04721288812253199
+        },
+        "k": 5,
+        "mean": -0.05452221113704318,
+        "sd": 0.005271705841083706,
+        "ci95_lo": -0.06106789848903731,
+        "ci95_hi": -0.047976523785049054,
+        "ci90_lo": -0.05954820733611213,
+        "ci90_hi": -0.04949621493797424,
+        "n_majority": 5,
+        "p": 2.0717048271773123e-05,
+        "p_holm": null,
+        "boot_lo": -0.05838124070797663,
+        "boot_hi": -0.05107210100300793,
+        "wb_mean": -0.05456329146147567,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "b1_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.08341637556186399,
+          "1": -0.08667055351579123,
+          "2": -0.08722986701489077,
+          "3": -0.09619913096340049,
+          "4": -0.08694056740741907
+        },
+        "k": 5,
+        "mean": -0.08809129889267311,
+        "sd": 0.004787395280661624,
+        "ci95_lo": -0.09403563525784125,
+        "ci95_hi": -0.08214696252750497,
+        "ci90_lo": -0.09265555782695,
+        "ci90_hi": -0.08352703995839623,
+        "n_majority": 5,
+        "p": 2.0852975623177623e-06,
+        "p_holm": null,
+        "boot_lo": -0.09133957117988133,
+        "boot_hi": -0.08504256311284893,
+        "wb_mean": -0.0879018839473403,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "b3_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.0433491266627648,
+          "1": -0.03208330345375998,
+          "2": -0.0451134614330293,
+          "3": -0.04357172065160775,
+          "4": -0.03140335982238085
+        },
+        "k": 5,
+        "mean": -0.03910419440470854,
+        "sd": 0.006758056190010712,
+        "ci95_lo": -0.04749542947368294,
+        "ci95_hi": -0.03071295933573414,
+        "ci90_lo": -0.04554726345066763,
+        "ci90_hi": -0.032661125358749446,
+        "n_majority": 5,
+        "p": 0.00020582828635110238,
+        "p_holm": null,
+        "boot_lo": -0.041683552175312055,
+        "boot_hi": -0.036534516914361805,
+        "wb_mean": -0.03863464953763192,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "b3_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.003397250942827057,
+          "1": -0.0008338301110555335,
+          "2": -0.0008421433157366209,
+          "3": -0.0017665756355942364,
+          "4": -0.0014775174766761268
+        },
+        "k": 5,
+        "mean": -0.001663463496377915,
+        "sd": 0.0010504862371934558,
+        "ci95_lo": -0.002967814437709569,
+        "ci95_hi": -0.0003591125550462609,
+        "ci90_lo": -0.0026649874801636243,
+        "ci90_hi": -0.0006619395125922055,
+        "n_majority": 5,
+        "p": 0.023995001058653626,
+        "p_holm": null,
+        "boot_lo": -0.002065071346069799,
+        "boot_hi": -0.0012465824899308437,
+        "wb_mean": -0.0016688330482327984,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "equivalent"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "gain_bpe",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.007501226383070048,
+          "1": 0.007792179172213309,
+          "2": 0.006345996090502126,
+          "3": 0.007182156068129331,
+          "4": 0.005763551956244228
+        },
+        "k": 5,
+        "mean": 0.006917021934031808,
+        "sd": 0.0008417325350901636,
+        "ci95_lo": 0.005871872949093566,
+        "ci95_hi": 0.00796217091897005,
+        "ci90_lo": 0.00611452182315192,
+        "ci90_hi": 0.007719522044911696,
+        "n_majority": 5,
+        "p": 5.1606500752349966e-05,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": null
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "gain_unigram",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.020512046294944852,
+          "1": 0.01521111205049408,
+          "2": 0.017301105201729783,
+          "3": 0.01773442865606434,
+          "4": 0.015355805415961044
+        },
+        "k": 5,
+        "mean": 0.01722289952383882,
+        "sd": 0.002157521373510917,
+        "ci95_lo": 0.014543982908995178,
+        "ci95_hi": 0.01990181613868246,
+        "ci90_lo": 0.0151659383523394,
+        "ci90_hi": 0.01927986069533824,
+        "n_majority": 5,
+        "p": 5.788603610201182e-05,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": null
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "seg_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.09709590372875532,
+          "1": -0.08954339867059069,
+          "2": -0.09801031667302063,
+          "3": -0.10486616069147914,
+          "4": -0.07861624794491284
+        },
+        "k": 5,
+        "mean": -0.09362640554175172,
+        "sd": 0.00999454809501406,
+        "ci95_lo": -0.10603627608964669,
+        "ci95_hi": -0.08121653499385675,
+        "ci90_lo": -0.10315511640901553,
+        "ci90_hi": -0.08409769467448791,
+        "n_majority": 5,
+        "p": 3.06973247714791e-05,
+        "p_holm": null,
+        "boot_lo": -0.0977197960065436,
+        "boot_hi": -0.08973513463130427,
+        "wb_mean": -0.09319794099910758,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "seg_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.08681362650469104,
+          "1": -0.08750438362684676,
+          "2": -0.08807201033062739,
+          "3": -0.09796570659899473,
+          "4": -0.0884180848840952
+        },
+        "k": 5,
+        "mean": -0.08975476238905103,
+        "sd": 0.004630130962641389,
+        "ci95_lo": -0.09550382931233138,
+        "ci95_hi": -0.08400569546577068,
+        "ci90_lo": -0.0941690869589218,
+        "ci90_hi": -0.08534043781918026,
+        "n_majority": 5,
+        "p": 1.6936159477275724e-06,
+        "p_holm": 1.354892758182058e-05,
+        "boot_lo": -0.09288166911441405,
+        "boot_hi": -0.0866795969540795,
+        "wb_mean": -0.0895707169955731,
+        "wb_check": "same sign",
+        "primary_test": true,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "vocab_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.2539167518537564,
+          "1": 0.27390533534589956,
+          "2": 0.27413657212057707,
+          "3": 0.2693317511685702,
+          "4": 0.2734658993267818
+        },
+        "k": 5,
+        "mean": 0.268951261963117,
+        "sd": 0.008631244135412693,
+        "ci95_lo": 0.2582341568604677,
+        "ci95_hi": 0.27966836706576637,
+        "ci90_lo": 0.26072231263902074,
+        "ci90_hi": 0.2771802112872133,
+        "n_majority": 5,
+        "p": 2.5422271664216333e-07,
+        "p_holm": null,
+        "boot_lo": 0.261266400328986,
+        "boot_hi": 0.2769174717074479,
+        "wb_mean": 0.26714674214482736,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours unigram"
+      },
+      {
+        "corpus": "gutenberg",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "vocab_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.24363447462969212,
+          "1": 0.27186632030215563,
+          "2": 0.26419826577818384,
+          "3": 0.2624312970760858,
+          "4": 0.28326773626596413
+        },
+        "k": 5,
+        "mean": 0.2650796188104163,
+        "sd": 0.014530584415490499,
+        "ci95_lo": 0.24703751526884107,
+        "ci95_hi": 0.28312172235199157,
+        "ci90_lo": 0.251226292345696,
+        "ci90_hi": 0.2789329452751366,
+        "n_majority": 5,
+        "p": 2.15824265403169e-06,
+        "p_holm": 1.510769857822183e-05,
+        "boot_lo": 0.25807084646334905,
+        "boot_hi": 0.27297438611895347,
+        "wb_mean": 0.2635195181412929,
+        "wb_check": "same sign",
+        "primary_test": true,
+        "verdict": "favours unigram"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.04878101563715731,
+          "1": -0.16259777570265754,
+          "2": 0.003666930398644297,
+          "3": -0.04913393795687604,
+          "4": -0.06674050015143429
+        },
+        "k": 5,
+        "mean": -0.06471725980989618,
+        "sd": 0.06074102847684288,
+        "ci95_lo": -0.14013720808346158,
+        "ci95_hi": 0.010702688463669244,
+        "ci90_lo": -0.12262720157352719,
+        "ci90_hi": -0.006807318046265172,
+        "n_majority": 4,
+        "p": 0.07578743197758996,
+        "p_holm": null,
+        "boot_lo": -0.07062314459327798,
+        "boot_hi": -0.05946382191903333,
+        "wb_mean": -0.06490660507844978,
+        "wb_check": "same sign",
+        "primary_test": false,
+        "verdict": "undecided"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G_C",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.03823943651601065,
+          "1": -0.03969554499605659,
+          "2": -0.03603220585446755,
+          "3": -0.03500040404269004,
+          "4": -0.03508254400271318
+        },
+        "k": 5,
+        "mean": -0.036810027082387606,
+        "sd": 0.0020756543641707276,
+        "ci95_lo": -0.03938729237909292,
+        "ci95_hi": -0.03423276178568229,
+        "ci90_lo": -0.038788936994925215,
+        "ci90_hi": -0.03483111716985,
+        "n_majority": 5,
+        "p": 2.4161721964345946e-06,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G_all",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.011643536027625245,
+          "1": -0.12581493779249087,
+          "2": 0.038918017293633866,
+          "3": -0.01821079174488638,
+          "4": -0.03599530807113638
+        },
+        "k": 5,
+        "mean": -0.030549311268501002,
+        "sd": 0.0600844730717416,
+        "ci95_lo": -0.10515403833272607,
+        "ci95_hi": 0.044055415795724064,
+        "ci90_lo": -0.08783329910564379,
+        "ci90_hi": 0.026734676568641785,
+        "n_majority": 4,
+        "p": 0.31906455142362533,
+        "p_holm": null,
+        "boot_lo": -0.03625024398133447,
+        "boot_hi": -0.025348092936492067,
+        "wb_mean": null,
+        "wb_check": "not available",
+        "primary_test": false,
+        "verdict": "undecided"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G_can",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.010541579121145617,
+          "1": -0.12290223070659856,
+          "2": 0.0396991362531125,
+          "3": -0.014133533914186813,
+          "4": -0.031657956148720245
+        },
+        "k": 5,
+        "mean": -0.027907232727507746,
+        "sd": 0.05937175127564856,
+        "ci95_lo": -0.10162699879678896,
+        "ci95_hi": 0.04581253334177348,
+        "ci90_lo": -0.08451171811399391,
+        "ci90_hi": 0.028697252658978427,
+        "n_majority": 4,
+        "p": 0.35254078965661645,
+        "p_holm": null,
+        "boot_lo": -0.033813117510890375,
+        "boot_hi": -0.022653794836645723,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "undecided"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "G_minus_Gall",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.037137479609532065,
+          "1": -0.03678283791016668,
+          "2": -0.03525108689498957,
+          "3": -0.03092314621198966,
+          "4": -0.03074519208029791
+        },
+        "k": 5,
+        "mean": -0.034167948541395175,
+        "sd": 0.0031254181247262793,
+        "ci95_lo": -0.03804866770620132,
+        "ci95_hi": -0.030287229376589033,
+        "ci90_lo": -0.037147693635090746,
+        "ci90_hi": -0.0311882034476996,
+        "n_majority": 5,
+        "p": 1.661646037380006e-05,
+        "p_holm": 9.969876224280037e-05,
+        "boot_lo": -0.035398133306372384,
+        "boot_hi": -0.03298508598880826,
+        "wb_mean": null,
+        "wb_check": "not available",
+        "primary_test": true,
+        "verdict": "unigram tokenizer gains more"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "b1_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.12737644745636167,
+          "1": -0.1302822086167872,
+          "2": -0.13290121828019608,
+          "3": -0.13921178455569105,
+          "4": -0.14861455332020945
+        },
+        "k": 5,
+        "mean": -0.13567724244584908,
+        "sd": 0.008449599076710685,
+        "ci95_lo": -0.1461688054186565,
+        "ci95_hi": -0.12518567947304166,
+        "ci90_lo": -0.14373301303005798,
+        "ci90_hi": -0.1276214718616402,
+        "n_majority": 5,
+        "p": 3.5915763174888676e-06,
+        "p_holm": null,
+        "boot_lo": -0.13921877501719218,
+        "boot_hi": -0.1321700529586757,
+        "wb_mean": -0.13543912408337455,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "b1_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.09544361363719922,
+          "1": -0.09976720066135591,
+          "2": -0.0971209961418733,
+          "3": -0.11313047303186785,
+          "4": -0.09929028188145139
+        },
+        "k": 5,
+        "mean": -0.10095051307074954,
+        "sd": 0.007026719750252868,
+        "ci95_lo": -0.10967533801010587,
+        "ci95_hi": -0.0922256881313932,
+        "ci90_lo": -0.10764972350116946,
+        "ci90_hi": -0.09425130264032962,
+        "n_majority": 5,
+        "p": 5.597412861994716e-06,
+        "p_holm": null,
+        "boot_lo": -0.10358654340929983,
+        "boot_hi": -0.09840375521626041,
+        "wb_mean": -0.10095029324294344,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "b3_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.04990429837897281,
+          "1": -0.037979118586422445,
+          "2": -0.008464925057655392,
+          "3": -0.005523409466899665,
+          "4": -0.03679785067690844
+        },
+        "k": 5,
+        "mean": -0.02773392043337175,
+        "sd": 0.019642082088509108,
+        "ci95_lo": -0.05212278661243651,
+        "ci95_hi": -0.0033450542543069887,
+        "ci90_lo": -0.0464605020930102,
+        "ci90_hi": -0.009007338773733307,
+        "n_majority": 5,
+        "p": 0.03427447994696959,
+        "p_holm": null,
+        "boot_lo": -0.03094589840922922,
+        "boot_hi": -0.02475279840193577,
+        "wb_mean": -0.027787439316185925,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "b3_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.0005848586593266702,
+          "1": -0.0028449075745609065,
+          "2": 0.0060318680275468495,
+          "3": -0.007064688232162553,
+          "4": 0.0030577120630592702
+        },
+        "k": 5,
+        "mean": -4.7031411358133826e-05,
+        "sd": 0.005100670391499726,
+        "ci95_lo": -0.006380350203187242,
+        "ci95_hi": 0.006286287380470975,
+        "ci90_lo": -0.004909963974968538,
+        "ci90_hi": 0.004815901152252271,
+        "n_majority": 3,
+        "p": 0.9845378971605339,
+        "p_holm": null,
+        "boot_lo": -0.001225980539428279,
+        "boot_hi": 0.0011687669545966525,
+        "wb_mean": -2.3588098276405843e-06,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "equivalent"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "gain_bpe",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.0017381955925284132,
+          "1": 0.0021983886158540855,
+          "2": 0.002083305365841781,
+          "3": 0.002231047748471937,
+          "4": 0.0025345393410152184
+        },
+        "k": 5,
+        "mean": 0.002157095332742287,
+        "sd": 0.00028747174903369534,
+        "ci95_lo": 0.00180015201146648,
+        "ci95_hi": 0.0025140386540180946,
+        "ci90_lo": 0.0018830223928746788,
+        "ci90_hi": 0.0024311682726098956,
+        "n_majority": 5,
+        "p": 7.394343879885219e-05,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": null
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "gain_unigram",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.03887567520206048,
+          "1": 0.03898122652602076,
+          "2": 0.03733439226083135,
+          "3": 0.0331541939604616,
+          "4": 0.03327973142131313
+        },
+        "k": 5,
+        "mean": 0.036325043874137465,
+        "sd": 0.0029115299984396035,
+        "ci95_lo": 0.032709901895384745,
+        "ci95_hi": 0.039940185852890185,
+        "ci90_lo": 0.03354921776646821,
+        "ci90_hi": 0.03910086998180672,
+        "n_majority": 5,
+        "p": 9.821114407412556e-06,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": null
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "seg_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.17728074583533449,
+          "1": -0.16826132720320963,
+          "2": -0.14136614333785147,
+          "3": -0.14473519402259072,
+          "4": -0.1854124039971179
+        },
+        "k": 5,
+        "mean": -0.16341116287922083,
+        "sd": 0.01958774320453502,
+        "ci95_lo": -0.1877325584223524,
+        "ci95_hi": -0.13908976733608927,
+        "ci90_lo": -0.18208593834318973,
+        "ci90_hi": -0.14473638741525194,
+        "n_majority": 5,
+        "p": 4.8612432527399796e-05,
+        "p_holm": null,
+        "boot_lo": -0.16774795090545155,
+        "boot_hi": -0.15929114792423488,
+        "wb_mean": -0.1632265633995605,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "seg_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.09485875497787255,
+          "1": -0.10261210823591682,
+          "2": -0.09108912811432646,
+          "3": -0.1201951612640304,
+          "4": -0.09623256981839212
+        },
+        "k": 5,
+        "mean": -0.10099754448210767,
+        "sd": 0.011507842339695448,
+        "ci95_lo": -0.11528641801231247,
+        "ci95_hi": -0.08670867095190286,
+        "ci90_lo": -0.11196901626037824,
+        "ci90_hi": -0.0900260727038371,
+        "n_majority": 5,
+        "p": 3.9761520440609846e-05,
+        "p_holm": 0.00019880760220304924,
+        "boot_lo": -0.10376249635673075,
+        "boot_hi": -0.09823338943318188,
+        "wb_mean": -0.10095265205277108,
+        "wb_check": "same sign",
+        "primary_test": true,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "vocab_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.12849973019817718,
+          "1": 0.005663551500552089,
+          "2": 0.14503307373649577,
+          "3": 0.09560125606571468,
+          "4": 0.1186719038456836
+        },
+        "k": 5,
+        "mean": 0.09869390306932466,
+        "sd": 0.05499781214392717,
+        "ci95_lo": 0.030405099750236517,
+        "ci95_hi": 0.16698270638841278,
+        "ci90_lo": 0.046259491301071994,
+        "ci90_hi": 0.15112831483757733,
+        "n_majority": 5,
+        "p": 0.01596160795383698,
+        "p_holm": null,
+        "boot_lo": 0.09270059494734564,
+        "boot_hi": 0.10410106936172157,
+        "wb_mean": 0.09831995832111069,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours unigram"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 20000,
+        "quantity": "vocab_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.04607773934071524,
+          "1": -0.05998566746674072,
+          "2": 0.09475605851297075,
+          "3": 0.07106122330715436,
+          "4": 0.029492069666957832
+        },
+        "k": 5,
+        "mean": 0.03628028467221149,
+        "sd": 0.059241736429567246,
+        "ci95_lo": -0.03727804664345856,
+        "ci95_hi": 0.10983861598788154,
+        "ci90_lo": -0.02020024574752849,
+        "ci90_hi": 0.09276081509195147,
+        "n_majority": 4,
+        "p": 0.24272514049594893,
+        "p_holm": 0.24272514049594893,
+        "boot_lo": 0.03031753892453407,
+        "boot_hi": 0.04153893114658054,
+        "wb_mean": 0.0360460469743213,
+        "wb_check": "same sign",
+        "primary_test": true,
+        "verdict": "undecided"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "G",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.16143837819389972,
+          "1": 0.14380306705482937,
+          "2": 0.1536151406469859,
+          "3": 0.15529625022238136,
+          "4": 0.19998313862312855
+        },
+        "k": 5,
+        "mean": 0.162827194948245,
+        "sd": 0.021713978662181325,
+        "ci95_lo": 0.1358657293856497,
+        "ci95_hi": 0.18978866051084028,
+        "ci90_lo": 0.14212528601920796,
+        "ci90_hi": 0.18352910387728202,
+        "n_majority": 5,
+        "p": 7.413661887374722e-05,
+        "p_holm": null,
+        "boot_lo": 0.1554620888011208,
+        "boot_hi": 0.17023684898550165,
+        "wb_mean": 0.16147140064993232,
+        "wb_check": "same sign",
+        "primary_test": false,
+        "verdict": "unigram tokenizer better"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "G_C",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.02967360433647712,
+          "1": -0.02970178569557271,
+          "2": -0.03088806610247525,
+          "3": -0.028095875319961494,
+          "4": -0.02820555160440032
+        },
+        "k": 5,
+        "mean": -0.02931297661177738,
+        "sd": 0.0011693863203273253,
+        "ci95_lo": -0.030764961505719793,
+        "ci95_hi": -0.027860991717834967,
+        "ci90_lo": -0.030427858848833336,
+        "ci90_hi": -0.028198094374721424,
+        "n_majority": 5,
+        "p": 6.065723410591473e-07,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "G_all",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.18912919687430474,
+          "1": 0.17151914864146534,
+          "2": 0.18032126043280705,
+          "3": 0.18154306745535997,
+          "4": 0.229405105594914
+        },
+        "k": 5,
+        "mean": 0.19038355579977023,
+        "sd": 0.02269099295085358,
+        "ci95_lo": 0.16220896676919994,
+        "ci95_hi": 0.21855814483034053,
+        "ci90_lo": 0.16875017037160187,
+        "ci90_hi": 0.2120169412279386,
+        "n_majority": 5,
+        "p": 4.752545714132034e-05,
+        "p_holm": null,
+        "boot_lo": 0.18315694934085097,
+        "boot_hi": 0.19742388718654766,
+        "wb_mean": null,
+        "wb_check": "not available",
+        "primary_test": false,
+        "verdict": "unigram tokenizer better"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "G_can",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.19111198253037465,
+          "1": 0.17350485275040306,
+          "2": 0.18450320674945964,
+          "3": 0.18339212554234052,
+          "4": 0.22818869022752963
+        },
+        "k": 5,
+        "mean": 0.1921401715600215,
+        "sd": 0.02111089480921943,
+        "ci95_lo": 0.165927533505547,
+        "ci95_hi": 0.218352809614496,
+        "ci90_lo": 0.17201323726805245,
+        "ci90_hi": 0.21226710585199055,
+        "n_majority": 5,
+        "p": 3.441968493577319e-05,
+        "p_holm": null,
+        "boot_lo": 0.18477506541289818,
+        "boot_hi": 0.19954982559727902,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "unigram tokenizer better"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "G_minus_Gall",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.027690818680405016,
+          "1": -0.027716081586635966,
+          "2": -0.02670611978582116,
+          "3": -0.026246817232978614,
+          "4": -0.02942196697178545
+        },
+        "k": 5,
+        "mean": -0.02755636085152524,
+        "sd": 0.0012208491077534455,
+        "ci95_lo": -0.029072245235861882,
+        "ci95_hi": -0.0260404764671886,
+        "ci90_lo": -0.02872030724007111,
+        "ci90_hi": -0.026392414462979373,
+        "n_majority": 5,
+        "p": 9.222231398661261e-07,
+        "p_holm": 8.300008258795135e-06,
+        "boot_lo": -0.02935550239130144,
+        "boot_hi": -0.02594363073675423,
+        "wb_mean": null,
+        "wb_check": "not available",
+        "primary_test": true,
+        "verdict": "unigram tokenizer gains more"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "b1_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.1595264363605171,
+          "1": -0.1543223089211967,
+          "2": -0.16059133635030598,
+          "3": -0.15591990632732866,
+          "4": -0.16204637929989296
+        },
+        "k": 5,
+        "mean": -0.1584812734518483,
+        "sd": 0.0032446994530562867,
+        "ci95_lo": -0.16251009994769972,
+        "ci95_hi": -0.15445244695599686,
+        "ci90_lo": -0.16157474027450194,
+        "ci90_hi": -0.15538780662919463,
+        "n_majority": 5,
+        "p": 4.214583360003583e-08,
+        "p_holm": null,
+        "boot_lo": -0.16310253444401512,
+        "boot_hi": -0.15390726620005074,
+        "wb_mean": -0.15831333149908175,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "b1_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.1763988227961999,
+          "1": -0.18647415188082306,
+          "2": -0.19053329590628465,
+          "3": -0.18350051745174412,
+          "4": -0.19960991871598743
+        },
+        "k": 5,
+        "mean": -0.18730334135020782,
+        "sd": 0.008601482467688475,
+        "ci95_lo": -0.19798349246151747,
+        "ci95_hi": -0.17662319023889816,
+        "ci90_lo": -0.19550391617212798,
+        "ci90_hi": -0.17910276652828766,
+        "n_majority": 5,
+        "p": 1.064393429418403e-06,
+        "p_holm": null,
+        "boot_lo": -0.19099562295021852,
+        "boot_hi": -0.18366349572181292,
+        "wb_mean": -0.1872022647034129,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "b3_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.08799197821304183,
+          "1": -0.07949082765656534,
+          "2": -0.07577666074511136,
+          "3": -0.07721757992702294,
+          "4": -0.08206558261701424
+        },
+        "k": 5,
+        "mean": -0.08050852583175114,
+        "sd": 0.004813602265906572,
+        "ci95_lo": -0.08648540246699939,
+        "ci95_hi": -0.07453164919650289,
+        "ci90_lo": -0.0850977702663956,
+        "ci90_hi": -0.07591928139710667,
+        "n_majority": 5,
+        "p": 3.0525117354812302e-06,
+        "p_holm": null,
+        "boot_lo": -0.08367650693708557,
+        "boot_hi": -0.07722974344476867,
+        "wb_mean": -0.0802738085983595,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "b3_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.005149544482115687,
+          "1": -0.004510916079443206,
+          "2": -0.010548196183457037,
+          "3": -0.00546726157767452,
+          "4": -0.008039424371016679
+        },
+        "k": 5,
+        "mean": -0.006743068538741426,
+        "sd": 0.002515404627438489,
+        "ci95_lo": -0.00986635590554695,
+        "ci95_hi": -0.0036197811719359024,
+        "ci90_lo": -0.009141232335761515,
+        "ci90_hi": -0.004344904741721337,
+        "n_majority": 5,
+        "p": 0.0038962081413376087,
+        "p_holm": null,
+        "boot_lo": -0.007487288888506112,
+        "boot_hi": -0.006007859932183648,
+        "wb_mean": -0.006807426243691595,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "equivalent"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "gain_bpe",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.006019794034735071,
+          "1": 0.007274545082704975,
+          "2": 0.006756218181978468,
+          "3": 0.007332776353058179,
+          "4": 0.007280229985232367
+        },
+        "k": 5,
+        "mean": 0.006932712727541812,
+        "sd": 0.0005617471344341774,
+        "ci95_lo": 0.006235211534620764,
+        "ci95_hi": 0.00763021392046286,
+        "ci90_lo": 0.0063971481403637745,
+        "ci90_hi": 0.00746827731471985,
+        "n_majority": 5,
+        "p": 1.025579998157175e-05,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": null
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "gain_unigram",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.03371061271514009,
+          "1": 0.03499062666934094,
+          "2": 0.03346233796779963,
+          "3": 0.03357959358603679,
+          "4": 0.03670219695701782
+        },
+        "k": 5,
+        "mean": 0.03448907357906705,
+        "sd": 0.0013817391014794027,
+        "ci95_lo": 0.03277341788184966,
+        "ci95_hi": 0.036204729276284445,
+        "ci90_lo": 0.03317173614001283,
+        "ci90_hi": 0.03580641101812128,
+        "n_majority": 5,
+        "p": 6.169649164227077e-07,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": null
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "seg_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.24751841457355894,
+          "1": -0.23381313657776204,
+          "2": -0.23636799709541734,
+          "3": -0.2331374862543516,
+          "4": -0.2441119619169072
+        },
+        "k": 5,
+        "mean": -0.23898979928359942,
+        "sd": 0.006459393936013921,
+        "ci95_lo": -0.24701019618416362,
+        "ci95_hi": -0.23096940238303523,
+        "ci90_lo": -0.24514812646446904,
+        "ci90_hi": -0.2328314721027298,
+        "n_majority": 5,
+        "p": 1.2794931956419459e-07,
+        "p_holm": null,
+        "boot_lo": -0.24414224750838032,
+        "boot_hi": -0.23378823397488047,
+        "wb_mean": -0.23858714009744125,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "seg_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.18154836727831558,
+          "1": -0.19098506796026626,
+          "2": -0.2010814920897417,
+          "3": -0.18896777902941864,
+          "4": -0.2076493430870041
+        },
+        "k": 5,
+        "mean": -0.19404640988894925,
+        "sd": 0.010318642692616524,
+        "ci95_lo": -0.20685869703069953,
+        "ci95_hi": -0.18123412274719897,
+        "ci90_lo": -0.2038841095854065,
+        "ci90_hi": -0.184208710192492,
+        "n_majority": 5,
+        "p": 1.911804388292827e-06,
+        "p_holm": 1.5294435106342614e-05,
+        "boot_lo": -0.19778054102774656,
+        "boot_hi": -0.19023999981905743,
+        "wb_mean": -0.19400969094710446,
+        "wb_check": "same sign",
+        "primary_test": true,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "vocab_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.40895679276745867,
+          "1": 0.3776162036325914,
+          "2": 0.38998313774240323,
+          "3": 0.38843373647673296,
+          "4": 0.44409510054003576
+        },
+        "k": 5,
+        "mean": 0.4018169942318444,
+        "sd": 0.026187998249757566,
+        "ci95_lo": 0.36930029962009725,
+        "ci95_hi": 0.4343336888435916,
+        "ci90_lo": 0.3768495958920599,
+        "ci90_hi": 0.4267843925716289,
+        "n_majority": 5,
+        "p": 4.305777767557714e-06,
+        "p_holm": null,
+        "boot_lo": 0.39380338762666856,
+        "boot_hi": 0.40962375343601004,
+        "wb_mean": 0.40005854074737357,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours unigram"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 2,
+        "budget_or_V": 50000,
+        "quantity": "vocab_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.3429867454722153,
+          "1": 0.33478813501509563,
+          "2": 0.3546966327367276,
+          "3": 0.3442640292518,
+          "4": 0.40763248171013267
+        },
+        "k": 5,
+        "mean": 0.3568736048371942,
+        "sd": 0.02924387553684376,
+        "ci95_lo": 0.32056253741514357,
+        "ci95_hi": 0.39318467225924486,
+        "ci90_lo": 0.3289927610031598,
+        "ci90_hi": 0.38475444867122865,
+        "n_majority": 5,
+        "p": 1.0725433970297352e-05,
+        "p_holm": 7.507803779208146e-05,
+        "boot_lo": 0.34920787325655933,
+        "boot_hi": 0.3648432422254394,
+        "wb_mean": 0.3554810915970368,
+        "wb_check": "same sign",
+        "primary_test": true,
+        "verdict": "favours unigram"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "G",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.03731133603830372,
+          "1": -0.02894243633954474,
+          "2": -0.03018192488627669,
+          "3": -0.035068550639579144,
+          "4": -0.03878456111807438
+        },
+        "k": 5,
+        "mean": -0.034057761804355734,
+        "sd": 0.0043341301763987735,
+        "ci95_lo": -0.03943929520791862,
+        "ci95_hi": -0.02867622840079285,
+        "ci90_lo": -0.038189881928184996,
+        "ci90_hi": -0.02992564168052647,
+        "n_majority": 5,
+        "p": 6.160765717278328e-05,
+        "p_holm": null,
+        "boot_lo": -0.03856010665675319,
+        "boot_hi": -0.02947598448788087,
+        "wb_mean": -0.032685186358063945,
+        "wb_check": "same sign",
+        "primary_test": false,
+        "verdict": "BPE better"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "G_C",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.002939712964655115,
+          "1": -0.003061578404929784,
+          "2": -0.0030979923628659885,
+          "3": -0.002751817268332319,
+          "4": -0.002258933297003597
+        },
+        "k": 5,
+        "mean": -0.0028220068595573604,
+        "sd": 0.00034256228124578196,
+        "ci95_lo": -0.0032473541113228004,
+        "ci95_hi": -0.0023966596077919203,
+        "ci90_lo": -0.0031486026096593338,
+        "ci90_hi": -0.002495411109455387,
+        "n_majority": 5,
+        "p": 5.110369332633299e-05,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "equivalent"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "G_all",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.033424866238110695,
+          "1": -0.028197949905969466,
+          "2": -0.025470294872153687,
+          "3": -0.03189598748708988,
+          "4": -0.039009067463876335
+        },
+        "k": 5,
+        "mean": -0.031599633193440016,
+        "sd": 0.005183127800558371,
+        "ci95_lo": -0.038035336381482404,
+        "ci95_hi": -0.025163930005397628,
+        "ci90_lo": -0.036541179897711315,
+        "ci90_hi": -0.026658086489168717,
+        "n_majority": 5,
+        "p": 0.00016766023680135715,
+        "p_holm": null,
+        "boot_lo": -0.03577579616104464,
+        "boot_hi": -0.02720453743989035,
+        "wb_mean": null,
+        "wb_check": "not available",
+        "primary_test": false,
+        "verdict": "BPE better"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "G_can",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.03437162307364616,
+          "1": -0.02588085793461481,
+          "2": -0.02708393252341068,
+          "3": -0.03231673337124974,
+          "4": -0.03652562782106905
+        },
+        "k": 5,
+        "mean": -0.031235754944798088,
+        "sd": 0.004606991690232663,
+        "ci95_lo": -0.036956090666583896,
+        "ci95_hi": -0.025515419223012283,
+        "ci90_lo": -0.035628018743699974,
+        "ci90_hi": -0.026843491145896202,
+        "n_majority": 5,
+        "p": 0.00011035199131545064,
+        "p_holm": null,
+        "boot_lo": -0.03573809979719583,
+        "boot_hi": -0.02665397762832351,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "BPE better"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "G_minus_Gall",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.0038864698001930265,
+          "1": -0.0007444864335752754,
+          "2": -0.004711630014123003,
+          "3": -0.0031725631524892606,
+          "4": 0.00022450634580195583
+        },
+        "k": 5,
+        "mean": -0.002458128610915722,
+        "sd": 0.0021072460502039414,
+        "ci95_lo": -0.005074620166811037,
+        "ci95_hi": 0.00015836294497959327,
+        "ci90_lo": -0.0044671577483705645,
+        "ci90_hi": -0.0004490994734608791,
+        "n_majority": 4,
+        "p": 0.05951991875589869,
+        "p_holm": 0.11903983751179738,
+        "boot_lo": -0.003463854590542036,
+        "boot_hi": -0.0013298457859467826,
+        "wb_mean": null,
+        "wb_check": "not available",
+        "primary_test": true,
+        "verdict": "equivalent"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "b1_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.007675406911850757,
+          "1": -0.010115756018738153,
+          "2": -0.008759403615627548,
+          "3": 0.0039521967289744,
+          "4": -0.0005083701580783639
+        },
+        "k": 5,
+        "mean": -0.0046213479950640846,
+        "sd": 0.006063446947473831,
+        "ci95_lo": -0.01215011177476085,
+        "ci95_hi": 0.0029074157846326817,
+        "ci90_lo": -0.010402182933493605,
+        "ci90_hi": 0.0011594869433654356,
+        "n_majority": 4,
+        "p": 0.1635379265140528,
+        "p_holm": null,
+        "boot_lo": -0.008100723493534632,
+        "boot_hi": -0.0007630796321923149,
+        "wb_mean": -0.00782589551299786,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "equivalent"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "b1_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.020297994908540673,
+          "1": -0.022583241155917477,
+          "2": -0.025005691344730963,
+          "3": -0.013925688445080908,
+          "4": -0.02127800815065939
+        },
+        "k": 5,
+        "mean": -0.020618124800985883,
+        "sd": 0.004136395049595201,
+        "ci95_lo": -0.02575413761641652,
+        "ci95_hi": -0.015482111985555248,
+        "ci90_lo": -0.02456172606096047,
+        "ci90_hi": -0.0166745235410113,
+        "n_majority": 5,
+        "p": 0.00036876419795788044,
+        "p_holm": null,
+        "boot_lo": -0.023488371209197938,
+        "boot_hi": -0.017635004500330842,
+        "wb_mean": -0.023667687954014128,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "b3_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.03245153010345092,
+          "1": -0.025898864663291832,
+          "2": -0.02515139599015015,
+          "3": -0.03108161934074616,
+          "4": -0.03339735849487191
+        },
+        "k": 5,
+        "mean": -0.029596153718502195,
+        "sd": 0.003815585072698911,
+        "ci95_lo": -0.03433382833535613,
+        "ci95_hi": -0.024858479101648265,
+        "ci90_lo": -0.03323389767666407,
+        "ci90_hi": -0.025958409760340317,
+        "n_majority": 5,
+        "p": 6.485613678808023e-05,
+        "p_holm": null,
+        "boot_lo": -0.03224009139055252,
+        "boot_hi": -0.02691081334760131,
+        "wb_mean": -0.028463459254102118,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "b3_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -4.74490554651652e-05,
+          "1": 0.0011671538643831525,
+          "2": 0.00025577511603458447,
+          "3": -0.0007444742859519238,
+          "4": 0.0004607390124071742
+        },
+        "k": 5,
+        "mean": 0.00021834893028156445,
+        "sd": 0.0006996537695913629,
+        "ci95_lo": -0.0006503859666275823,
+        "ci95_hi": 0.0010870838271907113,
+        "ci90_lo": -0.0004486945832669021,
+        "ci90_hi": 0.0008853924438300309,
+        "n_majority": 3,
+        "p": 0.5237173961471442,
+        "p_holm": null,
+        "boot_lo": -0.00030541779090992305,
+        "boot_hi": 0.0007617728529176657,
+        "wb_mean": -4.9360091029626574e-05,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "equivalent"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "gain_bpe",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.007554171497915263,
+          "1": 0.011146925885270775,
+          "2": 0.008964943640892287,
+          "3": 0.009666801507874467,
+          "4": 0.014029874330088177
+        },
+        "k": 5,
+        "mean": 0.010272543372408193,
+        "sd": 0.0024672032048801604,
+        "ci95_lo": 0.007209105976655552,
+        "ci95_hi": 0.013335980768160834,
+        "ci90_lo": 0.007920334371401168,
+        "ci90_hi": 0.012624752373415218,
+        "n_majority": 5,
+        "p": 0.0007406852320798648,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": null
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "gain_unigram",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.01144064129810829,
+          "1": 0.01189141231884605,
+          "2": 0.01367657365501529,
+          "3": 0.012839364660363728,
+          "4": 0.013805367984286221
+        },
+        "k": 5,
+        "mean": 0.012730671983323916,
+        "sd": 0.0010523843782397646,
+        "ci95_lo": 0.011423964188591547,
+        "ci95_hi": 0.014037379778056285,
+        "ci90_lo": 0.011727338329201578,
+        "ci90_hi": 0.013734005637446254,
+        "n_majority": 5,
+        "p": 1.1105977760910803e-05,
+        "p_holm": null,
+        "boot_lo": null,
+        "boot_hi": null,
+        "wb_mean": null,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": null
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "seg_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.04012693701530168,
+          "1": -0.036014620682029985,
+          "2": -0.0339107996057777,
+          "3": -0.02712942261177176,
+          "4": -0.03390572865295027
+        },
+        "k": 5,
+        "mean": -0.03421750171356628,
+        "sd": 0.004705932323933076,
+        "ci95_lo": -0.040060688458177354,
+        "ci95_hi": -0.028374314968955205,
+        "ci90_lo": -0.038704094608950815,
+        "ci90_hi": -0.02973090881818174,
+        "n_majority": 5,
+        "p": 8.373880921123416e-05,
+        "p_holm": null,
+        "boot_lo": -0.03813498803571264,
+        "boot_hi": -0.029922420264347587,
+        "wb_mean": -0.03628935476709998,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "seg_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.020345443964005838,
+          "1": -0.021416087291534325,
+          "2": -0.024749916228696378,
+          "3": -0.014670162731032832,
+          "4": -0.020817269138252215
+        },
+        "k": 5,
+        "mean": -0.020399775870704316,
+        "sd": 0.003638761099370576,
+        "ci95_lo": -0.02491789452585711,
+        "ci95_hi": -0.01588165721555152,
+        "ci90_lo": -0.02386893746774003,
+        "ci90_hi": -0.016930614273668602,
+        "n_majority": 5,
+        "p": 0.00023298129664881543,
+        "p_holm": 0.0009319251865952617,
+        "boot_lo": -0.023338895118300517,
+        "boot_hi": -0.01720846869013778,
+        "wb_mean": -0.023717048045043754,
+        "wb_check": "same sign",
+        "primary_test": true,
+        "verdict": "favours BPE"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "vocab_longest",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": 0.002815600976997956,
+          "1": 0.007072184342485244,
+          "2": 0.0037288747195010075,
+          "3": -0.007939128027807385,
+          "4": -0.0048788324651241055
+        },
+        "k": 5,
+        "mean": 0.00015973990921054338,
+        "sd": 0.006295893161045375,
+        "ci95_lo": -0.007657643965396792,
+        "ci95_hi": 0.007977123783817878,
+        "ci90_lo": -0.005842707126159952,
+        "ci90_hi": 0.006162186944581039,
+        "n_majority": 3,
+        "p": 0.9574782357984,
+        "p_holm": null,
+        "boot_lo": -0.00349456375134239,
+        "boot_hi": 0.0038059790599535535,
+        "wb_mean": 0.0036041684090360347,
+        "wb_check": null,
+        "primary_test": false,
+        "verdict": "equivalent"
+      },
+      {
+        "corpus": "wikitext",
+        "comparison": "matched_size",
+        "n": 3,
+        "budget_or_V": 200000,
+        "quantity": "vocab_viterbi",
+        "smoothing": "kn",
+        "primary": true,
+        "replicates": {
+          "0": -0.016965892074297884,
+          "1": -0.007526349048010417,
+          "2": -0.005432008657580312,
+          "3": -0.02039838790854631,
+          "4": -0.017967291979822164
+        },
+        "k": 5,
+        "mean": -0.013657985933651418,
+        "sd": 0.006712098283358357,
+        "ci95_lo": -0.021992156724502776,
+        "ci95_hi": -0.005323815142800057,
+        "ci90_lo": -0.02005723913117076,
+        "ci90_hi": -0.007258732736132077,
+        "n_majority": 5,
+        "p": 0.010417447106834262,
+        "p_holm": 0.03125234132050279,
+        "boot_lo": -0.017631335010255347,
+        "boot_hi": -0.009809785685698907,
+        "wb_mean": -0.00896813831302019,
+        "wb_check": "same sign",
+        "primary_test": true,
+        "verdict": "favours BPE"
+      }
+    ],
+    "attribution": [
+      {
+        "corpus": "gutenberg",
+        "n": 2,
+        "budget": 20000,
+        "primary": true,
+        "mean_G": -0.022891090136542048,
+        "mean_vocab_viterbi": 0.08049156810166949,
+        "mean_seg_viterbi": -0.10338265823821154,
+        "larger_term_viterbi": "segmentation_rule",
+        "share_viterbi": -3.5162837427815323,
+        "share_per_replicate_viterbi": {
+          "0": -0.4707999368261071,
+          "1": 12.697737859812543,
+          "2": -0.4347662222685374,
+          "3": -4.912638865155703,
+          "4": 3.4443213229924066
+        },
+        "mean_vocab_longest": 0.08501963445091257,
+        "mean_seg_longest": -0.10791072458745461,
+        "larger_term_longest": "segmentation_rule",
+        "share_longest": -3.714092860749869,
+        "share_per_replicate_longest": {
+          "0": -0.6201812508889657,
+          "1": 11.03054621237817,
+          "2": -0.6378517865977917,
+          "3": -5.7548769015257975,
+          "4": 3.3705947873720863
+        },
+        "attribution_stands": true,
+        "removed_fraction": 0.8343839793079607
+      },
+      {
+        "corpus": "gutenberg",
+        "n": 2,
+        "budget": 50000,
+        "primary": true,
+        "mean_G": 0.17532485642136528,
+        "mean_vocab_viterbi": 0.2650796188104163,
+        "mean_seg_viterbi": -0.08975476238905103,
+        "larger_term_viterbi": "vocabulary",
+        "share_viterbi": 1.5119340418756129,
+        "share_per_replicate_viterbi": {
+          "0": 1.5535847276855201,
+          "1": 1.4746336755018803,
+          "2": 1.5000504331783278,
+          "3": 1.5956608085302844,
+          "4": 1.4537759460026554
+        },
+        "mean_vocab_longest": 0.268951261963117,
+        "mean_seg_longest": -0.09362640554175172,
+        "larger_term_longest": "vocabulary",
+        "share_longest": 1.5340167244554055,
+        "share_per_replicate_longest": {
+          "0": 1.6191517574969412,
+          "1": 1.4856935237575155,
+          "2": 1.5564776042275212,
+          "3": 1.6376176341037505,
+          "4": 1.4034713297528034
+        },
+        "attribution_stands": true,
+        "removed_fraction": -0.058781611462087824
+      },
+      {
+        "corpus": "wikitext",
+        "n": 2,
+        "budget": 20000,
+        "primary": true,
+        "mean_G": -0.06471725980989618,
+        "mean_vocab_viterbi": 0.03628028467221149,
+        "mean_seg_viterbi": -0.10099754448210767,
+        "larger_term_viterbi": "segmentation_rule",
+        "share_viterbi": -0.5605967369258691,
+        "share_per_replicate_viterbi": {
+          "0": -0.9445834355612936,
+          "1": 0.36892059074926387,
+          "2": 25.84070277090699,
+          "3": -1.4462757568815978,
+          "4": -0.44189164899933747
+        },
+        "mean_vocab_longest": 0.09869390306932466,
+        "mean_seg_longest": -0.16341116287922083,
+        "larger_term_longest": "segmentation_rule",
+        "share_longest": -1.52500126487483,
+        "share_per_replicate_longest": {
+          "0": -2.6342159653661823,
+          "1": -0.03483166652235774,
+          "2": 39.55162982916612,
+          "3": -1.945727536629003,
+          "4": -1.7781092975991621
+        },
+        "attribution_stands": true,
+        "removed_fraction": 0.5279572812841871
+      },
+      {
+        "corpus": "wikitext",
+        "n": 2,
+        "budget": 50000,
+        "primary": true,
+        "mean_G": 0.162827194948245,
+        "mean_vocab_viterbi": 0.3568736048371942,
+        "mean_seg_viterbi": -0.19404640988894925,
+        "larger_term_viterbi": "vocabulary",
+        "share_viterbi": 2.19173219160735,
+        "share_per_replicate_viterbi": {
+          "0": 2.1245675861551474,
+          "1": 2.3281014923516707,
+          "2": 2.308995267281859,
+          "3": 2.2168212610338,
+          "4": 2.0383342541609104
+        },
+        "mean_vocab_longest": 0.4018169942318444,
+        "mean_seg_longest": -0.23898979928359942,
+        "larger_term_longest": "vocabulary",
+        "share_longest": 2.467751129407854,
+        "share_per_replicate_longest": {
+          "0": 2.5332067711698056,
+          "1": 2.625925937230626,
+          "2": 2.5387024748986238,
+          "3": 2.501243500216541,
+          "4": 2.220662719855298
+        },
+        "attribution_stands": true,
+        "removed_fraction": -0.1692368456036113
+      },
+      {
+        "corpus": "wikitext",
+        "n": 3,
+        "budget": 200000,
+        "primary": true,
+        "mean_G": -0.034057761804355734,
+        "mean_vocab_viterbi": -0.013657985933651418,
+        "mean_seg_viterbi": -0.020399775870704316,
+        "larger_term_viterbi": "segmentation_rule",
+        "share_viterbi": 0.4010241780452133,
+        "share_per_replicate_viterbi": {
+          "0": 0.4547114597258255,
+          "1": 0.26004545573542426,
+          "2": 0.17997555417846037,
+          "3": 0.5816718266515479,
+          "4": 0.46325887058830345
+        },
+        "mean_vocab_longest": 0.00015973990921054338,
+        "mean_seg_longest": -0.03421750171356628,
+        "larger_term_longest": "segmentation_rule",
+        "share_longest": -0.004690264443335024,
+        "share_per_replicate_longest": {
+          "0": -0.07546234672774696,
+          "1": -0.24435345592597363,
+          "2": -0.12354661717405824,
+          "3": 0.22638882654155398,
+          "4": 0.12579315904261895
+        },
+        "attribution_stands": true,
+        "removed_fraction": 0.07217528342104207
+      }
+    ],
+    "prediction_outcomes": {
+      "P1": {
+        "wikitext": {
+          "outcome": "holds",
+          "mean_G": 0.162827194948245,
+          "mean_vocab_viterbi": 0.3568736048371942,
+          "mean_vocab_longest": 0.4018169942318444,
+          "ratio_viterbi": 2.19173219160735,
+          "ratio_longest": 2.467751129407854,
+          "share_viterbi_per_replicate": {
+            "0": 2.1245675861551474,
+            "1": 2.3281014923516707,
+            "2": 2.308995267281859,
+            "3": 2.2168212610338,
+            "4": 2.0383342541609104
+          },
+          "n_replicates": 5,
+          "n_replicates_share_ge_0.70": 5,
+          "n_required": 4
+        },
+        "gutenberg": {
+          "outcome": "holds",
+          "mean_G": 0.17532485642136528,
+          "mean_vocab_viterbi": 0.2650796188104163,
+          "mean_vocab_longest": 0.268951261963117,
+          "ratio_viterbi": 1.5119340418756129,
+          "ratio_longest": 1.5340167244554055,
+          "share_viterbi_per_replicate": {
+            "0": 1.5535847276855201,
+            "1": 1.4746336755018803,
+            "2": 1.5000504331783278,
+            "3": 1.5956608085302844,
+            "4": 1.4537759460026554
+          },
+          "n_replicates": 5,
+          "n_replicates_share_ge_0.70": 5,
+          "n_required": 4
+        }
+      },
+      "P2": {
+        "wikitext": {
+          "outcome": "holds",
+          "budgets_tested": 3,
+          "positive_at_all_reached": true,
+          "within_range_at_order2": true,
+          "canonical_widens_where_unigram_better": true,
+          "cells": {
+            "n2_S20000": {
+              "mean_neg_G_C": 0.036810027082387606,
+              "mean_G": -0.06471725980989618,
+              "mean_G_can": -0.027907232727507746,
+              "positive": true,
+              "within_0.02_0.04": true,
+              "canonical_widens_lead": null
+            },
+            "n2_S50000": {
+              "mean_neg_G_C": 0.02931297661177738,
+              "mean_G": 0.162827194948245,
+              "mean_G_can": 0.1921401715600215,
+              "positive": true,
+              "within_0.02_0.04": true,
+              "canonical_widens_lead": true
+            },
+            "n3_S200000": {
+              "mean_neg_G_C": 0.0028220068595573604,
+              "mean_G": -0.034057761804355734,
+              "mean_G_can": -0.031235754944798088,
+              "positive": true,
+              "within_0.02_0.04": null,
+              "canonical_widens_lead": null
+            }
+          }
+        },
+        "gutenberg": {
+          "outcome": "fails",
+          "budgets_tested": 2,
+          "positive_at_all_reached": true,
+          "within_range_at_order2": false,
+          "canonical_widens_where_unigram_better": true,
+          "cells": {
+            "n2_S20000": {
+              "mean_neg_G_C": 0.022565524382733536,
+              "mean_G": -0.022891090136542048,
+              "mean_G_can": -0.000325565753808732,
+              "positive": true,
+              "within_0.02_0.04": true,
+              "canonical_widens_lead": null
+            },
+            "n2_S50000": {
+              "mean_neg_G_C": 0.0130932622488568,
+              "mean_G": 0.17532485642136528,
+              "mean_G_can": 0.18841811867022215,
+              "positive": true,
+              "within_0.02_0.04": false,
+              "canonical_widens_lead": true
+            }
+          }
+        }
+      },
+      "rival": {
+        "outcome": "not supported",
+        "cells_inside": {
+          "wikitext": {
+            "primary_inside": 0,
+            "primary_total": 3,
+            "primary_available": 3,
+            "equal_V_inside": 2,
+            "equal_V_total": 16
+          },
+          "gutenberg": {
+            "primary_inside": 0,
+            "primary_total": 3,
+            "primary_available": 2,
+            "equal_V_inside": 3,
+            "equal_V_total": 18
+          }
+        }
+      }
+    },
+    "checks": [
+      {
+        "name": "decomposition_identity_max_error",
+        "value": 1.7763568394002505e-15,
+        "limit": 1e-09,
+        "pass": true
+      },
+      {
+        "name": "canonical_identity_max_error",
+        "value": 3.0808688933348094e-15,
+        "limit": 1e-09,
+        "pass": true
+      },
+      {
+        "name": "bootstrap_point_estimate_max_error",
+        "value": 3.353521627058598e-11,
+        "limit": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "marginal_min_gain_bits",
+        "value": -2.842170943040401e-14,
+        "limit": -1.5e-12,
+        "pass": true
+      },
+      {
+        "name": "kn_dev_minus_start_max",
+        "value": 1.4210854715202004e-14,
+        "limit": 1e-09,
+        "pass": true
+      },
+      {
+        "name": "kn_minus_wb_dev_max",
+        "value": 0.0005506542173883133,
+        "limit": 0.05,
+        "pass": true
+      },
+      {
+        "name": "rows_with_discount_on_bound",
+        "value": 812,
+        "limit": null,
+        "pass": null
+      },
+      {
+        "name": "rows_with_powell_fallback",
+        "value": 0,
+        "limit": null,
+        "pass": null
+      },
+      {
+        "name": "total_capped_samples",
+        "value": 0,
+        "limit": null,
+        "pass": null
+      },
+      {
+        "name": "primary_not_reached",
+        "value": 30,
+        "limit": 0,
+        "pass": false
+      },
+      {
+        "name": "multiple_crossings_count",
+        "value": 0,
+        "limit": null,
+        "pass": null
+      },
+      {
+        "name": "grid_rows_present",
+        "value": 3020,
+        "limit": 3020,
+        "pass": true
+      },
+      {
+        "name": "marginal_rows_present",
+        "value": 480,
+        "limit": 480,
+        "pass": true
+      },
+      {
+        "name": "pilot_CE_bpe_order1",
+        "value": 17.5599731979,
+        "limit": "17.3 +- 0.5",
+        "pass": true
+      },
+      {
+        "name": "pilot_CE_bpe_order2",
+        "value": 13.4241131716,
+        "limit": "13.55 +- 0.5",
+        "pass": true
+      },
+      {
+        "name": "pilot_S_bpe_order2",
+        "value": 53443,
+        "limit": "50000 +- 20%",
+        "pass": true
+      },
+      {
+        "name": "pilot_CE_bpe_order3",
+        "value": 11.6307975071,
+        "limit": "11.75 +- 0.5",
+        "pass": true
+      },
+      {
+        "name": "pilot_S_bpe_order3",
+        "value": 216733,
+        "limit": "210000 +- 20%",
+        "pass": true
+      },
+      {
+        "name": "pilot_CE_unigram_order1",
+        "value": 16.8731374654,
+        "limit": "17.3 +- 0.5",
+        "pass": true
+      },
+      {
+        "name": "pilot_CE_unigram_order2",
+        "value": 13.5110861093,
+        "limit": "13.55 +- 0.5",
+        "pass": true
+      },
+      {
+        "name": "pilot_S_unigram_order2",
+        "value": 47744,
+        "limit": "50000 +- 20%",
+        "pass": true
+      },
+      {
+        "name": "pilot_CE_unigram_order3",
+        "value": 11.7080611367,
+        "limit": "11.75 +- 0.5",
+        "pass": true
+      },
+      {
+        "name": "pilot_S_unigram_order3",
+        "value": 210046,
+        "limit": "210000 +- 20%",
+        "pass": true
+      },
+      {
+        "name": "pchip_vs_linear_max_abs_diff_primary",
+        "value": 0.016213980495844993,
+        "limit": 0.02,
+        "pass": true
+      },
+      {
+        "name": "wikitext_n_articles",
+        "value": 29443,
+        "limit": 29443,
+        "pass": true
+      },
+      {
+        "name": "wikitext_total_words",
+        "value": 83681267,
+        "limit": 83681267,
+        "pass": true
+      },
+      {
+        "name": "wikitext_pilot_size",
+        "value": 6409,
+        "limit": 6409,
+        "pass": true
+      },
+      {
+        "name": "wikitext_pilot_replicates_overlap",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "wikitext_replicate_sets_pairwise_overlap",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_replicate_sets_pairwise_overlap",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_n_eligible",
+        "value": 3944,
+        "limit": 3250,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r0_train_tokens",
+        "value": 5003582,
+        "limit": 5000000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r0_dev_tokens",
+        "value": 502725,
+        "limit": 500000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r0_test_tokens",
+        "value": 1002101,
+        "limit": 1000000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r1_train_tokens",
+        "value": 5000312,
+        "limit": 5000000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r1_dev_tokens",
+        "value": 500840,
+        "limit": 500000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r1_test_tokens",
+        "value": 1002550,
+        "limit": 1000000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r2_train_tokens",
+        "value": 5003125,
+        "limit": 5000000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r2_dev_tokens",
+        "value": 501400,
+        "limit": 500000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r2_test_tokens",
+        "value": 1004042,
+        "limit": 1000000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r3_train_tokens",
+        "value": 5003950,
+        "limit": 5000000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r3_dev_tokens",
+        "value": 501129,
+        "limit": 500000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r3_test_tokens",
+        "value": 1000429,
+        "limit": 1000000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r4_train_tokens",
+        "value": 5001720,
+        "limit": 5000000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r4_dev_tokens",
+        "value": 504613,
+        "limit": 500000,
+        "pass": true
+      },
+      {
+        "name": "wikitext_r4_test_tokens",
+        "value": 1001600,
+        "limit": 1000000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r0_train_docs",
+        "value": 500,
+        "limit": 500,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r0_train_tokens",
+        "value": 5000000,
+        "limit": 5000000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r0_dev_docs",
+        "value": 50,
+        "limit": 50,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r0_dev_tokens",
+        "value": 500000,
+        "limit": 500000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r0_test_docs",
+        "value": 100,
+        "limit": 100,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r0_test_tokens",
+        "value": 1000000,
+        "limit": 1000000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r1_train_docs",
+        "value": 500,
+        "limit": 500,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r1_train_tokens",
+        "value": 5000000,
+        "limit": 5000000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r1_dev_docs",
+        "value": 50,
+        "limit": 50,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r1_dev_tokens",
+        "value": 500000,
+        "limit": 500000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r1_test_docs",
+        "value": 100,
+        "limit": 100,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r1_test_tokens",
+        "value": 1000000,
+        "limit": 1000000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r2_train_docs",
+        "value": 500,
+        "limit": 500,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r2_train_tokens",
+        "value": 5000000,
+        "limit": 5000000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r2_dev_docs",
+        "value": 50,
+        "limit": 50,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r2_dev_tokens",
+        "value": 500000,
+        "limit": 500000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r2_test_docs",
+        "value": 100,
+        "limit": 100,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r2_test_tokens",
+        "value": 1000000,
+        "limit": 1000000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r3_train_docs",
+        "value": 500,
+        "limit": 500,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r3_train_tokens",
+        "value": 5000000,
+        "limit": 5000000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r3_dev_docs",
+        "value": 50,
+        "limit": 50,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r3_dev_tokens",
+        "value": 500000,
+        "limit": 500000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r3_test_docs",
+        "value": 100,
+        "limit": 100,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r3_test_tokens",
+        "value": 1000000,
+        "limit": 1000000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r4_train_docs",
+        "value": 500,
+        "limit": 500,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r4_train_tokens",
+        "value": 5000000,
+        "limit": 5000000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r4_dev_docs",
+        "value": 50,
+        "limit": 50,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r4_dev_tokens",
+        "value": 500000,
+        "limit": 500000,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r4_test_docs",
+        "value": 100,
+        "limit": 100,
+        "pass": true
+      },
+      {
+        "name": "gutenberg_r4_test_tokens",
+        "value": 1000000,
+        "limit": 1000000,
+        "pass": true
+      },
+      {
+        "name": "pilot_C_bpe_order2_V1200",
+        "value": 0.9990879325818394,
+        "limit": "0.999 +- 0.01",
+        "pass": true
+      },
+      {
+        "name": "pilot_C_unigram_order2_V1200",
+        "value": 0.97997,
+        "limit": "0.975 +- 0.015",
+        "pass": true
+      },
+      {
+        "name": "pilot_equal_V_direction",
+        "value": 3,
+        "limit": 3,
+        "pass": true
+      },
+      {
+        "name": "trainer_vocabulary_size_max_abs_diff",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "unigram_viterbi_share_tokens_segmented_differently_max",
+        "value": 0.03960962460063898,
+        "limit": null,
+        "pass": null
+      },
+      {
+        "name": "unit_test tests/test_ngram.py",
+        "value": "PASS 1 reference: max |sum-1|=3.3e-16, max word log2 error=7.1e-15, S matches (n=1,2,3,5,7)",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_ngram.py",
+        "value": "PASS 2 gradient: max relative error=8.3e-08; tuned ce_dev <= start",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_ngram.py",
+        "value": "PASS 3 marginal (all segmentations): max relative error=3.1e-16, orders 1-3",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_ngram.py",
+        "value": "PASS 3 marginal (single-symbol vocabulary): max relative error=0.0e+00, orders 1-3",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_ngram.py",
+        "value": "PASS 4 sampler frequencies",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_ngram.py",
+        "value": "PASS 5 canonical mass: max |z|=1.51",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test_file tests/test_ngram.py exit_code",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_tok.py",
+        "value": "PASS bpe: native/longest/viterbi concatenate to w$ on 13925 words (V=300)",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_tok.py",
+        "value": "PASS bpe: Viterbi score equals brute force on 300 words",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_tok.py",
+        "value": "PASS bpe: longest match equals naive reference",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_tok.py",
+        "value": "PASS bpe: EM log-likelihood non-decreasing (23 iterations, min relative gain 9.78e-06)",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_tok.py",
+        "value": "PASS bpe: pair matrix and pair test ran: A1 true 300/300, A true 43828, {'V': 300, 'a_n': 20000, 'a_attempts': 20000, 'a_failures': 0, 'b_n': 20000, 'b_disagreements': 0, 'b_noncanonical_share': 0.52255}",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_tok.py",
+        "value": "PASS unigram: native/longest/viterbi concatenate to w$ on 13925 words (V=300)",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_tok.py",
+        "value": "PASS unigram: Viterbi score equals brute force on 300 words",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_tok.py",
+        "value": "PASS unigram: longest match equals naive reference",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_tok.py",
+        "value": "PASS unigram: EM log-likelihood non-decreasing (19 iterations, min relative gain 9.36e-06)",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test_file tests/test_tok.py exit_code",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_analyze.py",
+        "value": "ok test_match_size_log_interpolation",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_analyze.py",
+        "value": "ok test_match_size_no_extrapolation_and_exact_node",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_analyze.py",
+        "value": "ok test_match_size_multiple_crossings_takes_lowest_dev",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_analyze.py",
+        "value": "ok test_holm",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_analyze.py",
+        "value": "ok test_single_replicate_is_undecided",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test tests/test_analyze.py",
+        "value": "ok test_pchip_matched_size",
+        "limit": "plan testing_plan tolerance",
+        "pass": true
+      },
+      {
+        "name": "unit_test_file tests/test_analyze.py exit_code",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "pair_test_V400_a_failures",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "pair_test_V400_b_disagreements",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "pair_test_V2000_a_failures",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "pair_test_V2000_b_disagreements",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "exact_vs_sampled_V400_n1_abs_diff_over_se",
+        "value": 0.19243049958357916,
+        "limit": 3,
+        "pass": true
+      },
+      {
+        "name": "exact_vs_sampled_V400_n2_abs_diff_over_se",
+        "value": 0.965242042383487,
+        "limit": 3,
+        "pass": true
+      },
+      {
+        "name": "exact_vs_sampled_V2000_n1_abs_diff_over_se",
+        "value": 1.581249227624035,
+        "limit": 3,
+        "pass": true
+      },
+      {
+        "name": "exact_vs_sampled_V2000_n2_abs_diff_over_se",
+        "value": 1.037956557577142,
+        "limit": 3,
+        "pass": true
+      },
+      {
+        "name": "pall_sensitivity_max_abs_change_G",
+        "value": 0.0003595908731082176,
+        "limit": 0.005,
+        "pass": true
+      }
+    ],
+    "deviations": [
+      "The order-3, 200,000 stored-n-gram budget was not reached on Gutenberg: even after adding vocabulary size 9000, models saturated at 176,000-189,000 stored n-grams, so that cell is reported as not reached and Gutenberg has 6 of the 9 primary tests (Holm correction still uses 9). Prediction 2 and the rival explanation were therefore judged on the reached budgets only.",
+      "An exploratory budget of 150,000 stored n-grams at order 3 was added after seeing the Gutenberg shortfall; it is labelled exploratory and used for no prediction.",
+      "Per-document word counts are stored as one Parquet file per corpus and replicate (in data/doc_counts/), not as a single file.",
+      "Per-test-document losses are stored inside the JSON-lines result rows, not as separate .npz files.",
+      "The Witten-Bell robustness check is not available for the all-segmentations score, which was computed with Kneser-Ney only.",
+      "Tolerances the plan did not fix were chosen by us: the sampler frequency test passes if |z| <= 4.5 (largest observed 3.01), and tuned Kneser-Ney is considered not much worse than Witten-Bell if the development-set difference is at most 0.05 bits (observed at most 0.0006).",
+      "The discount-sensitivity check rescales one tokenizer's discounts at a time, not both simultaneously."
+    ],
+    "matched_size_not_reached": [
+      {
+        "corpus": "gutenberg",
+        "rep": 0,
+        "condition": "bpe_longest",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 0,
+        "condition": "bpe_native",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 0,
+        "condition": "bpe_viterbi",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 0,
+        "condition": "unigram_longest",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 0,
+        "condition": "unigram_native",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 0,
+        "condition": "unigram_viterbi",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 1,
+        "condition": "bpe_longest",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 1,
+        "condition": "bpe_native",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 1,
+        "condition": "bpe_viterbi",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 1,
+        "condition": "unigram_longest",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 1,
+        "condition": "unigram_native",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 1,
+        "condition": "unigram_viterbi",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 2,
+        "condition": "bpe_longest",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 2,
+        "condition": "bpe_native",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 2,
+        "condition": "bpe_viterbi",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 2,
+        "condition": "unigram_longest",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 2,
+        "condition": "unigram_native",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 2,
+        "condition": "unigram_viterbi",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 3,
+        "condition": "bpe_longest",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 3,
+        "condition": "bpe_native",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 3,
+        "condition": "bpe_viterbi",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 3,
+        "condition": "unigram_longest",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 3,
+        "condition": "unigram_native",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 3,
+        "condition": "unigram_viterbi",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 4,
+        "condition": "bpe_longest",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 4,
+        "condition": "bpe_native",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 4,
+        "condition": "bpe_viterbi",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 4,
+        "condition": "unigram_longest",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 4,
+        "condition": "unigram_native",
+        "n": 3,
+        "budget": 200000
+      },
+      {
+        "corpus": "gutenberg",
+        "rep": 4,
+        "condition": "unigram_viterbi",
+        "n": 3,
+        "budget": 200000
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "WikiText-103",
+      "examples": [
+        {
+          "input": "{\"corpus\": \"wikitext\", \"replicate\": 0, \"doc_id\": 96, \"n_words\": 2295}",
+          "output": "2295",
+          "metadata_fold": 0,
+          "predict_bpe_longest_n2_S20000": "15.422351",
+          "predict_bpe_longest_n2_S50000": "13.477624",
+          "predict_bpe_longest_n3_S200000": "11.30608",
+          "predict_bpe_native_n2_S20000": "15.352929",
+          "predict_bpe_native_n2_S50000": "13.339026",
+          "predict_bpe_native_n3_S200000": "11.306027",
+          "predict_bpe_viterbi_n2_S20000": "15.444749",
+          "predict_bpe_viterbi_n2_S50000": "13.520172",
+          "predict_bpe_viterbi_n3_S200000": "11.340814",
+          "predict_character_baseline_n1": "24.442111",
+          "predict_character_baseline_n2": "20.217774",
+          "predict_character_baseline_n3": "17.175187",
+          "predict_character_baseline_n4": "14.116304",
+          "predict_character_baseline_n5": "12.00531",
+          "predict_character_baseline_n6": "11.238073",
+          "predict_character_baseline_n7": "11.053953",
+          "predict_marginal_bpe_n2_S20000": "15.352377",
+          "predict_marginal_bpe_n2_S50000": "13.336407",
+          "predict_marginal_bpe_n3_S200000": "11.305537",
+          "predict_marginal_unigram_n2_S20000": "15.45582",
+          "predict_marginal_unigram_n2_S50000": "13.057179",
+          "predict_marginal_unigram_n3_S200000": "11.322295",
+          "predict_unigram_longest_n2_S20000": "15.396198",
+          "predict_unigram_longest_n2_S50000": "13.022488",
+          "predict_unigram_longest_n3_S200000": "11.324227",
+          "predict_unigram_native_n2_S20000": "15.490305",
+          "predict_unigram_native_n2_S50000": "13.072376",
+          "predict_unigram_native_n3_S200000": "11.322966",
+          "predict_unigram_viterbi_n2_S20000": "15.501095",
+          "predict_unigram_viterbi_n2_S50000": "13.062453",
+          "predict_unigram_viterbi_n3_S200000": "11.323653"
+        },
+        {
+          "input": "{\"corpus\": \"wikitext\", \"replicate\": 0, \"doc_id\": 289, \"n_words\": 1740}",
+          "output": "1740",
+          "metadata_fold": 0,
+          "predict_bpe_longest_n2_S20000": "14.728683",
+          "predict_bpe_longest_n2_S50000": "13.107579",
+          "predict_bpe_longest_n3_S200000": "11.102574",
+          "predict_bpe_native_n2_S20000": "14.608239",
+          "predict_bpe_native_n2_S50000": "13.057859",
+          "predict_bpe_native_n3_S200000": "11.139681",
+          "predict_bpe_viterbi_n2_S20000": "14.671462",
+          "predict_bpe_viterbi_n2_S50000": "13.197748",
+          "predict_bpe_viterbi_n3_S200000": "11.141716",
+          "predict_character_baseline_n1": "23.988432",
+          "predict_character_baseline_n2": "19.435123",
+          "predict_character_baseline_n3": "16.238684",
+          "predict_character_baseline_n4": "13.410776",
+          "predict_character_baseline_n5": "11.776905",
+          "predict_character_baseline_n6": "11.004179",
+          "predict_character_baseline_n7": "10.733163",
+          "predict_marginal_bpe_n2_S20000": "14.606258",
+          "predict_marginal_bpe_n2_S50000": "13.05229",
+          "predict_marginal_bpe_n3_S200000": "11.121779",
+          "predict_marginal_unigram_n2_S20000": "14.675517",
+          "predict_marginal_unigram_n2_S50000": "12.701421",
+          "predict_marginal_unigram_n3_S200000": "11.130776",
+          "predict_unigram_longest_n2_S20000": "14.65292",
+          "predict_unigram_longest_n2_S50000": "12.583972",
+          "predict_unigram_longest_n3_S200000": "11.109645",
+          "predict_unigram_native_n2_S20000": "14.750043",
+          "predict_unigram_native_n2_S50000": "12.73892",
+          "predict_unigram_native_n3_S200000": "11.1348",
+          "predict_unigram_viterbi_n2_S20000": "14.758265",
+          "predict_unigram_viterbi_n2_S50000": "12.725963",
+          "predict_unigram_viterbi_n3_S200000": "11.162669"
+        },
+        {
+          "input": "{\"corpus\": \"wikitext\", \"replicate\": 0, \"doc_id\": 400, \"n_words\": 1405}",
+          "output": "1405",
+          "metadata_fold": 0,
+          "predict_bpe_longest_n2_S20000": "14.52942",
+          "predict_bpe_longest_n2_S50000": "13.073936",
+          "predict_bpe_longest_n3_S200000": "11.336993",
+          "predict_bpe_native_n2_S20000": "14.432283",
+          "predict_bpe_native_n2_S50000": "12.893294",
+          "predict_bpe_native_n3_S200000": "11.272558",
+          "predict_bpe_viterbi_n2_S20000": "14.477789",
+          "predict_bpe_viterbi_n2_S50000": "13.065365",
+          "predict_bpe_viterbi_n3_S200000": "11.291739",
+          "predict_character_baseline_n1": "22.336224",
+          "predict_character_baseline_n2": "18.631198",
+          "predict_character_baseline_n3": "15.679768",
+          "predict_character_baseline_n4": "13.148591",
+          "predict_character_baseline_n5": "11.686057",
+          "predict_character_baseline_n6": "11.176042",
+          "predict_character_baseline_n7": "11.045486",
+          "predict_marginal_bpe_n2_S20000": "14.431775",
+          "predict_marginal_bpe_n2_S50000": "12.892655",
+          "predict_marginal_bpe_n3_S200000": "11.272426",
+          "predict_marginal_unigram_n2_S20000": "14.533457",
+          "predict_marginal_unigram_n2_S50000": "12.759206",
+          "predict_marginal_unigram_n3_S200000": "11.30455",
+          "predict_unigram_longest_n2_S20000": "14.545269",
+          "predict_unigram_longest_n2_S50000": "12.732563",
+          "predict_unigram_longest_n3_S200000": "11.283252",
+          "predict_unigram_native_n2_S20000": "14.56617",
+          "predict_unigram_native_n2_S50000": "12.784976",
+          "predict_unigram_native_n3_S200000": "11.305376",
+          "predict_unigram_viterbi_n2_S20000": "14.564917",
+          "predict_unigram_viterbi_n2_S50000": "12.792839",
+          "predict_unigram_viterbi_n3_S200000": "11.302158"
+        }
+      ]
+    },
+    {
+      "dataset": "Project Gutenberg",
+      "examples": [
+        {
+          "input": "{\"corpus\": \"gutenberg\", \"replicate\": 0, \"doc_id\": 119, \"n_words\": 10000}",
+          "output": "10000",
+          "metadata_fold": 0,
+          "predict_bpe_longest_n2_S20000": "13.289868",
+          "predict_bpe_longest_n2_S50000": "11.821252",
+          "predict_bpe_native_n2_S20000": "13.191064",
+          "predict_bpe_native_n2_S50000": "11.786836",
+          "predict_bpe_viterbi_n2_S20000": "13.313669",
+          "predict_bpe_viterbi_n2_S50000": "11.875052",
+          "predict_character_baseline_n1": "21.847541",
+          "predict_character_baseline_n2": "17.825744",
+          "predict_character_baseline_n3": "14.859616",
+          "predict_character_baseline_n4": "12.63833",
+          "predict_character_baseline_n5": "11.317685",
+          "predict_character_baseline_n6": "10.816527",
+          "predict_character_baseline_n7": "10.671646",
+          "predict_marginal_bpe_n2_S20000": "13.18821",
+          "predict_marginal_bpe_n2_S50000": "11.776494",
+          "predict_marginal_unigram_n2_S20000": "13.308782",
+          "predict_marginal_unigram_n2_S50000": "11.61519",
+          "predict_unigram_longest_n2_S20000": "13.301243",
+          "predict_unigram_longest_n2_S50000": "11.59576",
+          "predict_unigram_native_n2_S20000": "13.332992",
+          "predict_unigram_native_n2_S50000": "11.635981",
+          "predict_unigram_viterbi_n2_S20000": "13.323971",
+          "predict_unigram_viterbi_n2_S50000": "11.631413"
+        },
+        {
+          "input": "{\"corpus\": \"gutenberg\", \"replicate\": 0, \"doc_id\": 124, \"n_words\": 10000}",
+          "output": "10000",
+          "metadata_fold": 0,
+          "predict_bpe_longest_n2_S20000": "12.044142",
+          "predict_bpe_longest_n2_S50000": "10.851263",
+          "predict_bpe_native_n2_S20000": "11.978761",
+          "predict_bpe_native_n2_S50000": "10.859059",
+          "predict_bpe_viterbi_n2_S20000": "12.063754",
+          "predict_bpe_viterbi_n2_S50000": "10.918621",
+          "predict_character_baseline_n1": "20.502124",
+          "predict_character_baseline_n2": "16.452186",
+          "predict_character_baseline_n3": "13.585788",
+          "predict_character_baseline_n4": "11.640992",
+          "predict_character_baseline_n5": "10.477757",
+          "predict_character_baseline_n6": "10.115261",
+          "predict_character_baseline_n7": "10.030402",
+          "predict_marginal_bpe_n2_S20000": "11.977767",
+          "predict_marginal_bpe_n2_S50000": "10.850526",
+          "predict_marginal_unigram_n2_S20000": "12.107668",
+          "predict_marginal_unigram_n2_S50000": "10.67729",
+          "predict_unigram_longest_n2_S20000": "12.109977",
+          "predict_unigram_longest_n2_S50000": "10.662959",
+          "predict_unigram_native_n2_S20000": "12.128119",
+          "predict_unigram_native_n2_S50000": "10.686511",
+          "predict_unigram_viterbi_n2_S20000": "12.121265",
+          "predict_unigram_viterbi_n2_S50000": "10.68652"
+        },
+        {
+          "input": "{\"corpus\": \"gutenberg\", \"replicate\": 0, \"doc_id\": 175, \"n_words\": 10000}",
+          "output": "10000",
+          "metadata_fold": 0,
+          "predict_bpe_longest_n2_S20000": "12.149327",
+          "predict_bpe_longest_n2_S50000": "10.718898",
+          "predict_bpe_native_n2_S20000": "12.039655",
+          "predict_bpe_native_n2_S50000": "10.730022",
+          "predict_bpe_viterbi_n2_S20000": "12.115009",
+          "predict_bpe_viterbi_n2_S50000": "10.758032",
+          "predict_character_baseline_n1": "20.537658",
+          "predict_character_baseline_n2": "16.726237",
+          "predict_character_baseline_n3": "13.760374",
+          "predict_character_baseline_n4": "11.499573",
+          "predict_character_baseline_n5": "10.316927",
+          "predict_character_baseline_n6": "10.053203",
+          "predict_character_baseline_n7": "9.931517",
+          "predict_marginal_bpe_n2_S20000": "12.038116",
+          "predict_marginal_bpe_n2_S50000": "10.728219",
+          "predict_marginal_unigram_n2_S20000": "12.063656",
+          "predict_marginal_unigram_n2_S50000": "10.498278",
+          "predict_unigram_longest_n2_S20000": "12.036986",
+          "predict_unigram_longest_n2_S50000": "10.462813",
+          "predict_unigram_native_n2_S20000": "12.075096",
+          "predict_unigram_native_n2_S50000": "10.506027",
+          "predict_unigram_viterbi_n2_S20000": "12.068197",
+          "predict_unigram_viterbi_n2_S50000": "10.502521"
+        }
+      ]
+    }
+  ]
+}

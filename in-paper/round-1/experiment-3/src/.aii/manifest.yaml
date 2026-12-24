@@ -1,0 +1,13 @@
+entries:
+  - path: .venv/
+    delete: regenerable
+    source: "bash restore.sh"
+  - path: scratch/
+    delete: regenerable
+    source: ".venv/bin/python method.py --test"
+  - path: src/__pycache__/
+    delete: regenerable
+    source: ".venv/bin/python tests/run_tests.py"
+  - path: tests/__pycache__/
+    delete: regenerable
+    source: ".venv/bin/python tests/run_tests.py"

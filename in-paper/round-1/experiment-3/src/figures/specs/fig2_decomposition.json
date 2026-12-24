@@ -1,0 +1,115 @@
+{
+ "type": "panel",
+ "title": "fig2_decomposition",
+ "ncols": 1,
+ "aspect": "4:3",
+ "panels": [
+  {
+   "type": "bar",
+   "title": "WikiText-103",
+   "ylabel": "Gap (bits/word)",
+   "categories": [
+    "order 2, S=20k",
+    "order 2, S=50k",
+    "order 3, S=200k"
+   ],
+   "series": [
+    {
+     "label": "G",
+     "values": [
+      -0.06471725980989618,
+      0.162827194948245,
+      -0.034057761804355734
+     ],
+     "errors": [
+      0.07541994827356541,
+      0.026961465562595294,
+      0.005381533403562885
+     ]
+    },
+    {
+     "label": "Vocabulary term",
+     "values": [
+      0.03628028467221149,
+      0.3568736048371942,
+      -0.013657985933651418
+     ],
+     "errors": [
+      0.07355833131567005,
+      0.03631106742205065,
+      0.008334170790851358
+     ]
+    },
+    {
+     "label": "Segmentation-rule term",
+     "values": [
+      -0.10099754448210767,
+      -0.19404640988894925,
+      -0.020399775870704316
+     ],
+     "errors": [
+      0.014288873530204804,
+      0.012812287141750284,
+      0.004518118655152795
+     ]
+    }
+   ]
+  },
+  {
+   "type": "bar",
+   "title": "Project Gutenberg",
+   "ylabel": "Gap (bits/word)",
+   "categories": [
+    "order 2, S=20k",
+    "order 2, S=50k"
+   ],
+   "series": [
+    {
+     "label": "G",
+     "values": [
+      -0.022891090136542048,
+      0.17532485642136528
+     ],
+     "errors": [
+      0.06309406554676841,
+      0.018870133801352246
+     ]
+    },
+    {
+     "label": "Vocabulary term",
+     "values": [
+      0.08049156810166949,
+      0.2650796188104163
+     ],
+     "errors": [
+      0.05936535425034656,
+      0.018042103541575247
+     ]
+    },
+    {
+     "label": "Segmentation-rule term",
+     "values": [
+      -0.10338265823821154,
+      -0.08975476238905103
+     ],
+     "errors": [
+      0.005519181972322859,
+      0.005749066923280352
+     ]
+    }
+   ]
+  }
+ ],
+ "color_map": {
+  "BPE": "#0173B2",
+  "G (one segmentation)": "#0173B2",
+  "G": "#0173B2",
+  "Unigram": "#DE8F05",
+  "Vocabulary term": "#DE8F05",
+  "G (canonical)": "#DE8F05",
+  "BPE, Viterbi": "#029E73",
+  "Segmentation-rule term": "#029E73",
+  "G (all segmentations)": "#029E73",
+  "Unigram, Viterbi": "#CC78BC"
+ }
+}
