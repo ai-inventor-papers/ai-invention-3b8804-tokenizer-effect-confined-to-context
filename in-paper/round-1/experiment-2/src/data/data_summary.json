@@ -1,0 +1,348 @@
+{
+  "wikitext": {
+    "n_articles": 29443,
+    "total_words": 83681267,
+    "n_pilot_articles": 6409,
+    "n_pilot_words": 18016049,
+    "n_unused_articles": 11665,
+    "n_unused_words": 33131100,
+    "n_zero_word_articles": 11,
+    "n_zero_word_article_ids": [
+      833,
+      834,
+      835,
+      836,
+      837,
+      1657,
+      14435,
+      16456,
+      16458,
+      19958,
+      19960
+    ],
+    "zero_word_articles_by_rep_split": {
+      "0": {
+        "train": [],
+        "dev": [],
+        "test": []
+      },
+      "1": {
+        "train": [
+          834
+        ],
+        "dev": [],
+        "test": [
+          836
+        ]
+      },
+      "2": {
+        "train": [
+          835,
+          16456
+        ],
+        "dev": [],
+        "test": []
+      },
+      "3": {
+        "train": [
+          19960
+        ],
+        "dev": [],
+        "test": []
+      },
+      "4": {
+        "train": [],
+        "dev": [],
+        "test": []
+      }
+    },
+    "replicates": {
+      "0": {
+        "train": {
+          "n_docs": 1743,
+          "n_docs_nonempty": 1743,
+          "n_words": 5003582,
+          "n_types": 107799
+        },
+        "dev": {
+          "n_docs": 173,
+          "n_docs_nonempty": 173,
+          "n_words": 502725,
+          "n_types": 30919
+        },
+        "test": {
+          "n_docs": 360,
+          "n_docs_nonempty": 360,
+          "n_words": 1002101,
+          "n_types": 44426
+        }
+      },
+      "1": {
+        "train": {
+          "n_docs": 1782,
+          "n_docs_nonempty": 1781,
+          "n_words": 5000312,
+          "n_types": 107998
+        },
+        "dev": {
+          "n_docs": 194,
+          "n_docs_nonempty": 194,
+          "n_words": 500840,
+          "n_types": 31730
+        },
+        "test": {
+          "n_docs": 341,
+          "n_docs_nonempty": 340,
+          "n_words": 1002550,
+          "n_types": 45874
+        }
+      },
+      "2": {
+        "train": {
+          "n_docs": 1708,
+          "n_docs_nonempty": 1706,
+          "n_words": 5003125,
+          "n_types": 107077
+        },
+        "dev": {
+          "n_docs": 172,
+          "n_docs_nonempty": 172,
+          "n_words": 501400,
+          "n_types": 30124
+        },
+        "test": {
+          "n_docs": 350,
+          "n_docs_nonempty": 350,
+          "n_words": 1004042,
+          "n_types": 45080
+        }
+      },
+      "3": {
+        "train": {
+          "n_docs": 1714,
+          "n_docs_nonempty": 1713,
+          "n_words": 5003950,
+          "n_types": 105457
+        },
+        "dev": {
+          "n_docs": 168,
+          "n_docs_nonempty": 168,
+          "n_words": 501129,
+          "n_types": 31069
+        },
+        "test": {
+          "n_docs": 355,
+          "n_docs_nonempty": 355,
+          "n_words": 1000429,
+          "n_types": 45743
+        }
+      },
+      "4": {
+        "train": {
+          "n_docs": 1790,
+          "n_docs_nonempty": 1790,
+          "n_words": 5001720,
+          "n_types": 105434
+        },
+        "dev": {
+          "n_docs": 174,
+          "n_docs_nonempty": 174,
+          "n_words": 504613,
+          "n_types": 30995
+        },
+        "test": {
+          "n_docs": 345,
+          "n_docs_nonempty": 345,
+          "n_words": 1001600,
+          "n_types": 45971
+        }
+      }
+    }
+  },
+  "gutenberg": {
+    "files_used": [
+      "data/train-00000-of-00037-f5fce855b93d2d02.parquet",
+      "data/train-00001-of-00037-9f227d74fc154ce9.parquet",
+      "data/train-00002-of-00037-bea1b37be317e1da.parquet",
+      "data/train-00003-of-00037-04e66b9f8137658b.parquet"
+    ],
+    "extra_file_used": false,
+    "per_file": [
+      {
+        "path": "data/train-00000-of-00037-f5fce855b93d2d02.parquet",
+        "n_rows": 1305,
+        "n_kept": 1028,
+        "n_none_text": 0,
+        "n_bad_meta": 0,
+        "sec": 38.2
+      },
+      {
+        "path": "data/train-00001-of-00037-9f227d74fc154ce9.parquet",
+        "n_rows": 1305,
+        "n_kept": 1011,
+        "n_none_text": 0,
+        "n_bad_meta": 0,
+        "sec": 39.3
+      },
+      {
+        "path": "data/train-00002-of-00037-bea1b37be317e1da.parquet",
+        "n_rows": 1305,
+        "n_kept": 1065,
+        "n_none_text": 0,
+        "n_bad_meta": 0,
+        "sec": 41.3
+      },
+      {
+        "path": "data/train-00003-of-00037-04e66b9f8137658b.parquet",
+        "n_rows": 1305,
+        "n_kept": 912,
+        "n_none_text": 0,
+        "n_bad_meta": 0,
+        "sec": 33.2
+      }
+    ],
+    "books_before_dedup": 4016,
+    "books_after_dedup": 3944,
+    "books_used": 3250,
+    "books_unused": 694,
+    "n_duplicate_text_ids": 0,
+    "replicates": {
+      "0": {
+        "train": {
+          "n_docs": 500,
+          "n_docs_nonempty": 500,
+          "n_words": 5000000,
+          "n_types": 72166
+        },
+        "dev": {
+          "n_docs": 50,
+          "n_docs_nonempty": 50,
+          "n_words": 500000,
+          "n_types": 24533
+        },
+        "test": {
+          "n_docs": 100,
+          "n_docs_nonempty": 100,
+          "n_words": 1000000,
+          "n_types": 36486
+        }
+      },
+      "1": {
+        "train": {
+          "n_docs": 500,
+          "n_docs_nonempty": 500,
+          "n_words": 5000000,
+          "n_types": 69929
+        },
+        "dev": {
+          "n_docs": 50,
+          "n_docs_nonempty": 50,
+          "n_words": 500000,
+          "n_types": 24649
+        },
+        "test": {
+          "n_docs": 100,
+          "n_docs_nonempty": 100,
+          "n_words": 1000000,
+          "n_types": 34570
+        }
+      },
+      "2": {
+        "train": {
+          "n_docs": 500,
+          "n_docs_nonempty": 500,
+          "n_words": 5000000,
+          "n_types": 69780
+        },
+        "dev": {
+          "n_docs": 50,
+          "n_docs_nonempty": 50,
+          "n_words": 500000,
+          "n_types": 23593
+        },
+        "test": {
+          "n_docs": 100,
+          "n_docs_nonempty": 100,
+          "n_words": 1000000,
+          "n_types": 32776
+        }
+      },
+      "3": {
+        "train": {
+          "n_docs": 500,
+          "n_docs_nonempty": 500,
+          "n_words": 5000000,
+          "n_types": 72243
+        },
+        "dev": {
+          "n_docs": 50,
+          "n_docs_nonempty": 50,
+          "n_words": 500000,
+          "n_types": 25176
+        },
+        "test": {
+          "n_docs": 100,
+          "n_docs_nonempty": 100,
+          "n_words": 1000000,
+          "n_types": 34774
+        }
+      },
+      "4": {
+        "train": {
+          "n_docs": 500,
+          "n_docs_nonempty": 500,
+          "n_words": 5000000,
+          "n_types": 68938
+        },
+        "dev": {
+          "n_docs": 50,
+          "n_docs_nonempty": 50,
+          "n_words": 500000,
+          "n_types": 23974
+        },
+        "test": {
+          "n_docs": 100,
+          "n_docs_nonempty": 100,
+          "n_words": 1000000,
+          "n_types": 33176
+        }
+      }
+    },
+    "the_lt_2pct": {
+      "threshold": 0.02,
+      "definition": "number of used documents (train+dev+test) whose 'the' count is < 2% of the document's tokens (10000 tokens per document)",
+      "per_replicate": {
+        "0": {
+          "n_docs_used": 650,
+          "n_the_lt_2pct": 1,
+          "share": 0.0015384615384615385
+        },
+        "1": {
+          "n_docs_used": 650,
+          "n_the_lt_2pct": 0,
+          "share": 0.0
+        },
+        "2": {
+          "n_docs_used": 650,
+          "n_the_lt_2pct": 0,
+          "share": 0.0
+        },
+        "3": {
+          "n_docs_used": 650,
+          "n_the_lt_2pct": 3,
+          "share": 0.004615384615384616
+        },
+        "4": {
+          "n_docs_used": 650,
+          "n_the_lt_2pct": 1,
+          "share": 0.0015384615384615385
+        }
+      },
+      "overall": {
+        "n_docs_used": 3250,
+        "n_the_lt_2pct": 5,
+        "share": 0.0015384615384615385
+      }
+    }
+  }
+}

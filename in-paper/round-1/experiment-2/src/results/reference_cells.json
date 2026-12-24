@@ -1,0 +1,48 @@
+{
+  "corpus": "wikitext",
+  "replicate": 0,
+  "V": 1000,
+  "weighting": "token",
+  "smoother": "wb",
+  "training": "full training split, nothing withheld",
+  "sentencepiece": "0.2.3",
+  "n_test_tokens": 1002101,
+  "tokenizers": {
+    "bpe": {
+      "n_pieces": 1000,
+      "hard_vocab_limit_false": false,
+      "orders": {
+        "1": {
+          "ce_bits": 17.55997319791926,
+          "S": 1000
+        },
+        "2": {
+          "ce_bits": 13.42411317164482,
+          "S": 53443
+        },
+        "3": {
+          "ce_bits": 11.630797507121365,
+          "S": 216733
+        }
+      }
+    },
+    "unigram": {
+      "n_pieces": 1000,
+      "hard_vocab_limit_false": false,
+      "orders": {
+        "1": {
+          "ce_bits": 16.873137465431313,
+          "S": 1000
+        },
+        "2": {
+          "ce_bits": 13.511086109315752,
+          "S": 47744
+        },
+        "3": {
+          "ce_bits": 11.708061136673571,
+          "S": 210046
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "corpus": "wikitext",
+  "replicate": 0,
+  "V": 1000,
+  "set": "development-half withheld types",
+  "n_types": 12267,
+  "uniform_bits": 13.582494848247523,
+  "cells": {
+    "bpe_order2": {
+      "without_withholding": {
+        "ce_bits": 12.345846824700214,
+        "exponent": 0.2979958380901419,
+        "converged": true
+      },
+      "with_withholding": {
+        "ce_bits": 13.017094196920656,
+        "exponent": 0.17182668986096522,
+        "converged": true
+      },
+      "drop_bits": 0.6712473722204422
+    },
+    "bpe_order3": {
+      "without_withholding": {
+        "ce_bits": 11.294155251266886,
+        "exponent": 0.6791164154104248,
+        "converged": true
+      },
+      "with_withholding": {
+        "ce_bits": 12.99789068941439,
+        "exponent": 0.21265343750565302,
+        "converged": true
+      },
+      "drop_bits": 1.703735438147504
+    },
+    "unigram_order2": {
+      "without_withholding": {
+        "ce_bits": 12.370471710586983,
+        "exponent": 0.2883482102798815,
+        "converged": true
+      },
+      "with_withholding": {
+        "ce_bits": 13.009440243962196,
+        "exponent": 0.17415491489712107,
+        "converged": true
+      },
+      "drop_bits": 0.6389685333752126
+    },
+    "unigram_order3": {
+      "without_withholding": {
+        "ce_bits": 11.358095959401366,
+        "exponent": 0.6538541620097681,
+        "converged": true
+      },
+      "with_withholding": {
+        "ce_bits": 12.967150852483764,
+        "exponent": 0.20491369299475526,
+        "converged": true
+      },
+      "drop_bits": 1.6090548930823978
+    }
+  }
+}

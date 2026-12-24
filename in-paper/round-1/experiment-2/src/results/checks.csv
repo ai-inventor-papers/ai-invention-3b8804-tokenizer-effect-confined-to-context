@@ -1,0 +1,32 @@
+check,value,limit,result,note
+frozen_file_before_units,"{""sha256"": ""df727bca3c36e7f2056abb795bc912b84bc06c3a484cdcfb6f1959626ba2568e"", ""units"": 280, ""sha_mismatch"": 0, ""units_not_newer"": 0}","0 mismatches, 0 units older than the frozen file",pass,
+wikitext_articles,29443,29443,pass,"sum over pilot, unused and replicate splits = 29443"
+wikitext_words,83681267,83681267,pass,"sum over pilot, unused and replicate splits = 83681267"
+wikitext_non_pilot_ids,23034,23034,pass,pilot ids 6409
+word_targets,"{""train"": 5000000, ""dev"": 500000, ""test"": 1000000}",every split >= 5e6 / 5e5 / 1e6,pass,minimum over corpora and replicates; 
+document_sets_disjoint,"{""wikitext"": 0, ""gutenberg"": 0}",0 repeated ids,pass,replicate splits (wikitext also pilot and unused)
+share_eligible_withheld,"[0.1980558830561716, 0.20292074537814098]","[0.19, 0.21]",pass,"min, max over corpora and replicates"
+share_W_development_half,"[0.4995773117024274, 0.5058279910082425]","[0.48, 0.52]",pass,"min, max"
+withheld_train_dev_counts_zero,0,0,pass,withheld words with a non-zero reduced train or dev count
+partner_constraints,"{""missing"": 0, ""not_in_training"": 0, ""other_log2_bin"": 0, ""length_gap_over_1"": 0, ""reused"": 0, ""in_W"": 0}",all 0,pass,violations summed over 10 replicates
+match_share,"[0.9998362065435485, 1.0]",>= 0.95,pass,"min, max share of withheld types with a partner"
+gutenberg_the_below_2pct,"{""docs"": 5, ""of"": 3250, ""share"": 0.0015384615384615385}",diagnostic only,pass,documents are not filtered on this
+unit_tests,"{""passed"": 161, ""failed"": 0, ""error"": 0}","0 failed, 0 errors, >0 passed",pass,161 passed in 8.28s
+units_written_segmentation_asserted,280,280,pass,"no-<unk>, pieces-spell-word and 27-symbol assertions run inside every written unit"
+pieces_equal_V,0,0 exceptions,pass,
+frequent_words_are_pieces_V1000_token,0,0 missing,pass,20 tokenizers checked; 
+frequent_words_are_pieces_V1000_type,48,0 missing,fail,"20 tokenizers checked; gutenberg_r0_type_V1000:bpe:the$, gutenberg_r0_type_V1000:bpe:of$, gutenberg_r0_type_V1000:unigram:the$, gutenberg_r0_type_V1000:unigram:of$, gutenberg_r0_type_V1000:unigram:and$, gutenberg_r1_type_V1000:bpe:the$; type counts carry no token frequency, the plan does not restrict the rule to token weighting"
+lbfgsb_converged,"{""share"": 0.9981751824817519, ""not_converged"": 5, ""fits"": 2740}",share >= 0.95,pass,
+grid_unit_time_hours,2.348,<= about 3 h,pass,sum of per-unit wall seconds over all units (across workers)
+exponents_inside_0_5,"{""share"": 1.0, ""outside"": 0, ""fits"": 13200}",0 outside,pass,"orders >= 2: a_W, a_Wm, a_I"
+ce_H_below_uniform,1.0,share 1.0,pass,0 of 4400 models of order >= 2 are not below log2|H|
+matched_better_than_withheld_order2plus,"{""token_weighted_subword"": 1.0, ""token_weighted_char"": 0.9166666666666666, ""type_weighted_all"": 0.04681818181818182, ""all_models"": 0.5211363636363636}",share 1.0,fail,2293 of 4400 models have ce_Im < ce_Hm
+matched_better_than_withheld_order1,"{""token_weighted_subword"": 0.7730769230769231, ""token_weighted_char"": 0.4, ""type_weighted_all"": 0.5407407407407407, ""all_models"": 0.65}",share 1.0,fail,702 of 1080 models have ce_Im < ce_Hm; a context-free piece model cannot remember words
+positive_control_min_drop_bits,0.6389685333752126,> 0.1,pass,4 cells
+primary_settings_bracketed,"{""missing_primary"": 10, ""missing_type_weighted"": 10, ""missing_witten_bell"": 10}",missing_primary 0,fail,360 rows; order 0 rows are best-within-budget
+bootstrap_centred,0.022058368139179788,<= 0.25,pass,max |boot_mean - point| / 95% width over 160 rows
+method_out_schema,"""passed""",passed,pass,
+method_out_size_MB,71.13,< 100,pass,
+reference_cells,6,6,pass,
+independent_recomputation,"{""max_abs_diff"": 1.0115614457184563e-09, ""compared"": 4, ""values"": {""wikitext_G_H_order2_50k"": {""recomputed"": 0.0015325586721367402, ""contrasts_csv"": 0.0015325578168299502}, ""wikitext_I_order2_50k"": {""recomputed"": -0.1319773490297045, ""contrasts_csv"": -0.13197735004126596}, ""gutenberg_G_H_order2_50k"": {""recomputed"": 0.037461138920674986, ""contrasts_csv"": 0.03746113985277933}, ""gutenberg_I_order2_50k"": {""recomputed"": -0.0689937963574094, ""contrasts_csv"": -0.06899379542365427}}}",<= 1e-6,pass,4 of 4 values compared
+peak_memory_GB,10.27,<= 16,pass,cgroup memory.peak of the whole container

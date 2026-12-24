@@ -1,0 +1,182 @@
+{
+ "wikitext_r0": {
+  "n_withheld": 24421,
+  "morph_group": {
+   "not_listed": 12081,
+   "other_listed": 7399,
+   "base_in_training": 4941
+  },
+  "sub_flag": {
+   "derived": 2599,
+   "inflected": 2342
+  },
+  "n_with_suffix": 4317,
+  "morph_group_test_half": {
+   "not_listed": 6030,
+   "other_listed": 3654,
+   "base_in_training": 2470
+  }
+ },
+ "wikitext_r1": {
+  "n_withheld": 24841,
+  "morph_group": {
+   "not_listed": 12354,
+   "other_listed": 7520,
+   "base_in_training": 4967
+  },
+  "sub_flag": {
+   "derived": 2598,
+   "inflected": 2369
+  },
+  "n_with_suffix": 4370,
+  "morph_group_test_half": {
+   "not_listed": 6217,
+   "other_listed": 3778,
+   "base_in_training": 2436
+  }
+ },
+ "wikitext_r2": {
+  "n_withheld": 24308,
+  "morph_group": {
+   "not_listed": 11989,
+   "other_listed": 7367,
+   "base_in_training": 4952
+  },
+  "sub_flag": {
+   "derived": 2585,
+   "inflected": 2367
+  },
+  "n_with_suffix": 4337,
+  "morph_group_test_half": {
+   "not_listed": 6025,
+   "other_listed": 3610,
+   "base_in_training": 2450
+  }
+ },
+ "wikitext_r3": {
+  "n_withheld": 24022,
+  "morph_group": {
+   "not_listed": 11485,
+   "other_listed": 7448,
+   "base_in_training": 5089
+  },
+  "sub_flag": {
+   "derived": 2575,
+   "inflected": 2514
+  },
+  "n_with_suffix": 4446,
+  "morph_group_test_half": {
+   "not_listed": 5628,
+   "other_listed": 3719,
+   "base_in_training": 2524
+  }
+ },
+ "wikitext_r4": {
+  "n_withheld": 24161,
+  "morph_group": {
+   "not_listed": 11835,
+   "other_listed": 7281,
+   "base_in_training": 5045
+  },
+  "sub_flag": {
+   "derived": 2689,
+   "inflected": 2356
+  },
+  "n_with_suffix": 4393,
+  "morph_group_test_half": {
+   "not_listed": 5873,
+   "other_listed": 3622,
+   "base_in_training": 2577
+  }
+ },
+ "gutenberg_r0": {
+  "n_withheld": 16442,
+  "morph_group": {
+   "other_listed": 5957,
+   "not_listed": 5602,
+   "base_in_training": 4883
+  },
+  "sub_flag": {
+   "derived": 2549,
+   "inflected": 2334
+  },
+  "n_with_suffix": 4394,
+  "morph_group_test_half": {
+   "other_listed": 2935,
+   "not_listed": 2792,
+   "base_in_training": 2456
+  }
+ },
+ "gutenberg_r1": {
+  "n_withheld": 15779,
+  "morph_group": {
+   "other_listed": 5715,
+   "not_listed": 5407,
+   "base_in_training": 4657
+  },
+  "sub_flag": {
+   "inflected": 2365,
+   "derived": 2292
+  },
+  "n_with_suffix": 4229,
+  "morph_group_test_half": {
+   "other_listed": 2842,
+   "not_listed": 2713,
+   "base_in_training": 2297
+  }
+ },
+ "gutenberg_r2": {
+  "n_withheld": 15310,
+  "morph_group": {
+   "other_listed": 5629,
+   "not_listed": 5110,
+   "base_in_training": 4571
+  },
+  "sub_flag": {
+   "derived": 2288,
+   "inflected": 2283
+  },
+  "n_with_suffix": 4147,
+  "morph_group_test_half": {
+   "other_listed": 2800,
+   "not_listed": 2525,
+   "base_in_training": 2319
+  }
+ },
+ "gutenberg_r3": {
+  "n_withheld": 16563,
+  "morph_group": {
+   "not_listed": 5886,
+   "other_listed": 5826,
+   "base_in_training": 4851
+  },
+  "sub_flag": {
+   "inflected": 2467,
+   "derived": 2384
+  },
+  "n_with_suffix": 4393,
+  "morph_group_test_half": {
+   "other_listed": 2944,
+   "not_listed": 2926,
+   "base_in_training": 2392
+  }
+ },
+ "gutenberg_r4": {
+  "n_withheld": 15326,
+  "morph_group": {
+   "other_listed": 5579,
+   "not_listed": 5151,
+   "base_in_training": 4596
+  },
+  "sub_flag": {
+   "derived": 2355,
+   "inflected": 2241
+  },
+  "n_with_suffix": 4183,
+  "morph_group_test_half": {
+   "other_listed": 2727,
+   "not_listed": 2561,
+   "base_in_training": 2345
+  }
+ }
+}

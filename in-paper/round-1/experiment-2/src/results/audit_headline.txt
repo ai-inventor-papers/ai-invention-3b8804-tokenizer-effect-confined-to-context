@@ -1,0 +1,175 @@
+== A: primary contrasts ==
+wikitext G_H_order2_20k +0.0033 [-0.0191,+0.0258] holm=1.0000 undecided
+wikitext G_H_order2_50k -0.0057 [-0.0282,+0.0169] holm=1.0000 undecided
+wikitext G_H_order3_200k +0.0719 [+0.0351,+0.1088] holm=0.0394 unigram tokenizer better
+wikitext G_H_best_20k +0.0474 [+0.0017,+0.0930] holm=0.2693 undecided
+wikitext G_H_best_50k -0.0452 [-0.1012,+0.0107] holm=0.4406 undecided
+wikitext G_H_best_200k -0.0096 [-0.0511,+0.0320] holm=1.0000 undecided
+wikitext I_order2_20k +0.0040 [-0.0324,+0.0404] holm=1.0000 undecided
+wikitext I_order2_50k -0.1298 [-0.1836,-0.0759] holm=0.0234 BPE better
+wikitext I_order3_200k +0.0959 [+0.0558,+0.1361] holm=0.0234 unigram tokenizer better
+wikitext compare primary: {'max_abs_diff': 4.024021893478391e-08, 'at': 'G_H_best_50k.p_holm', 'mismatches': []}
+wikitext G_Hm_order2_50k -0.0062 [-0.0284,+0.0160]
+wikitext G_Im_order2_50k +0.1236 [+0.0891,+0.1581]
+wikitext G_Hm_order3_200k +0.0722 [+0.0353,+0.1090]
+wikitext G_Im_order3_200k -0.0238 [-0.0372,-0.0103]
+wikitext CE_H_bpe_order2_20k +13.0677 [+13.0240,+13.1115]
+wikitext CE_H_unigram_order2_20k +13.0644 [+13.0101,+13.1187]
+wikitext CE_H_bpe_order2_50k +13.0017 [+12.9469,+13.0566]
+wikitext CE_H_unigram_order2_50k +13.0074 [+12.9608,+13.0540]
+wikitext CE_H_bpe_order3_200k +13.0331 [+12.9865,+13.0797]
+wikitext CE_H_unigram_order3_200k +12.9612 [+12.9330,+12.9894]
+wikitext CE_H_bpe_best_20k +13.0979 [+13.0502,+13.1457]
+wikitext CE_H_unigram_best_20k +13.0505 [+12.9745,+13.1266]
+wikitext CE_H_bpe_best_50k +13.0042 [+12.9526,+13.0557]
+wikitext CE_H_unigram_best_50k +13.0494 [+12.9762,+13.1226]
+wikitext CE_H_bpe_best_200k +12.8787 [+12.8163,+12.9412]
+wikitext CE_H_unigram_best_200k +12.8883 [+12.8574,+12.9192]
+wikitext CE_H_char_best_20k +13.1509 [+13.0881,+13.2137]
+wikitext CE_H_bpe_minus_char_best_20k -0.0529 [-0.0688,-0.0371]
+wikitext CE_H_unigram_minus_char_best_20k -0.1003 [-0.1417,-0.0590]
+wikitext CE_H_char_best_50k +13.1509 [+13.0881,+13.2137]
+wikitext CE_H_bpe_minus_char_best_50k -0.1467 [-0.1679,-0.1255]
+wikitext CE_H_unigram_minus_char_best_50k -0.1014 [-0.1462,-0.0567]
+wikitext CE_H_char_best_200k +12.8628 [+12.8102,+12.9155]
+wikitext CE_H_bpe_minus_char_best_200k +0.0159 [-0.0352,+0.0670]
+wikitext CE_H_unigram_minus_char_best_200k +0.0255 [-0.0091,+0.0601]
+wikitext compare components: {'max_abs_diff': 5.103935052375164e-09, 'mismatches': []}
+gutenberg G_H_order2_20k +0.0081 [-0.0242,+0.0404] holm=1.0000 undecided
+gutenberg G_H_order2_50k +0.0054 [-0.0199,+0.0307] holm=1.0000 undecided
+gutenberg G_H_order3_200k not evaluable holm=nan not evaluable
+gutenberg G_H_best_20k +0.0139 [-0.0163,+0.0440] holm=1.0000 undecided
+gutenberg G_H_best_50k +0.0333 [+0.0077,+0.0589] holm=0.1575 undecided
+gutenberg G_H_best_200k +0.0597 [+0.0364,+0.0831] holm=0.0187 unigram tokenizer better
+gutenberg I_order2_20k -0.0052 [-0.0503,+0.0398] holm=1.0000 undecided
+gutenberg I_order2_50k -0.0849 [-0.1226,-0.0471] holm=0.0268 BPE better
+gutenberg I_order3_200k not evaluable holm=nan not evaluable
+gutenberg compare primary: {'max_abs_diff': 1.0067155753468171e-07, 'at': 'G_H_order2_50k.p_raw', 'mismatches': []}
+gutenberg G_Hm_order2_50k +0.0047 [-0.0215,+0.0309]
+gutenberg G_Im_order2_50k +0.0896 [+0.0560,+0.1231]
+gutenberg G_Hm_order3_200k not evaluable
+gutenberg G_Im_order3_200k not evaluable
+gutenberg CE_H_bpe_order2_20k +12.4738 [+12.4036,+12.5441]
+gutenberg CE_H_unigram_order2_20k +12.4658 [+12.4169,+12.5146]
+gutenberg CE_H_bpe_order2_50k +12.4577 [+12.3974,+12.5180]
+gutenberg CE_H_unigram_order2_50k +12.4523 [+12.4033,+12.5013]
+gutenberg CE_H_bpe_order3_200k not evaluable
+gutenberg CE_H_unigram_order3_200k not evaluable
+gutenberg CE_H_bpe_best_20k +12.4882 [+12.4292,+12.5473]
+gutenberg CE_H_unigram_best_20k +12.4744 [+12.4176,+12.5311]
+gutenberg CE_H_bpe_best_50k +12.3956 [+12.3505,+12.4407]
+gutenberg CE_H_unigram_best_50k +12.3623 [+12.2966,+12.4281]
+gutenberg CE_H_bpe_best_200k +12.3730 [+12.3197,+12.4263]
+gutenberg CE_H_unigram_best_200k +12.3132 [+12.2722,+12.3543]
+gutenberg CE_H_char_best_20k +12.5403 [+12.4921,+12.5885]
+gutenberg CE_H_bpe_minus_char_best_20k -0.0521 [-0.0674,-0.0368]
+gutenberg CE_H_unigram_minus_char_best_20k -0.0660 [-0.0951,-0.0369]
+gutenberg CE_H_char_best_50k +12.3520 [+12.1846,+12.5195]
+gutenberg CE_H_bpe_minus_char_best_50k +0.0436 [-0.0952,+0.1824]
+gutenberg CE_H_unigram_minus_char_best_50k +0.0103 [-0.1239,+0.1445]
+gutenberg CE_H_char_best_200k +12.2180 [+12.1755,+12.2605]
+gutenberg CE_H_bpe_minus_char_best_200k +0.1550 [+0.1333,+0.1767]
+gutenberg CE_H_unigram_minus_char_best_200k +0.0953 [+0.0762,+0.1143]
+gutenberg compare components: {'max_abs_diff': 1.2134721671941406e-08, 'mismatches': []}
+== B: paired document bootstrap (seed 918273) ==
+wikitext r0 I_order2_50k point -0.1320 CI [-0.1501,-0.1155] excl0=True
+wikitext r0 G_H_order3_200k point +0.0455 CI [+0.0372,+0.0528] excl0=True
+wikitext r1 I_order2_50k point -0.0846 CI [-0.1026,-0.0654] excl0=True
+wikitext r1 G_H_order3_200k point +0.1084 CI [+0.0986,+0.1186] excl0=True
+wikitext r2 I_order2_50k point -0.1284 CI [-0.1430,-0.1131] excl0=True
+wikitext r2 G_H_order3_200k point +0.0939 CI [+0.0866,+0.1017] excl0=True
+wikitext r3 I_order2_50k point -0.1046 CI [-0.1201,-0.0879] excl0=True
+wikitext r3 G_H_order3_200k point +0.0717 CI [+0.0629,+0.0806] excl0=True
+wikitext r4 I_order2_50k point -0.1993 CI [-0.2169,-0.1820] excl0=True
+wikitext r4 G_H_order3_200k point +0.0401 CI [+0.0324,+0.0481] excl0=True
+gutenberg r0 I_order2_50k point -0.0690 CI [-0.0906,-0.0495] excl0=True
+gutenberg r1 I_order2_50k point -0.0615 CI [-0.0823,-0.0407] excl0=True
+gutenberg r2 I_order2_50k point -0.0849 CI [-0.1016,-0.0682] excl0=True
+gutenberg r3 I_order2_50k point -0.0719 CI [-0.0904,-0.0515] excl0=True
+gutenberg r4 I_order2_50k point -0.1371 CI [-0.1542,-0.1167] excl0=True
+wikitext I_order2_50k bootstrap excludes zero in 5/5
+wikitext G_H_order3_200k bootstrap excludes zero in 5/5
+gutenberg I_order2_50k bootstrap excludes zero in 5/5
+gutenberg G_H_order3_200k bootstrap excludes zero in 0/0
+== C: placebo controls (seed 4242) ==
+wikitext I_order2_50k pair swap {'share_raw_p<0.05': 0.048, 'share_p<0.05/9': 0.004, 'share_|mean|>=observed': 0.0, 'observed_mean': -0.12975707743897721, 'max_|mean|_placebo': 0.05331759885389289}
+gutenberg I_order2_50k pair swap {'share_raw_p<0.05': 0.042, 'share_p<0.05/9': 0.008, 'share_|mean|>=observed': 0.0, 'observed_mean': -0.0848751132406104, 'max_|mean|_placebo': 0.05606778223990254}
+wikitext G_H_order2_50k tokenizer swap {'share_raw_p<0.05': 0.036, 'share_p<0.05/9': 0.004, 'share_|mean|>=observed': 0.612, 'observed_mean': -0.005661687444437647, 'max_|mean|_placebo': 0.038589319084881876}
+wikitext G_H_order3_200k tokenizer swap {'share_raw_p<0.05': 0.06, 'share_p<0.05/9': 0.006, 'share_|mean|>=observed': 0.0, 'observed_mean': 0.07192114963128518, 'max_|mean|_placebo': 0.0469945276242381}
+gutenberg G_H_best_200k tokenizer swap {'share_raw_p<0.05': 0.062, 'share_p<0.05/9': 0.008, 'share_|mean|>=observed': 0.0, 'observed_mean': 0.05974790571528103, 'max_|mean|_placebo': 0.03677228372004784}
+tokenizer against itself: max |G| = 0.0 (trivial by construction)
+== D: claims ==
+CLAIM 1: TRUE | I(2,50k)<0 in all reps; bootstrap excludes 0 in all | negative {'wikitext': 5, 'gutenberg': 5}; excl0 {'wikitext': 5, 'gutenberg': 5}; range {'wikitext': (-0.1993, -0.0846), 'gutenberg': (-0.1371, -0.0615)}
+wikitext bands 1,2-4,5-19,20-99,100+ mean [0.00304, 0.00438, 0.01023, 0.01295, -0.16036] min [0.00119, 0.00115, 0.003, 0.00465, -0.24731] max [0.00607, 0.0086, 0.01614, 0.02204, -0.0989]
+gutenberg bands 1,2-4,5-19,20-99,100+ mean [0.00248, 0.00504, 0.01833, 0.01575, -0.12648] min [0.00073, 0.00256, 0.01392, 0.00288, -0.21767] max [0.00365, 0.0081, 0.03061, 0.0402, -0.09755]
+CLAIM 2: TRUE | 100+ band -0.160/-0.127, all other bands positive (means) | 100+ {'wikitext': -0.1604, 'gutenberg': -0.1265}; others {'wikitext': [0.003, 0.0044, 0.0102, 0.013], 'gutenberg': [0.0025, 0.005, 0.0183, 0.0158]}; negative (replicate,band) cells among others out of 20: {'wikitext': 0, 'gutenberg': 0}
+witten_bell wikitext compare: {'max_abs_diff': 3.1525911103891247e-08, 'at': 'G_H_best_20k.p_holm', 'mismatches': []}
+witten_bell gutenberg compare: {'max_abs_diff': 7.233908794201938e-08, 'at': 'G_H_best_200k.p_holm', 'mismatches': []}
+y_devtest wikitext compare: {'max_abs_diff': 0.7342126200188216, 'at': 'I_order3_200k.p_holm', 'mismatches': ["G_H_order2_20k: verdict audit 'undecided' csv 'equivalent'", "G_H_order2_50k: verdict audit 'undecided' csv 'equivalent'", "G_H_best_20k: verdict audit 'undecided' csv 'equivalent'", "I_order2_20k: verdict audit 'undecided' csv 'equivalent'", "I_order2_50k: verdict audit 'undecided' csv 'BPE better'"]}
+y_devtest gutenberg compare: {'max_abs_diff': 0.8492857714793798, 'at': 'I_order2_50k.p_holm', 'mismatches': ["G_H_best_20k: verdict audit 'undecided' csv 'equivalent'"]}
+doc_count wikitext compare: {'max_abs_diff': 4.847351342540662e-08, 'at': 'I_order2_20k.p_raw', 'mismatches': []}
+doc_count gutenberg compare: {'max_abs_diff': 3.9513271832269936e-07, 'at': 'G_H_best_20k.p_holm', 'mismatches': []}
+type_weighted wikitext compare: {'max_abs_diff': 3.477345638103202e-07, 'at': 'G_H_order2_50k.p_raw', 'mismatches': []}
+type_weighted gutenberg compare: {'max_abs_diff': 2.2326720050536153e-07, 'at': 'G_H_order2_20k.p_raw', 'mismatches': []}
+y_devtest (zero-target pairs dropped) wikitext compare: {'max_abs_diff': 2.742351555840017e-07, 'at': 'I_order2_20k.p_raw', 'mismatches': []}
+y_devtest (zero-target pairs dropped) gutenberg compare: {'max_abs_diff': 1.7315138112206085e-07, 'at': 'G_H_best_200k.p_holm', 'mismatches': []}
+CLAIM 3: TRUE | variants of I(2,50k): WB -.127/-.070, devtest -.072/-.029, docs -.101/-.096, type +.012/+.054 (n.s.); re-tuned discounts NOT re-derived; devtest matches only with zero-target words/pairs dropped | {'witten_bell/wikitext': '-0.1269 holm 0.027 raw 0.003 same-sign-as-stated 5/5', 'witten_bell/gutenberg': '-0.0702 holm 0.100 raw 0.011 same-sign-as-stated 5/5', 'y_devtest/wikitext': '-0.1321 holm 0.053 raw 0.006 same-sign-as-stated 5/5', 'y_devtest/gutenberg': '-0.0869 holm 0.151 raw 0.018 same-sign-as-stated 5/5', 'doc_count/wikitext': '-0.1010 holm 0.052 raw 0.007 same-sign-as-stated 5/5', 'doc_count/gutenberg': '-0.0960 holm 0.008 raw 0.001 same-sign-as-stated 5/5', 'type_weighted/wikitext': '+0.0123 holm 0.944 raw 0.189 same-sign-as-stated 4/5', 'type_weighted/gutenberg': '+0.0537 holm 0.116 raw 0.017 same-sign-as-stated 5/5', 'y_devtest_pos/wikitext': '-0.0716 holm 0.046 raw 0.005', 'y_devtest_pos/gutenberg': '-0.0295 holm 1.000 raw 0.156'}
+CLAIM 4: PARTLY | order 2 mean |G|<0.01, CI half-width about 0.03 or less | |mean G|<.01: True; mean over reps of |G|<.01: False; max half-width 0.0323; {'wikitext/order2_20k': {'abs_mean': 0.0033, 'mean_abs': 0.0135, 'halfwidth': 0.0225}, 'wikitext/order2_50k': {'abs_mean': 0.0057, 'mean_abs': 0.0135, 'halfwidth': 0.0226}, 'gutenberg/order2_20k': {'abs_mean': 0.0081, 'mean_abs': 0.0226, 'halfwidth': 0.0323}, 'gutenberg/order2_50k': {'abs_mean': 0.0054, 'mean_abs': 0.0152, 'halfwidth': 0.0253}}
+CLAIM 5: TRUE | CE_H(2,50k) about 13.0 / 12.45; fraction of uniform-to-floor range about 0.20 | {'wikitext/bpe': 'CE mean 13.002 (12.943..13.047); fraction 0.203 (0.191..0.217)', 'wikitext/unigram': 'CE mean 13.007 (12.970..13.057); fraction 0.201 (0.185..0.210)', 'gutenberg/bpe': 'CE mean 12.458 (12.402..12.526); fraction 0.198 (0.187..0.210)', 'gutenberg/unigram': 'CE mean 12.452 (12.395..12.488); fraction 0.200 (0.190..0.205)'}
+   wikitext/20k/bpe-char -0.0529 [-0.0688,-0.0371] CI-excl-0 reps -0.072..-0.038
+   wikitext/20k/unigram-char -0.1003 [-0.1417,-0.0590] CI-excl-0 reps -0.126..-0.044
+   wikitext/50k/bpe-char -0.1467 [-0.1679,-0.1255] CI-excl-0 reps -0.173..-0.130
+   wikitext/50k/unigram-char -0.1014 [-0.1462,-0.0567] CI-excl-0 reps -0.143..-0.044
+   wikitext/200k/bpe-char +0.0159 [-0.0352,+0.0670] CI-includes-0 reps -0.032..+0.073
+   wikitext/200k/unigram-char +0.0255 [-0.0091,+0.0601] CI-includes-0 reps -0.009..+0.068
+   gutenberg/20k/bpe-char -0.0521 [-0.0674,-0.0368] CI-excl-0 reps -0.065..-0.039
+   gutenberg/20k/unigram-char -0.0660 [-0.0951,-0.0369] CI-excl-0 reps -0.094..-0.037
+   gutenberg/50k/bpe-char +0.0436 [-0.0952,+0.1824] CI-includes-0 reps -0.153..+0.122
+   gutenberg/50k/unigram-char +0.0103 [-0.1239,+0.1445] CI-includes-0 reps -0.177..+0.082
+   gutenberg/200k/bpe-char +0.1550 [+0.1333,+0.1767] CI-excl-0 reps +0.128..+0.170
+   gutenberg/200k/unigram-char +0.0953 [+0.0762,+0.1143] CI-excl-0 reps +0.083..+0.122
+CLAIM 6: TRUE | char baseline comparisons within 20k/50k/200k (means, rounded) | {'wikitext/20k/bpe-char': '-0.0529 [-0.0688,-0.0371] CI-excl-0 reps -0.072..-0.038', 'wikitext/20k/unigram-char': '-0.1003 [-0.1417,-0.0590] CI-excl-0 reps -0.126..-0.044', 'wikitext/50k/bpe-char': '-0.1467 [-0.1679,-0.1255] CI-excl-0 reps -0.173..-0.130', 'wikitext/50k/unigram-char': '-0.1014 [-0.1462,-0.0567] CI-excl-0 reps -0.143..-0.044', 'wikitext/200k/bpe-char': '+0.0159 [-0.0352,+0.0670] CI-includes-0 reps -0.032..+0.073', 'wikitext/200k/unigram-char': '+0.0255 [-0.0091,+0.0601] CI-includes-0 reps -0.009..+0.068', 'gutenberg/20k/bpe-char': '-0.0521 [-0.0674,-0.0368] CI-excl-0 reps -0.065..-0.039', 'gutenberg/20k/unigram-char': '-0.0660 [-0.0951,-0.0369] CI-excl-0 reps -0.094..-0.037', 'gutenberg/50k/bpe-char': '+0.0436 [-0.0952,+0.1824] CI-includes-0 reps -0.153..+0.122', 'gutenberg/50k/unigram-char': '+0.0103 [-0.1239,+0.1445] CI-includes-0 reps -0.177..+0.082', 'gutenberg/200k/bpe-char': '+0.1550 [+0.1333,+0.1767] CI-excl-0 reps +0.128..+0.170', 'gutenberg/200k/unigram-char': '+0.0953 [+0.0762,+0.1143] CI-excl-0 reps +0.083..+0.122'}
+  type-token wikitext/order2_20k/bpe +0.1892 [+0.1776,+0.2007] reps>0 5/5
+  type-token wikitext/order2_20k/unigram +0.1871 [+0.1740,+0.2002] reps>0 5/5
+  type-token wikitext/order2_50k/bpe +0.1509 [+0.1255,+0.1763] reps>0 5/5
+  type-token wikitext/order2_50k/unigram +0.1450 [+0.1266,+0.1634] reps>0 5/5
+  type-token wikitext/order3_200k/bpe -0.0136 [-0.0422,+0.0149] reps>0 1/5
+  type-token wikitext/order3_200k/unigram +0.0202 [-0.0084,+0.0488] reps>0 4/5
+  type-token wikitext/best_20k/bpe +0.1132 [+0.0849,+0.1414] reps>0 5/5
+  type-token wikitext/best_20k/unigram +0.0362 [+0.0013,+0.0711] reps>0 4/5
+  type-token wikitext/best_50k/bpe +0.1705 [+0.1433,+0.1978] reps>0 5/5
+  type-token wikitext/best_50k/unigram +0.0373 [-0.0058,+0.0804] reps>0 4/5
+  type-token wikitext/best_200k/bpe +0.1077 [+0.0595,+0.1559] reps>0 5/5
+  type-token wikitext/best_200k/unigram +0.0843 [+0.0411,+0.1276] reps>0 5/5
+  type-token gutenberg/order2_20k/bpe +0.1046 [+0.0802,+0.1289] reps>0 5/5
+  type-token gutenberg/order2_20k/unigram +0.1159 [+0.0756,+0.1562] reps>0 5/5
+  type-token gutenberg/order2_50k/bpe +0.0664 [+0.0483,+0.0846] reps>0 5/5
+  type-token gutenberg/order2_50k/unigram +0.0304 [+0.0095,+0.0512] reps>0 5/5
+  type-token gutenberg/order3_200k/bpe not evaluable
+  type-token gutenberg/order3_200k/unigram not evaluable
+  type-token gutenberg/best_20k/bpe +0.0975 [+0.0779,+0.1171] reps>0 5/5
+  type-token gutenberg/best_20k/unigram +0.0057 [-0.0176,+0.0291] reps>0 3/5
+  type-token gutenberg/best_50k/bpe +0.1367 [+0.1197,+0.1536] reps>0 5/5
+  type-token gutenberg/best_50k/unigram +0.1213 [+0.0849,+0.1578] reps>0 5/5
+  type-token gutenberg/best_200k/bpe +0.0392 [+0.0211,+0.0573] reps>0 5/5
+  type-token gutenberg/best_200k/unigram +0.0942 [+0.0539,+0.1345] reps>0 5/5
+CLAIM 7: PARTLY | type weighting worse for withheld words | 22 evaluable cells; mean<=0 in 1; not significantly worse (CI includes 0 or mean<=0): 4: ['wikitext/order3_200k/bpe -0.0136 [-0.0422,+0.0149] (mean<=0)', 'wikitext/order3_200k/unigram +0.0202 [-0.0084,+0.0488] (CI includes 0)', 'wikitext/best_50k/unigram +0.0373 [-0.0058,+0.0804] (CI includes 0)', 'gutenberg/best_20k/unigram +0.0057 [-0.0176,+0.0291] (CI includes 0)']; not evaluable: ['gutenberg/order3_200k/bpe', 'gutenberg/order3_200k/unigram']
+CLAIM 8a: PARTLY | equal V, order 2, no consistent gap up to V=3300 | 1/20 cells with 95% CI excluding 0: ['wikitext/V100 +0.0119 [+0.0013,+0.0226]']; means range -0.0127..+0.0203
+  equalV wikitext/n3/V1000 +0.0567 [+0.0257,+0.0876]
+  equalV wikitext/n3/V3300 +0.0848 [+0.0539,+0.1157]
+  equalV wikitext/n4/V1000 +0.0464 [+0.0081,+0.0848]
+  equalV wikitext/n4/V3300 +0.0724 [+0.0413,+0.1036]
+  equalV wikitext/n5/V1000 +0.0327 [+0.0058,+0.0596]
+  equalV wikitext/n5/V3300 +0.0729 [+0.0426,+0.1032]
+  equalV gutenberg/n3/V1000 +0.0646 [+0.0350,+0.0943]
+  equalV gutenberg/n3/V3300 +0.0745 [+0.0548,+0.0941]
+  equalV gutenberg/n4/V1000 +0.0528 [+0.0223,+0.0832]
+  equalV gutenberg/n4/V3300 +0.0625 [+0.0423,+0.0827]
+  equalV gutenberg/n5/V1000 +0.0447 [+0.0124,+0.0769]
+  equalV gutenberg/n5/V3300 +0.0706 [+0.0501,+0.0912]
+CLAIM 8b: TRUE | orders 3-5, V=1000/3300 unigram better by 0.03-0.09 | 12/12 means within [0.025,0.095); min +0.0327 max +0.0848; CI excludes 0 in 12/12; outside: []
+CLAIM 8c: FALSE | V=1000 order 3 unigram stores 2-7% fewer n-grams | {'wikitext': '0.43%..3.04% (mean 1.56%)', 'gutenberg': '5.61%..8.28% (mean 6.63%)'}
+CLAIM 9: PARTLY | 20-24% of H types segmented identically | min 0.1971 max 0.2672; V chosen [1000, 1500, 2200, 3300]; {'wikitext_r0': 0.2379, 'wikitext_r1': 0.2354, 'wikitext_r2': 0.2672, 'wikitext_r3': 0.2222, 'wikitext_r4': 0.2427, 'gutenberg_r0': 0.1971, 'gutenberg_r1': 0.2038, 'gutenberg_r2': 0.2068, 'gutenberg_r3': 0.2112, 'gutenberg_r4': 0.2062}
+CLAIM 10: TRUE | CE_Im<CE_Hm: 100% / ~92% / ~5% / 65% | {'n>=2 token sub': '1.0000 (2080/2080)', 'n>=2 token char': '0.9167 (110/120)', 'n>=2 type all': '0.0468 (103/2200)', 'n>=2 type sub': '0.0389 (81/2080)', 'n>=2 type char': '0.1833 (22/120)', 'n=1 all': '0.6500 (702/1080)'}
+CLAIM 11: TRUE | Gutenberg order-3 max stored <~170k; 200k unreachable in 5/5 both tokenizers | max stored {'bpe': 158298, 'unigram': 164129}; reps reaching 200k token-weighted {'bpe': 0, 'unigram': 0}, type-weighted {'bpe': 0, 'unigram': 0}
+README extra: type-token CE at (2,50k) {'wikitext/bpe': 0.1509, 'wikitext/unigram': 0.145, 'gutenberg/bpe': 0.0664, 'gutenberg/unigram': 0.0304}
