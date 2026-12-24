@@ -1,0 +1,146 @@
+[
+ {
+  "name": "unit_test tests/test_ngram.py",
+  "value": "PASS 1 reference: max |sum-1|=3.3e-16, max word log2 error=7.1e-15, S matches (n=1,2,3,5,7)",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_ngram.py",
+  "value": "PASS 2 gradient: max relative error=8.3e-08; tuned ce_dev <= start",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_ngram.py",
+  "value": "PASS 3 marginal (all segmentations): max relative error=3.1e-16, orders 1-3",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_ngram.py",
+  "value": "PASS 3 marginal (single-symbol vocabulary): max relative error=0.0e+00, orders 1-3",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_ngram.py",
+  "value": "PASS 4 sampler frequencies",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_ngram.py",
+  "value": "PASS 5 canonical mass: max |z|=1.51",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test_file tests/test_ngram.py exit_code",
+  "value": 0,
+  "limit": 0,
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_tok.py",
+  "value": "PASS bpe: native/longest/viterbi concatenate to w$ on 13925 words (V=300)",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_tok.py",
+  "value": "PASS bpe: Viterbi score equals brute force on 300 words",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_tok.py",
+  "value": "PASS bpe: longest match equals naive reference",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_tok.py",
+  "value": "PASS bpe: EM log-likelihood non-decreasing (23 iterations, min relative gain 9.78e-06)",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_tok.py",
+  "value": "PASS bpe: pair matrix and pair test ran: A1 true 300/300, A true 43828, {'V': 300, 'a_n': 20000, 'a_attempts': 20000, 'a_failures': 0, 'b_n': 20000, 'b_disagreements': 0, 'b_noncanonical_share': 0.52255}",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_tok.py",
+  "value": "PASS unigram: native/longest/viterbi concatenate to w$ on 13925 words (V=300)",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_tok.py",
+  "value": "PASS unigram: Viterbi score equals brute force on 300 words",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_tok.py",
+  "value": "PASS unigram: longest match equals naive reference",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_tok.py",
+  "value": "PASS unigram: EM log-likelihood non-decreasing (19 iterations, min relative gain 9.36e-06)",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test_file tests/test_tok.py exit_code",
+  "value": 0,
+  "limit": 0,
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_analyze.py",
+  "value": "ok test_match_size_log_interpolation",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_analyze.py",
+  "value": "ok test_match_size_no_extrapolation_and_exact_node",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_analyze.py",
+  "value": "ok test_match_size_multiple_crossings_takes_lowest_dev",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_analyze.py",
+  "value": "ok test_holm",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_analyze.py",
+  "value": "ok test_single_replicate_is_undecided",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test tests/test_analyze.py",
+  "value": "ok test_pchip_matched_size",
+  "limit": "plan testing_plan tolerance",
+  "pass": true
+ },
+ {
+  "name": "unit_test_file tests/test_analyze.py exit_code",
+  "value": 0,
+  "limit": 0,
+  "pass": true
+ }
+]

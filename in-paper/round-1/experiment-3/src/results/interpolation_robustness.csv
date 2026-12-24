@@ -1,0 +1,81 @@
+corpus,n,budget,quantity,k,mean_linear,mean_pchip,diff
+gutenberg,2,20000,G,5,-0.022891090136542048,-0.030323341453059528,-0.00743225131651748
+gutenberg,2,20000,vocab_viterbi,5,0.08049156810166949,0.07697649787019323,-0.003515070231476264
+gutenberg,2,20000,seg_viterbi,5,-0.10338265823821154,-0.10729983932325275,-0.003917181085041216
+gutenberg,2,20000,vocab_longest,5,0.08501963445091257,0.07983163639361095,-0.005187998057301621
+gutenberg,2,20000,G_all,5,-0.0037911312577168844,-0.010968588714161953,-0.007177457456445069
+gutenberg,2,50000,G,5,0.17532485642136528,0.18203645314538655,0.006711596724021274
+gutenberg,2,50000,vocab_viterbi,5,0.2650796188104163,0.2735776717063462,0.00849805289592992
+gutenberg,2,50000,seg_viterbi,5,-0.08975476238905103,-0.09154121856095969,-0.0017864561719086597
+gutenberg,2,50000,vocab_longest,5,0.268951261963117,0.27863730130953535,0.009686039346418318
+gutenberg,2,50000,G_all,5,0.1856307340111723,0.1923349279452921,0.0067041939341198065
+gutenberg,2,150000,G,0,not available,not available,not available
+gutenberg,2,150000,vocab_viterbi,0,not available,not available,not available
+gutenberg,2,150000,seg_viterbi,0,not available,not available,not available
+gutenberg,2,150000,vocab_longest,0,not available,not available,not available
+gutenberg,2,150000,G_all,0,not available,not available,not available
+gutenberg,2,200000,G,0,not available,not available,not available
+gutenberg,2,200000,vocab_viterbi,0,not available,not available,not available
+gutenberg,2,200000,seg_viterbi,0,not available,not available,not available
+gutenberg,2,200000,vocab_longest,0,not available,not available,not available
+gutenberg,2,200000,G_all,0,not available,not available,not available
+gutenberg,3,20000,G,0,not available,not available,not available
+gutenberg,3,20000,vocab_viterbi,0,not available,not available,not available
+gutenberg,3,20000,seg_viterbi,0,not available,not available,not available
+gutenberg,3,20000,vocab_longest,0,not available,not available,not available
+gutenberg,3,20000,G_all,0,not available,not available,not available
+gutenberg,3,50000,G,0,not available,not available,not available
+gutenberg,3,50000,vocab_viterbi,0,not available,not available,not available
+gutenberg,3,50000,seg_viterbi,0,not available,not available,not available
+gutenberg,3,50000,vocab_longest,0,not available,not available,not available
+gutenberg,3,50000,G_all,0,not available,not available,not available
+gutenberg,3,150000,G,5,-0.012579527370411726,-0.012204101681779633,0.00037542568863209273
+gutenberg,3,150000,vocab_viterbi,5,-0.008565285062728023,-0.008489847716089117,7.54373466389062e-05
+gutenberg,3,150000,seg_viterbi,5,-0.004014242307683702,-0.003714253965690517,0.0002999883419931848
+gutenberg,3,150000,vocab_longest,5,-0.0066235411842541225,-0.007130631259478904,-0.0005070900752247812
+gutenberg,3,150000,G_all,5,-0.01044790341111188,-0.010038921677607249,0.00040898173350463127
+gutenberg,3,200000,G,0,not available,not available,not available
+gutenberg,3,200000,vocab_viterbi,0,not available,not available,not available
+gutenberg,3,200000,seg_viterbi,0,not available,not available,not available
+gutenberg,3,200000,vocab_longest,0,not available,not available,not available
+gutenberg,3,200000,G_all,0,not available,not available,not available
+wikitext,2,20000,G,5,-0.06471725980989618,-0.07492404365652092,-0.01020678384662474
+wikitext,2,20000,vocab_viterbi,5,0.03628028467221149,0.022194058113165126,-0.014086226559046365
+wikitext,2,20000,seg_viterbi,5,-0.10099754448210767,-0.09711810176968605,0.0038794427124216185
+wikitext,2,20000,vocab_longest,5,0.09869390306932466,0.08247992257347966,-0.016213980495844993
+wikitext,2,20000,G_all,5,-0.030549311268501002,-0.04021445573260607,-0.009665144464105067
+wikitext,2,50000,G,5,0.162827194948245,0.16691604504289687,0.004088850094651875
+wikitext,2,50000,vocab_viterbi,5,0.3568736048371942,0.3649593552706474,0.008085750433453165
+wikitext,2,50000,seg_viterbi,5,-0.19404640988894925,-0.1980433102277505,-0.0039969003388012625
+wikitext,2,50000,vocab_longest,5,0.4018169942318444,0.40646056143753173,0.004643567205687316
+wikitext,2,50000,G_all,5,0.19038355579977023,0.1946252411074461,0.00424168530767588
+wikitext,2,150000,G,0,not available,not available,not available
+wikitext,2,150000,vocab_viterbi,0,not available,not available,not available
+wikitext,2,150000,seg_viterbi,0,not available,not available,not available
+wikitext,2,150000,vocab_longest,0,not available,not available,not available
+wikitext,2,150000,G_all,0,not available,not available,not available
+wikitext,2,200000,G,0,not available,not available,not available
+wikitext,2,200000,vocab_viterbi,0,not available,not available,not available
+wikitext,2,200000,seg_viterbi,0,not available,not available,not available
+wikitext,2,200000,vocab_longest,0,not available,not available,not available
+wikitext,2,200000,G_all,0,not available,not available,not available
+wikitext,3,20000,G,0,not available,not available,not available
+wikitext,3,20000,vocab_viterbi,0,not available,not available,not available
+wikitext,3,20000,seg_viterbi,0,not available,not available,not available
+wikitext,3,20000,vocab_longest,0,not available,not available,not available
+wikitext,3,20000,G_all,0,not available,not available,not available
+wikitext,3,50000,G,0,not available,not available,not available
+wikitext,3,50000,vocab_viterbi,0,not available,not available,not available
+wikitext,3,50000,seg_viterbi,0,not available,not available,not available
+wikitext,3,50000,vocab_longest,0,not available,not available,not available
+wikitext,3,50000,G_all,0,not available,not available,not available
+wikitext,3,150000,G,5,-0.05976626427545675,-0.06306279411347795,-0.0032965298380212074
+wikitext,3,150000,vocab_viterbi,5,-0.033838112303246605,-0.034448601829473804,-0.0006104895262271995
+wikitext,3,150000,seg_viterbi,5,-0.025928151972210146,-0.028614192284004147,-0.002686040311794001
+wikitext,3,150000,vocab_longest,5,-0.008296585245478383,-0.007688038449736467,0.0006085467957419157
+wikitext,3,150000,G_all,5,-0.05800858270905636,-0.06132298511810852,-0.003314402409052161
+wikitext,3,200000,G,5,-0.034057761804355734,-0.03186853712008819,0.002189224684267542
+wikitext,3,200000,vocab_viterbi,5,-0.013657985933651418,-0.01422875538074635,-0.0005707694470949327
+wikitext,3,200000,seg_viterbi,5,-0.020399775870704316,-0.01763978173934184,0.0027599941313624747
+wikitext,3,200000,vocab_longest,5,0.00015973990921054338,-0.0023864158049995863,-0.00254615571421013
+wikitext,3,200000,G_all,5,-0.031599633193440016,-0.029386418952527648,0.002213214240912368

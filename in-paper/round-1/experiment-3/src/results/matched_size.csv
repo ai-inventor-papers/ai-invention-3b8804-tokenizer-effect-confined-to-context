@@ -1,0 +1,961 @@
+corpus,rep,smoothing,condition,n,budget,status,V_lo,V_hi,w,n_crossings,other_crossings,CE,CE_dev,neglog2C,CE_canonical,CE_all,exploratory
+gutenberg,0,kn,bpe_longest,2,20000,reached,250.0,400.0,0.7359593131364058,1,[],12.997671045020379,12.852910332495602,0.0008074547490335139,12.996863590271346,,false
+gutenberg,0,kn,bpe_longest,2,50000,reached,1200.0,2000.0,0.19670329739273365,1,[],11.575589452728101,11.419448948303982,0.0013757109402097818,11.57421374178789,,false
+gutenberg,0,kn,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,0,kn,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,bpe_longest,3,150000,reached,700.0,1200.0,0.7656591165676825,1,[],10.643191585965114,10.497336954129144,0.0008040851084662444,10.64238750085665,,true
+gutenberg,0,kn,bpe_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,bpe_native,2,20000,reached,250.0,400.0,0.9154331325640259,1,[],12.915416391598525,12.767287502501409,0.0003525652682301975,12.915063826330293,12.913125324429377,false
+gutenberg,0,kn,bpe_native,2,50000,reached,1200.0,2000.0,0.5469202015253256,1,[],11.52184267566211,11.368591510555149,0.0012091605364593654,11.520633515125652,11.51434144927904,false
+gutenberg,0,kn,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,0,kn,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,bpe_native,3,150000,reached,1200.0,2000.0,0.10804100681239057,1,[],10.646419403422408,10.501203752520508,0.0010800715248272278,10.645339331897581,10.636578752315694,true
+gutenberg,0,kn,bpe_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,bpe_viterbi,2,20000,reached,250.0,400.0,0.7561881850256224,1,[],13.013269725753343,12.867207947327499,0.010180635908028757,13.003089089845314,,false
+gutenberg,0,kn,bpe_viterbi,2,50000,reached,1200.0,2000.0,0.2577937113333428,1,[],11.605259051223975,11.44749803988483,0.009713618105074132,11.5955454331189,,false
+gutenberg,0,kn,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,0,kn,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,bpe_viterbi,3,150000,reached,700.0,1200.0,0.8259523865388535,1,[],10.651310640168878,10.507297586583338,0.0010641996983851423,10.650246440470493,,true
+gutenberg,0,kn,bpe_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,unigram_longest,2,20000,reached,400.0,700.0,0.13889896225532897,1,[],12.95405827692504,12.80767249144763,0.005965493016044053,12.948092783908995,,false
+gutenberg,0,kn,unigram_longest,2,50000,reached,2000.0,3500.0,0.39939732192953353,1,[],11.321672700874345,11.168806829113699,0.005597676766663143,11.31607502410768,,false
+gutenberg,0,kn,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,0,kn,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,unigram_longest,3,150000,reached,2000.0,3500.0,0.1277107871290619,1,[],10.643068825172948,10.502052491353062,0.0018782556847555922,10.641190569488192,,true
+gutenberg,0,kn,unigram_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,unigram_native,2,20000,reached,400.0,700.0,0.07138256998061776,1,[],12.98573900782213,12.83436790450158,0.023148423275465325,12.962590584546664,12.961164042632848,false
+gutenberg,0,kn,unigram_native,2,50000,reached,2000.0,3500.0,0.2579788684181706,1,[],11.36502182753711,11.200265004679785,0.01484596532525203,11.35017586221186,11.344509781242165,false
+gutenberg,0,kn,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,0,kn,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,unigram_native,3,150000,reached,1200.0,2000.0,0.9201719239047647,1,[],10.657218413079482,10.514063626408358,0.002135009780759807,10.655083403298724,10.645862945325906,true
+gutenberg,0,kn,unigram_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,unigram_viterbi,2,20000,reached,400.0,700.0,0.0888151099632395,1,[],12.980161842477823,12.829353259162753,0.022159165102839853,12.958002677374983,,false
+gutenberg,0,kn,unigram_viterbi,2,50000,reached,2000.0,3500.0,0.2729038617112073,1,[],11.361624576594282,11.197165794670205,0.014940308566798786,11.346684268027484,,false
+gutenberg,0,kn,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,0,kn,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,0,kn,unigram_viterbi,3,150000,reached,1200.0,2000.0,0.9410679900219692,1,[],10.656993514411939,10.51385961226668,0.0019685376466266275,10.655024976765311,,true
+gutenberg,0,kn,unigram_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,bpe_longest,2,20000,reached,250.0,400.0,0.7359593131364058,1,[],12.996093512458454,12.853522280197184,,,,false
+gutenberg,0,wb,bpe_longest,2,50000,reached,1200.0,2000.0,0.19670329739273365,1,[],11.578512512545952,11.424521004500871,,,,false
+gutenberg,0,wb,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,0,wb,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,bpe_longest,3,150000,reached,700.0,1200.0,0.7656591165676825,1,[],10.698071067440058,10.5381390218453,,,,true
+gutenberg,0,wb,bpe_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,bpe_native,2,20000,reached,250.0,400.0,0.9154331325640259,1,[],12.913907152837695,12.767804909605815,,,,false
+gutenberg,0,wb,bpe_native,2,50000,reached,1200.0,2000.0,0.5469202015253256,1,[],11.524461964055085,11.3737962164478,,,,false
+gutenberg,0,wb,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,0,wb,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,bpe_native,3,150000,reached,1200.0,2000.0,0.10804100681239057,1,[],10.695651356020711,10.538737912186885,,,,true
+gutenberg,0,wb,bpe_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,bpe_viterbi,2,20000,reached,250.0,400.0,0.7561881850256224,1,[],13.011452449398217,12.867763135698294,,,,false
+gutenberg,0,wb,bpe_viterbi,2,50000,reached,1200.0,2000.0,0.2577937113333428,1,[],11.607836312473188,11.451684190229585,,,,false
+gutenberg,0,wb,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,0,wb,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,bpe_viterbi,3,150000,reached,700.0,1200.0,0.8259523865388535,1,[],10.705029866403631,10.5443587753426,,,,true
+gutenberg,0,wb,bpe_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,unigram_longest,2,20000,reached,400.0,700.0,0.13889896225532897,1,[],12.952715463502823,12.808410005478274,,,,false
+gutenberg,0,wb,unigram_longest,2,50000,reached,2000.0,3500.0,0.39939732192953353,1,[],11.32626998287471,11.175899287955298,,,,false
+gutenberg,0,wb,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,0,wb,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,unigram_longest,3,150000,reached,2000.0,3500.0,0.1277107871290619,1,[],10.687841260113103,10.537394654304364,,,,true
+gutenberg,0,wb,unigram_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,unigram_native,2,20000,reached,400.0,700.0,0.07138256998061776,1,[],12.984508351524546,12.835357254302295,,,,false
+gutenberg,0,wb,unigram_native,2,50000,reached,2000.0,3500.0,0.2579788684181706,1,[],11.369047015495083,11.206450295598358,,,,false
+gutenberg,0,wb,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,0,wb,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,unigram_native,3,150000,reached,1200.0,2000.0,0.9201719239047647,1,[],10.701960601296058,10.544748565992005,,,,true
+gutenberg,0,wb,unigram_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,unigram_viterbi,2,20000,reached,400.0,700.0,0.0888151099632395,1,[],12.97872706532518,12.830516174324126,,,,false
+gutenberg,0,wb,unigram_viterbi,2,50000,reached,2000.0,3500.0,0.2729038617112073,1,[],11.365533779016328,11.203380934233218,,,,false
+gutenberg,0,wb,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,0,wb,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,0,wb,unigram_viterbi,3,150000,reached,1200.0,2000.0,0.9410679900219692,1,[],10.70169040156534,10.544639960621508,,,,true
+gutenberg,0,wb,unigram_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,bpe_longest,2,20000,reached,250.0,400.0,0.779700449979538,1,[],12.818214822903709,12.829790231625617,0.0007788206144890579,12.81743600228922,,false
+gutenberg,1,kn,bpe_longest,2,50000,reached,1200.0,2000.0,0.23704470837813368,1,[],11.37879044485434,11.386165513059348,0.0015217245657315648,11.377268720288608,,false
+gutenberg,1,kn,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,1,kn,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,bpe_longest,3,150000,reached,700.0,1200.0,0.902844754140363,1,[],10.465271649076413,10.490263278647586,0.0010934817353431812,10.464178167341071,,true
+gutenberg,1,kn,bpe_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,bpe_native,2,20000,reached,250.0,400.0,0.9463622652101056,1,[],12.741992486368241,12.752021829875272,0.00046042093892223777,12.74153206542932,12.739460006886352,false
+gutenberg,1,kn,bpe_native,2,50000,reached,1200.0,2000.0,0.6049311250272765,1,[],11.32133034963751,11.330854147434401,0.0013730160892071411,11.319957333548302,11.313538170465296,false
+gutenberg,1,kn,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,1,kn,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,bpe_native,3,150000,reached,1200.0,2000.0,0.3386654707987739,1,[],10.470437859051675,10.495833870353517,0.0013570022630962613,10.469080856788578,10.462968473047116,true
+gutenberg,1,kn,bpe_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,bpe_viterbi,2,20000,reached,250.0,400.0,0.7964794757818728,1,[],12.838421389589678,12.845039403696456,0.01070430738693772,12.827717082202739,,false
+gutenberg,1,kn,bpe_viterbi,2,50000,reached,1200.0,2000.0,0.3098123316658725,1,[],11.408000903153301,11.414910709246202,0.008636001822608026,11.399364901330694,,false
+gutenberg,1,kn,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,1,kn,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,bpe_viterbi,3,150000,reached,700.0,1200.0,0.9748295183933101,1,[],10.472247179714701,10.496281950362576,0.001603275474087411,10.470643904240612,,true
+gutenberg,1,kn,bpe_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,unigram_longest,2,20000,reached,400.0,700.0,0.24740452519317413,1,[],12.721128928301578,12.731937392170956,0.007023885038288952,12.714105043263288,,false
+gutenberg,1,kn,unigram_longest,2,50000,reached,2000.0,3500.0,0.531664347873897,1,[],11.10488510950844,11.112291181679161,0.005242680281295041,11.099642429227144,,false
+gutenberg,1,kn,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,1,kn,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,unigram_longest,3,150000,reached,2000.0,3500.0,0.4218771278092656,1,[],10.475080362077286,10.498363225766347,0.002124360913092275,10.472956001164192,,true
+gutenberg,1,kn,unigram_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,unigram_native,2,20000,reached,400.0,700.0,0.2060824259215364,1,[],12.733190937221638,12.745840033503603,0.021645635061486562,12.711545302160152,12.71310977385754,false
+gutenberg,1,kn,unigram_native,2,50000,reached,2000.0,3500.0,0.4162346074864252,1,[],11.1369684129622,11.14130345116451,0.013435893281251353,11.123532519680948,11.121757300911707,false
+gutenberg,1,kn,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,1,kn,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,unigram_native,3,150000,reached,2000.0,3500.0,0.32409046630712485,1,[],10.483143806191038,10.503954946623578,0.0028937664206497406,10.480250039770386,10.474131385015232,true
+gutenberg,1,kn,unigram_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,unigram_viterbi,2,20000,reached,400.0,700.0,0.22940735143648613,1,[],12.726661625765846,12.737354369759709,0.02060333578019586,12.70605828998565,,false
+gutenberg,1,kn,unigram_viterbi,2,50000,reached,2000.0,3500.0,0.4273909775155389,1,[],11.136134582851145,11.140547118461253,0.013479101858941557,11.122655480992204,,false
+gutenberg,1,kn,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,1,kn,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,1,kn,unigram_viterbi,3,150000,reached,2000.0,3500.0,0.34218142570711213,1,[],10.483573466242722,10.50452987761345,0.002865467099891111,10.480707999142831,,true
+gutenberg,1,kn,unigram_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,bpe_longest,2,20000,reached,250.0,400.0,0.779700449979538,1,[],12.818448233748363,12.830668232313322,,,,false
+gutenberg,1,wb,bpe_longest,2,50000,reached,1200.0,2000.0,0.23704470837813368,1,[],11.384076201354288,11.391327288295347,,,,false
+gutenberg,1,wb,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,1,wb,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,bpe_longest,3,150000,reached,700.0,1200.0,0.902844754140363,1,[],10.5118381703732,10.538900351912542,,,,true
+gutenberg,1,wb,bpe_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,bpe_native,2,20000,reached,250.0,400.0,0.9463622652101056,1,[],12.742149605459979,12.752252896142325,,,,false
+gutenberg,1,wb,bpe_native,2,50000,reached,1200.0,2000.0,0.6049311250272765,1,[],11.325809120592973,11.335688665976193,,,,false
+gutenberg,1,wb,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,1,wb,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,bpe_native,3,150000,reached,1200.0,2000.0,0.3386654707987739,1,[],10.51008268681803,10.53966840538265,,,,true
+gutenberg,1,wb,bpe_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,bpe_viterbi,2,20000,reached,250.0,400.0,0.7964794757818728,1,[],12.8387197631568,12.845836612082456,,,,false
+gutenberg,1,wb,bpe_viterbi,2,50000,reached,1200.0,2000.0,0.3098123316658725,1,[],11.412812981231038,11.419945485138717,,,,false
+gutenberg,1,wb,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,1,wb,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,bpe_viterbi,3,150000,reached,700.0,1200.0,0.9748295183933101,1,[],10.516008691663346,10.542066796703683,,,,true
+gutenberg,1,wb,bpe_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,unigram_longest,2,20000,reached,400.0,700.0,0.24740452519317413,1,[],12.721814457082347,12.73246027491317,,,,false
+gutenberg,1,wb,unigram_longest,2,50000,reached,2000.0,3500.0,0.531664347873897,1,[],11.111471686174921,11.118355180672712,,,,false
+gutenberg,1,wb,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,1,wb,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,unigram_longest,3,150000,reached,2000.0,3500.0,0.4218771278092656,1,[],10.51319052507819,10.539432207127081,,,,true
+gutenberg,1,wb,unigram_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,unigram_native,2,20000,reached,400.0,700.0,0.2060824259215364,1,[],12.73349101257235,12.746011437141192,,,,false
+gutenberg,1,wb,unigram_native,2,50000,reached,2000.0,3500.0,0.4162346074864252,1,[],11.142973483734675,11.147818469287012,,,,false
+gutenberg,1,wb,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,1,wb,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,unigram_native,3,150000,reached,2000.0,3500.0,0.32409046630712485,1,[],10.518753274216568,10.544465070469002,,,,true
+gutenberg,1,wb,unigram_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,unigram_viterbi,2,20000,reached,400.0,700.0,0.22940735143648613,1,[],12.727020424950778,12.737866191459705,,,,false
+gutenberg,1,wb,unigram_viterbi,2,50000,reached,2000.0,3500.0,0.4273909775155389,1,[],11.142216350329875,11.1473880945757,,,,false
+gutenberg,1,wb,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,1,wb,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,1,wb,unigram_viterbi,3,150000,reached,2000.0,3500.0,0.34218142570711213,1,[],10.518996929699496,10.545740598324173,,,,true
+gutenberg,1,wb,unigram_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,bpe_longest,2,20000,reached,250.0,400.0,0.7761841102867335,1,[],12.781700208534048,12.742540613786133,0.0008661886449899413,12.78083401988906,,false
+gutenberg,2,kn,bpe_longest,2,50000,reached,1200.0,2000.0,0.26538182566854845,1,[],11.348531985587899,11.32748781543257,0.0016105632593146307,11.346921422328585,,false
+gutenberg,2,kn,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,2,kn,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,bpe_longest,3,150000,reached,700.0,1200.0,0.9439006723113004,1,[],10.434463946657038,10.431210942157136,0.000878553060039762,10.433585393597,,true
+gutenberg,2,kn,bpe_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,bpe_native,2,20000,reached,250.0,400.0,0.9596039601271699,1,[],12.699700390080736,12.660113798677985,0.00032941581798319523,12.699370974262754,12.698061797054002,false
+gutenberg,2,kn,bpe_native,2,50000,reached,1200.0,2000.0,0.6170838699616183,1,[],11.295635130347907,11.279382746309324,0.0012897994748260265,11.294345330873082,11.289289134257405,false
+gutenberg,2,kn,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,2,kn,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,bpe_native,3,150000,reached,1200.0,2000.0,0.38526368058571137,1,[],10.439395648985027,10.437206523091783,0.0012169999364632753,10.438178649048563,10.433226843138561,true
+gutenberg,2,kn,bpe_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,bpe_viterbi,2,20000,reached,250.0,400.0,0.7914901914426233,1,[],12.801600229878085,12.75949806309131,0.010411049562332773,12.791189180315753,,false
+gutenberg,2,kn,bpe_viterbi,2,50000,reached,1200.0,2000.0,0.313613916931903,1,[],11.382864997362798,11.366461402766461,0.009014490527454021,11.373850506835344,,false
+gutenberg,2,kn,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,2,kn,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,bpe_viterbi,3,150000,reached,1200.0,2000.0,0.015000077304956165,1,[],10.439022397152673,10.437803951796512,0.0012175718220768434,10.437804825330595,,true
+gutenberg,2,kn,bpe_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,unigram_longest,2,20000,reached,400.0,700.0,0.15037517605396647,1,[],12.732470596553354,12.697341173402172,0.006477592298290899,12.725993004255063,,false
+gutenberg,2,kn,unigram_longest,2,50000,reached,2000.0,3500.0,0.4610313258109727,1,[],11.074395413467322,11.073977328286178,0.0056298222717993535,11.068765591195522,,false
+gutenberg,2,kn,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,2,kn,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,unigram_longest,3,150000,reached,2000.0,3500.0,0.33703889188223285,1,[],10.442693262163068,10.437778185903225,0.0018343558874383283,10.44085890627563,,true
+gutenberg,2,kn,unigram_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,unigram_native,2,20000,reached,400.0,700.0,0.07961398326040756,1,[],12.776880721021373,12.73715598714403,0.025534244893743046,12.75134647612763,12.75607299805777,false
+gutenberg,2,kn,unigram_native,2,50000,reached,2000.0,3500.0,0.334740213912978,1,[],11.119508874900351,11.119430769436143,0.015558455219080284,11.10395041968127,11.102207769698621,false
+gutenberg,2,kn,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,2,kn,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,unigram_native,3,150000,reached,2000.0,3500.0,0.1842797187279463,1,[],10.448446524163796,10.448818453816568,0.0022884706742285444,10.446158053489567,10.439511545105407,true
+gutenberg,2,kn,unigram_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,unigram_viterbi,2,20000,reached,400.0,700.0,0.10579456274688645,1,[],12.768044828961589,12.726047289512902,0.02359508344338043,12.744449745518207,,false
+gutenberg,2,kn,unigram_viterbi,2,50000,reached,2000.0,3500.0,0.3405034207076433,1,[],11.118666731584614,11.12019814062655,0.014748553322633383,11.103918178261981,,false
+gutenberg,2,kn,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,2,kn,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,2,kn,unigram_viterbi,3,150000,reached,2000.0,3500.0,0.19064398194674892,1,[],10.448964610644296,10.449476002375155,0.0021636420078248154,10.446800968636472,,true
+gutenberg,2,kn,unigram_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,bpe_longest,2,20000,reached,250.0,400.0,0.7761841102867335,1,[],12.782559496374647,12.742748654462511,,,,false
+gutenberg,2,wb,bpe_longest,2,50000,reached,1200.0,2000.0,0.26538182566854845,1,[],11.35390813373116,11.332059079475501,,,,false
+gutenberg,2,wb,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,2,wb,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,bpe_longest,3,150000,reached,700.0,1200.0,0.9439006723113004,1,[],10.480829042930146,10.47223654712181,,,,true
+gutenberg,2,wb,bpe_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,bpe_native,2,20000,reached,250.0,400.0,0.9596039601271699,1,[],12.700619428337937,12.660378248957468,,,,false
+gutenberg,2,wb,bpe_native,2,50000,reached,1200.0,2000.0,0.6170838699616183,1,[],11.301447278171903,11.284570717610027,,,,false
+gutenberg,2,wb,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,2,wb,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,bpe_native,3,150000,reached,1200.0,2000.0,0.38526368058571137,1,[],10.483097032414216,10.47813836525145,,,,true
+gutenberg,2,wb,bpe_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,bpe_viterbi,2,20000,reached,250.0,400.0,0.7914901914426233,1,[],12.80224413794154,12.759873749048856,,,,false
+gutenberg,2,wb,bpe_viterbi,2,50000,reached,1200.0,2000.0,0.313613916931903,1,[],11.387827429241039,11.3712984726632,,,,false
+gutenberg,2,wb,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,2,wb,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,bpe_viterbi,3,150000,reached,1200.0,2000.0,0.015000077304956165,1,[],10.480640375322043,10.478343400127446,,,,true
+gutenberg,2,wb,bpe_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,unigram_longest,2,20000,reached,400.0,700.0,0.15037517605396647,1,[],12.733299857716531,12.697829475265403,,,,false
+gutenberg,2,wb,unigram_longest,2,50000,reached,2000.0,3500.0,0.4610313258109727,1,[],11.081469425381094,11.080773833133701,,,,false
+gutenberg,2,wb,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,2,wb,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,unigram_longest,3,150000,reached,2000.0,3500.0,0.33703889188223285,1,[],10.479655883720211,10.472944262662466,,,,true
+gutenberg,2,wb,unigram_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,unigram_native,2,20000,reached,400.0,700.0,0.07961398326040756,1,[],12.77794434232766,12.737681896025062,,,,false
+gutenberg,2,wb,unigram_native,2,50000,reached,2000.0,3500.0,0.334740213912978,1,[],11.126868218823994,11.125093581987228,,,,false
+gutenberg,2,wb,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,2,wb,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,unigram_native,3,150000,reached,2000.0,3500.0,0.1842797187279463,1,[],10.484987834137776,10.48338407925671,,,,true
+gutenberg,2,wb,unigram_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,unigram_viterbi,2,20000,reached,400.0,700.0,0.10579456274688645,1,[],12.769223907316006,12.726731053759705,,,,false
+gutenberg,2,wb,unigram_viterbi,2,50000,reached,2000.0,3500.0,0.3405034207076433,1,[],11.126032065523097,11.125905564688775,,,,false
+gutenberg,2,wb,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,2,wb,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,2,wb,unigram_viterbi,3,150000,reached,2000.0,3500.0,0.19064398194674892,1,[],10.485354766597304,10.484465974335848,,,,true
+gutenberg,2,wb,unigram_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,bpe_longest,2,20000,reached,250.0,400.0,0.7190866993171088,1,[],12.952016500115446,12.933834565558726,0.0006788888337562688,12.95133761128169,,false
+gutenberg,3,kn,bpe_longest,2,50000,reached,1200.0,2000.0,0.10434748219828244,1,[],11.532317951081188,11.469329600378394,0.0016167239803208879,11.530701227100867,,false
+gutenberg,3,kn,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,3,kn,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,bpe_longest,3,150000,reached,700.0,1200.0,0.6526007695771847,1,[],10.609134219702186,10.535687225087283,0.0008359430951219768,10.608298276607064,,true
+gutenberg,3,kn,bpe_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,bpe_native,2,20000,reached,250.0,400.0,0.890348556044033,1,[],12.86883536918265,12.849998498534717,0.00033903678604336345,12.868496332396607,12.866930758326246,false
+gutenberg,3,kn,bpe_native,2,50000,reached,1200.0,2000.0,0.4899429142315533,1,[],11.471023511041317,11.422634607865906,0.001234246315661131,11.469789264725655,11.463841354973187,false
+gutenberg,3,kn,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,3,kn,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,bpe_native,3,150000,reached,700.0,1200.0,0.9678100255260831,1,[],10.607816827290893,10.537987233754441,0.0011020087975886518,10.606714818493305,10.600148202480893,true
+gutenberg,3,kn,bpe_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,bpe_viterbi,2,20000,reached,250.0,400.0,0.7352458832998817,1,[],12.96207940497455,12.944602046192538,0.010235830789089373,12.95184357418546,,false
+gutenberg,3,kn,bpe_viterbi,2,50000,reached,1200.0,2000.0,0.16793985770827324,1,[],11.567222642004717,11.506391601283246,0.009194902043780616,11.558027739960936,,false
+gutenberg,3,kn,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,3,kn,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,bpe_viterbi,3,150000,reached,700.0,1200.0,0.6974246161417335,1,[],10.616997684014141,10.549134731007811,0.0014033599223336579,10.61559432409181,,true
+gutenberg,3,kn,bpe_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,unigram_longest,2,20000,reached,400.0,700.0,0.19605856653736123,1,[],12.85524709257074,12.823434012096904,0.006364420440530447,12.848882672130209,,false
+gutenberg,3,kn,unigram_longest,2,50000,reached,2000.0,3500.0,0.36327427636461146,1,[],11.262986199912618,11.190883403891117,0.005203264617978112,11.257782935294639,,false
+gutenberg,3,kn,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,3,kn,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,unigram_longest,3,150000,reached,1200.0,2000.0,0.9867319947848628,1,[],10.610646968076656,10.530269449637663,0.0018066051835153884,10.60884036289314,,true
+gutenberg,3,kn,unigram_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,unigram_native,2,20000,reached,400.0,700.0,0.12435879695471827,1,[],12.885650569438114,12.862389409614837,0.023201828155352096,12.862448741282762,12.865815903888322,false
+gutenberg,3,kn,unigram_native,2,50000,reached,2000.0,3500.0,0.2045660380052147,1,[],11.306557920564225,11.24071816197526,0.015172599420076571,11.29138532114415,11.288823491908161,false
+gutenberg,3,kn,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,3,kn,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,unigram_native,3,150000,reached,1200.0,2000.0,0.773274233506876,1,[],10.622388423098837,10.547609855040044,0.002488956889511415,10.619899466209326,10.61343080436314,true
+gutenberg,3,kn,unigram_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,unigram_viterbi,2,20000,reached,400.0,700.0,0.139241615277346,1,[],12.879472398674176,12.855195003275579,0.022515947166961592,12.856956451507214,,false
+gutenberg,3,kn,unigram_viterbi,2,50000,reached,2000.0,3500.0,0.21703805966195214,1,[],11.304791344928631,11.239215445863348,0.014861210872562326,11.289930134056068,,false
+gutenberg,3,kn,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,3,kn,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,3,kn,unigram_viterbi,3,150000,reached,1200.0,2000.0,0.7913978814221637,1,[],10.621663035971748,10.547441936307626,0.0026726101147038486,10.618990425857044,,true
+gutenberg,3,kn,unigram_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,bpe_longest,2,20000,reached,250.0,400.0,0.7190866993171088,1,[],12.951950614820053,12.93424092642579,,,,false
+gutenberg,3,wb,bpe_longest,2,50000,reached,1200.0,2000.0,0.10434748219828244,1,[],11.537381522627962,11.473566376876956,,,,false
+gutenberg,3,wb,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,3,wb,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,bpe_longest,3,150000,reached,700.0,1200.0,0.6526007695771847,1,[],10.66801897607807,10.574850653872447,,,,true
+gutenberg,3,wb,bpe_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,bpe_native,2,20000,reached,250.0,400.0,0.890348556044033,1,[],12.868849247176462,12.850561011733488,,,,false
+gutenberg,3,wb,bpe_native,2,50000,reached,1200.0,2000.0,0.4899429142315533,1,[],11.476507141979944,11.42744991345554,,,,false
+gutenberg,3,wb,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,3,wb,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,bpe_native,3,150000,reached,700.0,1200.0,0.9678100255260831,1,[],10.659645406225962,10.57552561252084,,,,true
+gutenberg,3,wb,bpe_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,bpe_viterbi,2,20000,reached,250.0,400.0,0.7352458832998817,1,[],12.962165638318906,12.944989286231273,,,,false
+gutenberg,3,wb,bpe_viterbi,2,50000,reached,1200.0,2000.0,0.16793985770827324,1,[],11.57244934761158,11.510550946857226,,,,false
+gutenberg,3,wb,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,3,wb,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,bpe_viterbi,3,150000,reached,700.0,1200.0,0.6974246161417335,1,[],10.676083425388684,10.58640233376456,,,,true
+gutenberg,3,wb,bpe_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,unigram_longest,2,20000,reached,400.0,700.0,0.19605856653736123,1,[],12.85583688064844,12.824036014527824,,,,false
+gutenberg,3,wb,unigram_longest,2,50000,reached,2000.0,3500.0,0.36327427636461146,1,[],11.270502347151982,11.197024560721086,,,,false
+gutenberg,3,wb,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,3,wb,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,unigram_longest,3,150000,reached,1200.0,2000.0,0.9867319947848628,1,[],10.662067417474292,10.564472590910121,,,,true
+gutenberg,3,wb,unigram_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,unigram_native,2,20000,reached,400.0,700.0,0.12435879695471827,1,[],12.885779235516265,12.862868732937491,,,,false
+gutenberg,3,wb,unigram_native,2,50000,reached,2000.0,3500.0,0.2045660380052147,1,[],11.313001480316021,11.24649261746049,,,,false
+gutenberg,3,wb,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,3,wb,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,unigram_native,3,150000,reached,1200.0,2000.0,0.773274233506876,1,[],10.6694526102063,10.582733400251053,,,,true
+gutenberg,3,wb,unigram_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,unigram_viterbi,2,20000,reached,400.0,700.0,0.139241615277346,1,[],12.879619127391662,12.85561468031419,,,,false
+gutenberg,3,wb,unigram_viterbi,2,50000,reached,2000.0,3500.0,0.21703805966195214,1,[],11.31126080968448,11.245004479953284,,,,false
+gutenberg,3,wb,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,3,wb,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,3,wb,unigram_viterbi,3,150000,reached,1200.0,2000.0,0.7913978814221637,1,[],10.669551147639039,10.582545785281045,,,,true
+gutenberg,3,wb,unigram_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,bpe_longest,2,20000,reached,250.0,400.0,0.7740010719391182,1,[],12.843926313035961,12.809334891234272,0.0009761130722577787,12.842950199963704,,false
+gutenberg,4,kn,bpe_longest,2,50000,reached,1200.0,2000.0,0.3235672599171327,1,[],11.315928573760944,11.309466864647803,0.0014094386808219906,11.314519135080122,,false
+gutenberg,4,kn,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,4,kn,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,bpe_longest,3,150000,reached,1200.0,2000.0,0.10909941092528729,1,[],10.367307714854393,10.40601842868125,0.0008656160210999793,10.366442098833291,,true
+gutenberg,4,kn,bpe_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,bpe_native,2,20000,reached,250.0,400.0,0.9479838776638815,1,[],12.761832545319214,12.721164243654696,0.00036859507360089756,12.761463950245613,12.760113074721982,false
+gutenberg,4,kn,bpe_native,2,50000,reached,1200.0,2000.0,0.6646551962925855,1,[],11.268715685638412,11.256200859415376,0.0011879744920959602,11.267527711146316,11.262952133682168,false
+gutenberg,4,kn,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,4,kn,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,bpe_native,3,150000,reached,1200.0,2000.0,0.5746268406764768,1,[],10.374468247838927,10.41285232391035,0.0011851331375867605,10.373283114701337,10.368967045028874,true
+gutenberg,4,kn,bpe_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,bpe_viterbi,2,20000,reached,250.0,400.0,0.7880724192118463,1,[],12.856078053762076,12.820654351423476,0.010440846467073678,12.845637207295002,,false
+gutenberg,4,kn,bpe_viterbi,2,50000,reached,1200.0,2000.0,0.37303034581850236,1,[],11.355656253045831,11.351220814122176,0.008904338284641893,11.346751914761189,,false
+gutenberg,4,kn,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,4,kn,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,bpe_viterbi,3,150000,reached,1200.0,2000.0,0.21070826645304183,1,[],10.379002058421605,10.410643076497674,0.0010992479755286156,10.377902810446077,,true
+gutenberg,4,kn,bpe_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,unigram_longest,2,20000,reached,400.0,700.0,0.32659958620297463,1,[],12.705525823004269,12.663509217052628,0.007218337309625338,12.698307485694645,,false
+gutenberg,4,kn,unigram_longest,2,50000,reached,2000.0,3500.0,0.5585912756224902,1,[],11.042462674434162,11.047346856371082,0.005275409808077492,11.037187264626084,,false
+gutenberg,4,kn,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,4,kn,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,unigram_longest,3,150000,reached,2000.0,3500.0,0.574752923916334,1,[],10.380997404686457,10.418214088096775,0.001830081395179857,10.379167323291279,,true
+gutenberg,4,kn,unigram_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,unigram_native,2,20000,reached,400.0,700.0,0.2535916815203446,1,[],12.720771397728821,12.677707572455613,0.02114752441240055,12.699623873316423,12.700483899270065,false
+gutenberg,4,kn,unigram_native,2,50000,reached,2000.0,3500.0,0.43097197046079727,1,[],11.073866034256543,11.077902976433025,0.012747594906873376,11.06111843934967,11.058510228840582,false
+gutenberg,4,kn,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,4,kn,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,unigram_native,3,150000,reached,2000.0,3500.0,0.4569874522604733,1,[],10.390238456907836,10.424343094030313,0.0023179494409944147,10.387920507466841,10.381192153257013,true
+gutenberg,4,kn,unigram_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,unigram_viterbi,2,20000,reached,400.0,700.0,0.27304329536247357,1,[],12.714650267569949,12.671881020162578,0.021279530725646686,12.693370736844301,,false
+gutenberg,4,kn,unigram_viterbi,2,50000,reached,2000.0,3500.0,0.4404429778453712,1,[],11.072388516779867,11.076888841383767,0.012852869786581931,11.059535646993284,,false
+gutenberg,4,kn,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,4,kn,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,4,kn,unigram_viterbi,3,150000,reached,2000.0,3500.0,0.47007795171316763,1,[],10.390211757514933,10.424763425873692,0.0022939814929944487,10.38791777602194,,true
+gutenberg,4,kn,unigram_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,bpe_longest,2,20000,reached,250.0,400.0,0.7740010719391182,1,[],12.844661248787336,12.809689285699557,,,,false
+gutenberg,4,wb,bpe_longest,2,50000,reached,1200.0,2000.0,0.3235672599171327,1,[],11.32126802693908,11.314830862363907,,,,false
+gutenberg,4,wb,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,4,wb,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,bpe_longest,3,150000,reached,1200.0,2000.0,0.10909941092528729,1,[],10.40825865760165,10.45068178253825,,,,true
+gutenberg,4,wb,bpe_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,bpe_native,2,20000,reached,250.0,400.0,0.9479838776638815,1,[],12.762701255244046,12.721685859233288,,,,false
+gutenberg,4,wb,bpe_native,2,50000,reached,1200.0,2000.0,0.6646551962925855,1,[],11.274104435091159,11.260814153535037,,,,false
+gutenberg,4,wb,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,4,wb,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,bpe_native,3,150000,reached,1200.0,2000.0,0.5746268406764768,1,[],10.41066396440296,10.451294833166758,,,,true
+gutenberg,4,wb,bpe_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,bpe_viterbi,2,20000,reached,250.0,400.0,0.7880724192118463,1,[],12.856926515093772,12.821216097618258,,,,false
+gutenberg,4,wb,bpe_viterbi,2,50000,reached,1200.0,2000.0,0.37303034581850236,1,[],11.360913289070922,11.356246101667796,,,,false
+gutenberg,4,wb,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,4,wb,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,bpe_viterbi,3,150000,reached,1200.0,2000.0,0.21070826645304183,1,[],10.418396179952158,10.457059277502424,,,,true
+gutenberg,4,wb,bpe_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,unigram_longest,2,20000,reached,400.0,700.0,0.32659958620297463,1,[],12.70652445155081,12.664403322398012,,,,false
+gutenberg,4,wb,unigram_longest,2,50000,reached,2000.0,3500.0,0.5585912756224902,1,[],11.049699244891599,11.054274801873483,,,,false
+gutenberg,4,wb,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,4,wb,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,unigram_longest,3,150000,reached,2000.0,3500.0,0.574752923916334,1,[],10.416555406277226,10.45693143044474,,,,true
+gutenberg,4,wb,unigram_longest,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,unigram_native,2,20000,reached,400.0,700.0,0.2535916815203446,1,[],12.721679340536838,12.678613604529462,,,,false
+gutenberg,4,wb,unigram_native,2,50000,reached,2000.0,3500.0,0.43097197046079727,1,[],11.080695735792693,11.084163374407588,,,,false
+gutenberg,4,wb,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,4,wb,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,unigram_native,3,150000,reached,2000.0,3500.0,0.4569874522604733,1,[],10.424834945583811,10.4630548315304,,,,true
+gutenberg,4,wb,unigram_native,3,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,unigram_viterbi,2,20000,reached,400.0,700.0,0.27304329536247357,1,[],12.715639200628583,12.672815364104302,,,,false
+gutenberg,4,wb,unigram_viterbi,2,50000,reached,2000.0,3500.0,0.4404429778453712,1,[],11.079198764367522,11.083102441521781,,,,false
+gutenberg,4,wb,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+gutenberg,4,wb,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+gutenberg,4,wb,unigram_viterbi,3,150000,reached,2000.0,3500.0,0.47007795171316763,1,[],10.424765514185367,10.463463612710811,,,,true
+gutenberg,4,wb,unigram_viterbi,3,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,bpe_longest,2,20000,reached,250.0,400.0,0.07452919995885039,1,[],15.452165620243706,15.44993756751526,0.0019421569722728408,15.450223463271433,,false
+wikitext,0,kn,bpe_longest,2,50000,reached,700.0,1200.0,0.08206706439893374,1,[],13.736025046390504,13.732485353413448,0.0013019153411747326,13.734723131049329,,false
+wikitext,0,kn,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,0,kn,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,bpe_longest,3,150000,reached,250.0,400.0,0.12469867970635412,1,[],12.281087711601502,12.243500328643085,0.0002813019242948368,12.280806409677208,,true
+wikitext,0,kn,bpe_longest,3,200000,reached,400.0,700.0,0.6597524274855154,1,[],11.718939303188534,11.685215787033542,0.0006518832943134144,11.71828741989422,,false
+wikitext,0,kn,bpe_native,2,20000,reached,250.0,400.0,0.24737270115936513,1,[],15.324789172787344,15.32315565231792,0.00033421874891238393,15.324454954038433,15.323050977194816,false
+wikitext,0,kn,bpe_native,2,50000,reached,700.0,1200.0,0.47690771313332364,1,[],13.576498610029986,13.574524869324478,0.0010544752335223842,13.575444134796463,13.570478815995251,false
+wikitext,0,kn,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,0,kn,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,bpe_native,3,150000,reached,250.0,400.0,0.42232433841208755,1,[],12.257763468921087,12.228373227477494,0.00039827102129901676,12.25736519789979,12.253348878619406,true
+wikitext,0,kn,bpe_native,3,200000,reached,700.0,1200.0,0.015573071355971597,1,[],11.711263896276684,11.670302098219352,0.001062097368259503,11.710201798908425,11.703709724778768,false
+wikitext,0,kn,bpe_viterbi,2,20000,reached,250.0,400.0,0.08189597608077405,1,[],15.420232786424544,15.415664974198094,0.02479641234334712,15.395436374081198,,false
+wikitext,0,kn,bpe_viterbi,2,50000,reached,700.0,1200.0,0.15318089432856588,1,[],13.752897432826186,13.750218223920122,0.021181652164014915,13.73171578066217,,false
+wikitext,0,kn,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,0,kn,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,bpe_viterbi,3,150000,reached,250.0,400.0,0.16680223683006273,1,[],12.291726155166135,12.263062609888967,0.0016673074423961408,12.29005884772374,,true
+wikitext,0,kn,bpe_viterbi,3,200000,reached,400.0,700.0,0.7299175288919327,1,[],11.731561891185224,11.697242248665129,0.00191109829974649,11.729650792885478,,false
+wikitext,0,kn,unigram_longest,2,20000,reached,250.0,400.0,0.31618785067685146,1,[],15.323665890045529,15.324603388522618,0.0046235105825231815,15.319042379463006,,false
+wikitext,0,kn,unigram_longest,2,50000,reached,700.0,1200.0,0.87628071456808,1,[],13.327068253623045,13.31903551938928,0.006344284761705327,13.320723968861339,,false
+wikitext,0,kn,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,0,kn,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,unigram_longest,3,150000,reached,250.0,400.0,0.333296704916547,1,[],12.287291917919976,12.248492486392097,0.0007696384499623905,12.286522279470013,,true
+wikitext,0,kn,unigram_longest,3,200000,reached,700.0,1200.0,0.27235304648870073,1,[],11.716123702211537,11.681099916996953,0.001460334830824377,11.714663367380712,,false
+wikitext,0,kn,unigram_native,2,20000,reached,250.0,400.0,0.26598118298783,1,[],15.373570188424502,15.379254189683383,0.03857365526492303,15.334996533159579,15.334694513222441,false
+wikitext,0,kn,unigram_native,2,50000,reached,700.0,1200.0,0.7878216201476869,1,[],13.415060231836087,13.394747345971837,0.030728079569999504,13.384332152266088,13.381349619120947,false
+wikitext,0,kn,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,0,kn,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,unigram_native,3,150000,reached,250.0,400.0,0.2755374565162538,1,[],12.319454355639976,12.283375421617045,0.002481315754412561,12.316973039885564,12.31290421402977,true
+wikitext,0,kn,unigram_native,3,200000,reached,700.0,1200.0,0.1494764950539654,1,[],11.748575232314987,11.710489054259673,0.004001810332914618,11.744573421982071,11.73713459101688,false
+wikitext,0,kn,unigram_viterbi,2,20000,reached,250.0,400.0,0.2744122688532686,1,[],15.374155047083828,15.376156606785763,0.03614786874075331,15.338007178343076,,false
+wikitext,0,kn,unigram_viterbi,2,50000,reached,700.0,1200.0,0.8009267133458519,1,[],13.409910687353971,13.390106425117088,0.02977269970770551,13.380137987646265,,false
+wikitext,0,kn,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,0,kn,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,0,kn,unigram_viterbi,3,150000,reached,250.0,400.0,0.30593803491373767,1,[],12.32805497152775,12.286689610579518,0.0027813909581759326,12.325273580569576,,true
+wikitext,0,kn,unigram_viterbi,3,200000,reached,700.0,1200.0,0.16495402026882086,1,[],11.748527783259522,11.711094346801792,0.0034842740154576364,11.745043509244065,,false
+wikitext,0,wb,bpe_longest,2,20000,reached,250.0,400.0,0.07452919995885039,1,[],15.452241396343714,15.4497902911625,,,,false
+wikitext,0,wb,bpe_longest,2,50000,reached,700.0,1200.0,0.08206706439893374,1,[],13.737374202585224,13.734287749885585,,,,false
+wikitext,0,wb,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,0,wb,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,bpe_longest,3,150000,reached,250.0,400.0,0.12469867970635412,1,[],12.31550768360118,12.27517335518948,,,,true
+wikitext,0,wb,bpe_longest,3,200000,reached,400.0,700.0,0.6597524274855154,1,[],11.769196473966236,11.729837545146516,,,,false
+wikitext,0,wb,bpe_native,2,20000,reached,250.0,400.0,0.24737270115936513,1,[],15.325218756440385,15.323224602424531,,,,false
+wikitext,0,wb,bpe_native,2,50000,reached,700.0,1200.0,0.47690771313332364,1,[],13.578317020284466,13.576370551359068,,,,false
+wikitext,0,wb,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,0,wb,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,bpe_native,3,150000,reached,250.0,400.0,0.42232433841208755,1,[],12.290755630809945,12.256877310599325,,,,true
+wikitext,0,wb,bpe_native,3,200000,reached,700.0,1200.0,0.015573071355971597,1,[],11.757402392734535,11.71289586856217,,,,false
+wikitext,0,wb,bpe_viterbi,2,20000,reached,250.0,400.0,0.08189597608077405,1,[],15.420436365783956,15.4153990283307,,,,false
+wikitext,0,wb,bpe_viterbi,2,50000,reached,700.0,1200.0,0.15318089432856588,1,[],13.754687075260687,13.751859066479026,,,,false
+wikitext,0,wb,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,0,wb,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,bpe_viterbi,3,150000,reached,250.0,400.0,0.16680223683006273,1,[],12.325231157231007,12.292979113802847,,,,true
+wikitext,0,wb,bpe_viterbi,3,200000,reached,400.0,700.0,0.7299175288919327,1,[],11.779869556491473,11.740558242319288,,,,false
+wikitext,0,wb,unigram_longest,2,20000,reached,250.0,400.0,0.31618785067685146,1,[],15.323912288878988,15.324700297878834,,,,false
+wikitext,0,wb,unigram_longest,2,50000,reached,700.0,1200.0,0.87628071456808,1,[],13.329983808360195,13.321935503755611,,,,false
+wikitext,0,wb,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,0,wb,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,unigram_longest,3,150000,reached,250.0,400.0,0.333296704916547,1,[],12.318712256484238,12.276281945207828,,,,true
+wikitext,0,wb,unigram_longest,3,200000,reached,700.0,1200.0,0.27235304648870073,1,[],11.759301258840182,11.721682087626274,,,,false
+wikitext,0,wb,unigram_native,2,20000,reached,250.0,400.0,0.26598118298783,1,[],15.37384710807926,15.379412605408527,,,,false
+wikitext,0,wb,unigram_native,2,50000,reached,700.0,1200.0,0.7878216201476869,1,[],13.417572049846855,13.397718471737447,,,,false
+wikitext,0,wb,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,0,wb,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,unigram_native,3,150000,reached,250.0,400.0,0.2755374565162538,1,[],12.34998119348875,12.312007146450291,,,,true
+wikitext,0,wb,unigram_native,3,200000,reached,700.0,1200.0,0.1494764950539654,1,[],11.78915269766833,11.750371088743366,,,,false
+wikitext,0,wb,unigram_viterbi,2,20000,reached,250.0,400.0,0.2744122688532686,1,[],15.374477568267467,15.376283453192752,,,,false
+wikitext,0,wb,unigram_viterbi,2,50000,reached,700.0,1200.0,0.8009267133458519,1,[],13.412425416042476,13.39312256118189,,,,false
+wikitext,0,wb,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,0,wb,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,0,wb,unigram_viterbi,3,150000,reached,250.0,400.0,0.30593803491373767,1,[],12.359114407139984,12.314793167782014,,,,true
+wikitext,0,wb,unigram_viterbi,3,200000,reached,700.0,1200.0,0.16495402026882086,1,[],11.789099423307347,11.751201333383717,,,,false
+wikitext,1,kn,bpe_longest,2,20000,reached,250.0,400.0,0.04802625675232518,1,[],15.52406597496034,15.536101437938214,0.0020182913702819303,15.522047683590058,,false
+wikitext,1,kn,bpe_longest,2,50000,reached,700.0,1200.0,0.09961272855085232,1,[],13.798034741475698,13.807652048770876,0.0016844101866026937,13.796350331289094,,false
+wikitext,1,kn,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,1,kn,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,bpe_longest,3,150000,reached,250.0,400.0,0.07826271021667273,1,[],12.342797131906597,12.361483638322154,0.00031542108128630237,12.34248171082531,,true
+wikitext,1,kn,bpe_longest,3,200000,reached,400.0,700.0,0.6555863661877103,1,[],11.782611865868958,11.786351232408272,0.0006509780168613902,11.781960887852097,,false
+wikitext,1,kn,bpe_native,2,20000,reached,250.0,400.0,0.22529510403562716,1,[],15.393783766343553,15.395100264384698,0.00037689609843761694,15.393406870245116,15.391585377727699,false
+wikitext,1,kn,bpe_native,2,50000,reached,700.0,1200.0,0.48102656686268996,1,[],13.643712432554501,13.659747143075737,0.00129303855104375,13.642419394003458,13.636437887471796,false
+wikitext,1,kn,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,1,kn,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,bpe_native,3,150000,reached,250.0,400.0,0.3760452771686391,1,[],12.325448402666474,12.337786843928523,0.0003735446002908789,12.325074858066182,12.319116711285297,true
+wikitext,1,kn,bpe_native,3,200000,reached,700.0,1200.0,0.006089983486195419,1,[],11.77249610985022,11.770483425454602,0.0011843745968617223,11.771311735253358,11.761349183964949,false
+wikitext,1,kn,bpe_viterbi,2,20000,reached,250.0,400.0,0.0570649906440594,1,[],15.493550967004909,15.503113327837758,0.022119856750839394,15.471431110254072,,false
+wikitext,1,kn,bpe_viterbi,2,50000,reached,700.0,1200.0,0.15303292975694327,1,[],13.830186584435324,13.839532772060466,0.020912616544060715,13.809273967891265,,false
+wikitext,1,kn,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,1,kn,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,bpe_viterbi,3,150000,reached,250.0,400.0,0.11726363896934681,1,[],12.354166023538317,12.364840487920718,0.001719523190767949,12.352446500347549,,true
+wikitext,1,kn,bpe_viterbi,3,200000,reached,400.0,700.0,0.7062660789486424,1,[],11.795079351006137,11.795162322688507,0.0018853077254543812,11.793194043280684,,false
+wikitext,1,kn,unigram_longest,2,20000,reached,250.0,400.0,0.22899803984416361,1,[],15.518402423459788,15.52298412284578,0.005888193323916789,15.51251423013587,,false
+wikitext,1,kn,unigram_longest,2,50000,reached,700.0,1200.0,0.8701762130867847,1,[],13.420418537843107,13.431600222594252,0.007545286864335489,13.41287325097877,,false
+wikitext,1,kn,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,1,kn,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,unigram_longest,3,150000,reached,250.0,400.0,0.24586209652918506,1,[],12.357717955402599,12.37634510889852,0.000697932183037322,12.35702002321956,,true
+wikitext,1,kn,unigram_longest,3,200000,reached,700.0,1200.0,0.2766249759676663,1,[],11.775539681526473,11.776153003819775,0.0021838182173968884,11.773355863309076,,false
+wikitext,1,kn,unigram_native,2,20000,reached,250.0,400.0,0.14757740478507989,1,[],15.55638154204621,15.572146739780623,0.040072441094494204,15.516309100951714,15.51740031552019,false
+wikitext,1,kn,unigram_native,2,50000,reached,700.0,1200.0,0.7811569974638434,1,[],13.499909365499672,13.514576232263835,0.030994824246616457,13.468914541253055,13.464918738830331,false
+wikitext,1,kn,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,1,kn,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,unigram_native,3,150000,reached,250.0,400.0,0.12219687715849692,1,[],12.394392007352526,12.410326084899943,0.002966836701656154,12.391425170650868,12.386356387211743,true
+wikitext,1,kn,unigram_native,3,200000,reached,700.0,1200.0,0.12105719129169684,1,[],11.801438546189765,11.801462034819728,0.004245953001791506,11.797192593187972,11.789547133870919,false
+wikitext,1,kn,unigram_viterbi,2,20000,reached,250.0,400.0,0.170956592134139,1,[],15.55353663447165,15.570709941042912,0.03717740705634395,15.516359227415307,,false
+wikitext,1,kn,unigram_viterbi,2,50000,reached,700.0,1200.0,0.7952857996120435,1,[],13.495398449420229,13.511339925910246,0.031776523184791204,13.463621926235437,,false
+wikitext,1,kn,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,1,kn,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,1,kn,unigram_viterbi,3,150000,reached,250.0,400.0,0.1831972968702684,1,[],12.399013923820817,12.41542022099939,0.0023999062231082192,12.39661401759771,,true
+wikitext,1,kn,unigram_viterbi,3,200000,reached,700.0,1200.0,0.13305005667390704,1,[],11.802605700054148,11.802657745277088,0.004105138021035293,11.798500562033112,,false
+wikitext,1,wb,bpe_longest,2,20000,reached,250.0,400.0,0.04802625675232518,1,[],15.523739055176456,15.535927141525498,,,,false
+wikitext,1,wb,bpe_longest,2,50000,reached,700.0,1200.0,0.09961272855085232,1,[],13.799381534604105,13.809324265747044,,,,false
+wikitext,1,wb,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,1,wb,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,bpe_longest,3,150000,reached,250.0,400.0,0.07826271021667273,1,[],12.375238083861298,12.394333797906631,,,,true
+wikitext,1,wb,bpe_longest,3,200000,reached,400.0,700.0,0.6555863661877103,1,[],11.83268885822124,11.841234090166314,,,,false
+wikitext,1,wb,bpe_native,2,20000,reached,250.0,400.0,0.22529510403562716,1,[],15.39386190766246,15.395228030640757,,,,false
+wikitext,1,wb,bpe_native,2,50000,reached,700.0,1200.0,0.48102656686268996,1,[],13.645135543807587,13.662220195236102,,,,false
+wikitext,1,wb,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,1,wb,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,bpe_native,3,150000,reached,250.0,400.0,0.3760452771686391,1,[],12.358322675089191,12.371968718837806,,,,true
+wikitext,1,wb,bpe_native,3,200000,reached,700.0,1200.0,0.006089983486195419,1,[],11.818847137287761,11.823985423965647,,,,false
+wikitext,1,wb,bpe_viterbi,2,20000,reached,250.0,400.0,0.0570649906440594,1,[],15.49353950678787,15.50312360224259,,,,false
+wikitext,1,wb,bpe_viterbi,2,50000,reached,700.0,1200.0,0.15303292975694327,1,[],13.831652588891782,13.842897085800606,,,,false
+wikitext,1,wb,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,1,wb,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,bpe_viterbi,3,150000,reached,250.0,400.0,0.11726363896934681,1,[],12.388290998725559,12.397525839140247,,,,true
+wikitext,1,wb,bpe_viterbi,3,200000,reached,400.0,700.0,0.7062660789486424,1,[],11.846931760831257,11.849724549723405,,,,false
+wikitext,1,wb,unigram_longest,2,20000,reached,250.0,400.0,0.22899803984416361,1,[],15.51849913107653,15.522817917480388,,,,false
+wikitext,1,wb,unigram_longest,2,50000,reached,700.0,1200.0,0.8701762130867847,1,[],13.423875908187654,13.43523846521329,,,,false
+wikitext,1,wb,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,1,wb,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,unigram_longest,3,150000,reached,250.0,400.0,0.24586209652918506,1,[],12.391374388809956,12.408752837717898,,,,true
+wikitext,1,wb,unigram_longest,3,200000,reached,700.0,1200.0,0.2766249759676663,1,[],11.823598448479691,11.825749636004211,,,,false
+wikitext,1,wb,unigram_native,2,20000,reached,250.0,400.0,0.14757740478507989,1,[],15.556357315259683,15.572319156248998,,,,false
+wikitext,1,wb,unigram_native,2,50000,reached,700.0,1200.0,0.7811569974638434,1,[],13.502879882772405,13.51764631051088,,,,false
+wikitext,1,wb,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,1,wb,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,unigram_native,3,150000,reached,250.0,400.0,0.12219687715849692,1,[],12.427094264578523,12.44311997078408,,,,true
+wikitext,1,wb,unigram_native,3,200000,reached,700.0,1200.0,0.12105719129169684,1,[],11.847572881229812,11.852773233570275,,,,false
+wikitext,1,wb,unigram_viterbi,2,20000,reached,250.0,400.0,0.170956592134139,1,[],15.553563818538803,15.570960848052495,,,,false
+wikitext,1,wb,unigram_viterbi,2,50000,reached,700.0,1200.0,0.7952857996120435,1,[],13.498290626971533,13.514710726139251,,,,false
+wikitext,1,wb,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,1,wb,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,1,wb,unigram_viterbi,3,150000,reached,250.0,400.0,0.1831972968702684,1,[],12.431904808099942,12.448235747128901,,,,true
+wikitext,1,wb,unigram_viterbi,3,200000,reached,700.0,1200.0,0.13305005667390704,1,[],11.848345439228208,11.853629902032635,,,,false
+wikitext,2,kn,bpe_longest,2,20000,reached,250.0,400.0,0.08290198597839896,1,[],15.521117994653089,15.337663271762786,0.0018383290743466505,15.519279665578743,,false
+wikitext,2,kn,bpe_longest,2,50000,reached,700.0,1200.0,0.11962716421912904,1,[],13.792362395338726,13.593008830884967,0.0012196499113658044,13.791142745427358,,false
+wikitext,2,kn,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,2,kn,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,bpe_longest,3,150000,reached,250.0,400.0,0.16265372860411578,1,[],12.318806679937634,12.152779376698831,0.0003026506886381617,12.318504029248995,,true
+wikitext,2,kn,bpe_longest,3,200000,reached,400.0,700.0,0.7045382943481293,1,[],11.743976832729514,11.606745289888856,0.0006496950832689843,11.743327137646245,,false
+wikitext,2,kn,bpe_native,2,20000,reached,250.0,400.0,0.2540824521085868,1,[],15.388216776372893,15.217860514851056,0.0003955650087626574,15.38782121136413,15.386133471007051,false
+wikitext,2,kn,bpe_native,2,50000,reached,700.0,1200.0,0.5106856715757597,1,[],13.63177105898842,13.444553388309096,0.0011274695891941634,13.630643589399225,13.625014840806442,false
+wikitext,2,kn,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,2,kn,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,bpe_native,3,150000,reached,250.0,400.0,0.4517013258875027,1,[],12.304161274245988,12.133894686474582,0.00047616793552473244,12.303685106310464,12.29879264420589,true
+wikitext,2,kn,bpe_native,3,200000,reached,700.0,1200.0,0.12283859658037767,1,[],11.735217429113886,11.598061712360877,0.0008522245546022911,11.734365204559282,11.726252485472994,false
+wikitext,2,kn,bpe_viterbi,2,20000,reached,250.0,400.0,0.09757396027073281,1,[],15.485337772514766,15.30902533814795,0.022360371657449633,15.462977400857318,,false
+wikitext,2,kn,bpe_viterbi,2,50000,reached,700.0,1200.0,0.18678436035846582,1,[],13.822304354894705,13.618821817896508,0.022304669220536307,13.799999685674166,,false
+wikitext,2,kn,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,2,kn,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,bpe_viterbi,3,150000,reached,250.0,400.0,0.21563810341482767,1,[],12.335499784489667,12.158097512432295,0.0013230686646329604,12.334176715825036,,true
+wikitext,2,kn,bpe_viterbi,3,200000,reached,400.0,700.0,0.7781614121002965,1,[],11.760223120458617,11.615986471374436,0.0019090349297063783,11.75831408552891,,false
+wikitext,2,kn,unigram_longest,2,20000,reached,250.0,400.0,0.48289654546449357,1,[],15.376084920916593,15.173464112908075,0.006813622849934307,15.36927129806666,,false
+wikitext,2,kn,unigram_longest,2,50000,reached,700.0,1200.0,0.9136510031540496,1,[],13.402379257596323,13.212552858308587,0.006972790563072484,13.39540646703325,,false
+wikitext,2,kn,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,2,kn,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,unigram_longest,3,150000,reached,250.0,400.0,0.6430163393482158,1,[],12.310414092026438,12.158621361968905,0.0010249194071718997,12.309389172619266,,true
+wikitext,2,kn,unigram_longest,3,200000,reached,700.0,1200.0,0.38001045316950244,1,[],11.740247958010013,11.598958333673014,0.002295432381547871,11.737952525628465,,false
+wikitext,2,kn,unigram_native,2,20000,reached,250.0,400.0,0.41918890967677963,1,[],15.384549845974249,15.180875470842965,0.03642777086323021,15.348122075111018,15.347215453713417,false
+wikitext,2,kn,unigram_native,2,50000,reached,700.0,1200.0,0.8210401212107314,1,[],13.478155918341434,13.279727525151968,0.032015535691669414,13.446140382649766,13.444693580373634,false
+wikitext,2,kn,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,2,kn,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,unigram_native,3,150000,reached,250.0,400.0,0.5736608830983305,1,[],12.335667273413137,12.180159381584282,0.003215341183419062,12.332451932229716,12.327185136105065,true
+wikitext,2,kn,unigram_native,3,200000,reached,700.0,1200.0,0.26411496330769946,1,[],11.765399354000163,11.61616485512819,0.00395021691746828,11.761449137082693,11.751722780345148,false
+wikitext,2,kn,unigram_viterbi,2,20000,reached,250.0,400.0,0.4321521365940471,1,[],15.390581714001796,15.190861098385955,0.035709720076599775,15.354871993925197,,false
+wikitext,2,kn,unigram_viterbi,2,50000,reached,700.0,1200.0,0.8385908065461418,1,[],13.467607722157977,13.270897757917115,0.03124502333094917,13.43636269882703,,false
+wikitext,2,kn,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,2,kn,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,2,kn,unigram_viterbi,3,150000,reached,250.0,400.0,0.6018890030649957,1,[],12.343097443388256,12.186561252480576,0.002705762880360632,12.340391680507896,,true
+wikitext,2,kn,unigram_viterbi,3,200000,reached,700.0,1200.0,0.28393904215137683,1,[],11.765655129116197,11.617163592059072,0.0039989616347055786,11.761656167481494,,false
+wikitext,2,wb,bpe_longest,2,20000,reached,250.0,400.0,0.08290198597839896,1,[],15.521104311483699,15.337586677382369,,,,false
+wikitext,2,wb,bpe_longest,2,50000,reached,700.0,1200.0,0.11962716421912904,1,[],13.79321759398779,13.593926439375991,,,,false
+wikitext,2,wb,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,2,wb,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,bpe_longest,3,150000,reached,250.0,400.0,0.16265372860411578,1,[],12.347579261103958,12.180740158014084,,,,true
+wikitext,2,wb,bpe_longest,3,200000,reached,400.0,700.0,0.7045382943481293,1,[],11.788763969038824,11.649363437917888,,,,false
+wikitext,2,wb,bpe_native,2,20000,reached,250.0,400.0,0.2540824521085868,1,[],15.38833591182358,15.21803451589633,,,,false
+wikitext,2,wb,bpe_native,2,50000,reached,700.0,1200.0,0.5106856715757597,1,[],13.63300348187968,13.446094229006036,,,,false
+wikitext,2,wb,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,2,wb,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,bpe_native,3,150000,reached,250.0,400.0,0.4517013258875027,1,[],12.331135139067399,12.159908736543578,,,,true
+wikitext,2,wb,bpe_native,3,200000,reached,700.0,1200.0,0.12283859658037767,1,[],11.779434065473454,11.634998800296025,,,,false
+wikitext,2,wb,bpe_viterbi,2,20000,reached,250.0,400.0,0.09757396027073281,1,[],15.485558000243696,15.309218637053,,,,false
+wikitext,2,wb,bpe_viterbi,2,50000,reached,700.0,1200.0,0.18678436035846582,1,[],13.823158965396274,13.620443380087885,,,,false
+wikitext,2,wb,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,2,wb,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,bpe_viterbi,3,150000,reached,250.0,400.0,0.21563810341482767,1,[],12.363354188632364,12.18482470641571,,,,true
+wikitext,2,wb,bpe_viterbi,3,200000,reached,400.0,700.0,0.7781614121002965,1,[],11.805566280591753,11.656858505512153,,,,false
+wikitext,2,wb,unigram_longest,2,20000,reached,250.0,400.0,0.48289654546449357,1,[],15.376525850033163,15.173755377922067,,,,false
+wikitext,2,wb,unigram_longest,2,50000,reached,700.0,1200.0,0.9136510031540496,1,[],13.404695146426569,13.214861097722236,,,,false
+wikitext,2,wb,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,2,wb,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,unigram_longest,3,150000,reached,250.0,400.0,0.6430163393482158,1,[],12.339907040555765,12.184067801768201,,,,true
+wikitext,2,wb,unigram_longest,3,200000,reached,700.0,1200.0,0.38001045316950244,1,[],11.782705965926738,11.637362017267609,,,,false
+wikitext,2,wb,unigram_native,2,20000,reached,250.0,400.0,0.41918890967677963,1,[],15.38514957153059,15.181192849162134,,,,false
+wikitext,2,wb,unigram_native,2,50000,reached,700.0,1200.0,0.8210401212107314,1,[],13.480437364815158,13.282350931168402,,,,false
+wikitext,2,wb,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,2,wb,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,unigram_native,3,150000,reached,250.0,400.0,0.5736608830983305,1,[],12.364498926208523,12.205477124986633,,,,true
+wikitext,2,wb,unigram_native,3,200000,reached,700.0,1200.0,0.26411496330769946,1,[],11.806252818465683,11.654129548961885,,,,false
+wikitext,2,wb,unigram_viterbi,2,20000,reached,250.0,400.0,0.4321521365940471,1,[],15.391209394740393,15.191174301987807,,,,false
+wikitext,2,wb,unigram_viterbi,2,50000,reached,700.0,1200.0,0.8385908065461418,1,[],13.46984996827555,13.273465675340598,,,,false
+wikitext,2,wb,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,2,wb,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,2,wb,unigram_viterbi,3,150000,reached,250.0,400.0,0.6018890030649957,1,[],12.37102712465521,12.211540510151785,,,,true
+wikitext,2,wb,unigram_viterbi,3,200000,reached,700.0,1200.0,0.28393904215137683,1,[],11.80609453571238,11.655012777175042,,,,false
+wikitext,3,kn,bpe_longest,2,20000,reached,250.0,400.0,0.0799948285694593,1,[],15.545647687408492,15.479249038315544,0.0016444605885610943,15.544003226819932,,false
+wikitext,3,kn,bpe_longest,2,50000,reached,700.0,1200.0,0.11637696664103246,1,[],13.824253490488156,13.755047805423734,0.0015015612381947588,13.822751929249959,,false
+wikitext,3,kn,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,3,kn,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,bpe_longest,3,150000,reached,250.0,400.0,0.194814105663017,1,[],12.336299855675477,12.245410869646738,0.00031949205948178223,12.335980363615995,,true
+wikitext,3,kn,bpe_longest,3,200000,reached,400.0,700.0,0.7697299624788477,1,[],11.766208054136001,11.68277406417493,0.0007028250836792924,11.765505229052321,,false
+wikitext,3,kn,bpe_native,2,20000,reached,250.0,400.0,0.25842990892418166,1,[],15.4064359028528,15.333996170666278,0.00040478437567656087,15.406031118477124,15.404204855104329,false
+wikitext,3,kn,bpe_native,2,50000,reached,700.0,1200.0,0.5103377059977651,1,[],13.668333584160827,13.583441831592989,0.0013198027300088061,13.667013781430818,13.661000807807769,false
+wikitext,3,kn,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,3,kn,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,bpe_native,3,150000,reached,250.0,400.0,0.49692044596792684,1,[],12.321962621225222,12.232295644989847,0.0004970653361702548,12.321465555889052,12.316374793347366,true
+wikitext,3,kn,bpe_native,3,200000,reached,700.0,1200.0,0.1751853029541476,1,[],11.770160250864976,11.684598967035852,0.0011251223524094023,11.769035128512565,11.760493449357101,false
+wikitext,3,kn,bpe_viterbi,2,20000,reached,250.0,400.0,0.09155804445852861,1,[],15.519566375884668,15.454449966570374,0.02434988146663444,15.495216494418033,,false
+wikitext,3,kn,bpe_viterbi,2,50000,reached,700.0,1200.0,0.1803897192833726,1,[],13.851834101612571,13.782055728341113,0.022123272179335053,13.829710829433235,,false
+wikitext,3,kn,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,3,kn,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,bpe_viterbi,3,150000,reached,250.0,400.0,0.23572603761220506,1,[],12.350653822769967,12.258625118825883,0.0015938229770326717,12.349059999792935,,true
+wikitext,3,kn,bpe_viterbi,3,200000,reached,400.0,700.0,0.8281385253908883,1,[],11.784085939310057,11.702525166124534,0.0016241707433115881,11.782461768566744,,false
+wikitext,3,kn,unigram_longest,2,20000,reached,250.0,400.0,0.4936318097125246,1,[],15.450046431342777,15.370639035784446,0.0062323746345013436,15.443814056708277,,false
+wikitext,3,kn,unigram_longest,2,50000,reached,700.0,1200.0,0.9709026375087716,1,[],13.435819754011423,13.331245081503127,0.007053948531541323,13.428765805479882,,false
+wikitext,3,kn,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,3,kn,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,unigram_longest,3,150000,reached,250.0,400.0,0.722015799290109,1,[],12.34177973494344,12.254615533868726,0.001740957151808839,12.340038777791632,,true
+wikitext,3,kn,unigram_longest,3,200000,reached,700.0,1200.0,0.6012743361724999,1,[],11.774147182163809,11.691969132728232,0.002201088814984196,11.771946093348824,,false
+wikitext,3,kn,unigram_native,2,20000,reached,250.0,400.0,0.4254159873754044,1,[],15.455569840809677,15.372853535882939,0.035405188418366595,15.42016465239131,15.422415646849215,false
+wikitext,3,kn,unigram_native,2,50000,reached,700.0,1200.0,0.8779536394532269,1,[],13.513037333938446,13.401068208398215,0.0294156780499703,13.483621655888477,13.479457740352409,false
+wikitext,3,kn,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,3,kn,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,unigram_native,3,150000,reached,250.0,400.0,0.6289811496800989,1,[],12.37569977667699,12.285285398600296,0.002941914187113204,12.372757862489877,12.367189558364057,true
+wikitext,3,kn,unigram_native,3,200000,reached,700.0,1200.0,0.4539819870667833,1,[],11.805228801504555,11.723392215965623,0.0038769396207417213,11.801351861883814,11.792389436844191,false
+wikitext,3,kn,unigram_viterbi,2,20000,reached,250.0,400.0,0.4371446360328789,1,[],15.448505152577514,15.36932712053705,0.03307470150829574,15.415430451069216,,false
+wikitext,3,kn,unigram_viterbi,2,50000,reached,700.0,1200.0,0.8851295132925548,1,[],13.507570072360771,13.399526146886595,0.02933041895086841,13.478239653409902,,false
+wikitext,3,kn,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,3,kn,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,3,kn,unigram_viterbi,3,150000,reached,250.0,400.0,0.6584544249373632,1,[],12.375410443980059,12.283783428198014,0.002905541845181139,12.372504902134875,,true
+wikitext,3,kn,unigram_viterbi,3,200000,reached,700.0,1200.0,0.4714414568460751,1,[],11.804484327218603,11.721766900018338,0.0037197595984072196,11.800764567620195,,false
+wikitext,3,wb,bpe_longest,2,20000,reached,250.0,400.0,0.0799948285694593,1,[],15.545400280337592,15.479261949660538,,,,false
+wikitext,3,wb,bpe_longest,2,50000,reached,700.0,1200.0,0.11637696664103246,1,[],13.824936779696488,13.756579080363158,,,,false
+wikitext,3,wb,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,3,wb,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,bpe_longest,3,150000,reached,250.0,400.0,0.194814105663017,1,[],12.370689155745133,12.27791191535144,,,,true
+wikitext,3,wb,bpe_longest,3,200000,reached,400.0,700.0,0.7697299624788477,1,[],11.817060441684049,11.734785832330077,,,,false
+wikitext,3,wb,bpe_native,2,20000,reached,250.0,400.0,0.25842990892418166,1,[],15.406410900615686,15.334064503270557,,,,false
+wikitext,3,wb,bpe_native,2,50000,reached,700.0,1200.0,0.5103377059977651,1,[],13.669281744171155,13.585787520214684,,,,false
+wikitext,3,wb,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,3,wb,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,bpe_native,3,150000,reached,250.0,400.0,0.49692044596792684,1,[],12.355945502680749,12.266519298385573,,,,true
+wikitext,3,wb,bpe_native,3,200000,reached,700.0,1200.0,0.1751853029541476,1,[],11.819206672834351,11.735914054365997,,,,false
+wikitext,3,wb,bpe_viterbi,2,20000,reached,250.0,400.0,0.09155804445852861,1,[],15.51956320217299,15.454319381211599,,,,false
+wikitext,3,wb,bpe_viterbi,2,50000,reached,700.0,1200.0,0.1803897192833726,1,[],13.852702972091802,13.783753029535884,,,,false
+wikitext,3,wb,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,3,wb,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,bpe_viterbi,3,150000,reached,250.0,400.0,0.23572603761220506,1,[],12.385030618263286,12.290921986407957,,,,true
+wikitext,3,wb,bpe_viterbi,3,200000,reached,400.0,700.0,0.8281385253908883,1,[],11.836924187647446,11.758404167486972,,,,false
+wikitext,3,wb,unigram_longest,2,20000,reached,250.0,400.0,0.4936318097125246,1,[],15.450001932370924,15.37098352655677,,,,false
+wikitext,3,wb,unigram_longest,2,50000,reached,700.0,1200.0,0.9709026375087716,1,[],13.438348088772242,13.3344869829389,,,,false
+wikitext,3,wb,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,3,wb,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,unigram_longest,3,150000,reached,250.0,400.0,0.722015799290109,1,[],12.375867250481313,12.284982765364816,,,,true
+wikitext,3,wb,unigram_longest,3,200000,reached,700.0,1200.0,0.6012743361724999,1,[],11.822962816862892,11.741039523434772,,,,false
+wikitext,3,wb,unigram_native,2,20000,reached,250.0,400.0,0.4254159873754044,1,[],15.455637023615552,15.373241016254482,,,,false
+wikitext,3,wb,unigram_native,2,50000,reached,700.0,1200.0,0.8779536394532269,1,[],13.515309495250884,13.404078849945865,,,,false
+wikitext,3,wb,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,3,wb,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,unigram_native,3,150000,reached,250.0,400.0,0.6289811496800989,1,[],12.409707694522425,12.315161606084718,,,,true
+wikitext,3,wb,unigram_native,3,200000,reached,700.0,1200.0,0.4539819870667833,1,[],11.853901663601771,11.769059909145145,,,,false
+wikitext,3,wb,unigram_viterbi,2,20000,reached,250.0,400.0,0.4371446360328789,1,[],15.448607949498882,15.369724161042267,,,,false
+wikitext,3,wb,unigram_viterbi,2,50000,reached,700.0,1200.0,0.8851295132925548,1,[],13.509773683103015,13.402752616312522,,,,false
+wikitext,3,wb,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,3,wb,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,3,wb,unigram_viterbi,3,150000,reached,250.0,400.0,0.6584544249373632,1,[],12.409315133567269,12.313934840433415,,,,true
+wikitext,3,wb,unigram_viterbi,3,200000,reached,700.0,1200.0,0.4714414568460751,1,[],11.852893886861743,11.767933089805911,,,,false
+wikitext,4,kn,bpe_longest,2,20000,reached,250.0,400.0,0.06712356770553482,1,[],15.523730829496863,15.497126311383736,0.0019921002076470073,15.521738729289215,,false
+wikitext,4,kn,bpe_longest,2,50000,reached,700.0,1200.0,0.12751959024031967,1,[],13.790820700238854,13.746811251402976,0.0013505759343536978,13.789470124304499,,false
+wikitext,4,kn,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,4,kn,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,bpe_longest,3,150000,reached,250.0,400.0,0.20410265015812135,1,[],12.324631423218536,12.263156418019834,0.00046527531616077293,12.324166147902375,,true
+wikitext,4,kn,bpe_longest,3,200000,reached,400.0,700.0,0.793158737631733,1,[],11.769266591875644,11.709377569178573,0.0009923608543653518,11.768274231021277,,false
+wikitext,4,kn,bpe_native,2,20000,reached,250.0,400.0,0.2656464447831255,1,[],15.375116276176653,15.356064252370052,0.0005504367435224431,15.374565839433131,15.372581736835638,false
+wikitext,4,kn,bpe_native,2,50000,reached,700.0,1200.0,0.5207068931794054,1,[],13.62877432093896,13.598544135256228,0.001307990426322124,13.627466330512638,13.621494090953728,false
+wikitext,4,kn,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,4,kn,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,bpe_native,3,150000,reached,250.0,400.0,0.5337545335086696,1,[],12.304139672884233,12.241500788023195,0.0007908697604797081,12.303348803123754,12.294421491148213,true
+wikitext,4,kn,bpe_native,3,200000,reached,700.0,1200.0,0.21111004879997233,1,[],11.768758221717565,11.701509076932807,0.001318273942380089,11.767439947775186,11.754728347387477,false
+wikitext,4,kn,bpe_viterbi,2,20000,reached,250.0,400.0,0.08796394539561622,1,[],15.474406558058105,15.450114528196261,0.02193619619239386,15.45247036186571,,false
+wikitext,4,kn,bpe_viterbi,2,50000,reached,700.0,1200.0,0.1974028156855268,1,[],13.828384239654948,13.790113260972825,0.02179288893166245,13.806591350723284,,false
+wikitext,4,kn,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,4,kn,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,bpe_viterbi,3,150000,reached,250.0,400.0,0.2628477708953859,1,[],12.338588958249744,12.273275753448909,0.0015032749862328558,12.337085683263513,,true
+wikitext,4,kn,bpe_viterbi,3,200000,reached,400.0,700.0,0.8660077857928457,1,[],11.790036229868225,11.725434942776793,0.0021357314183664015,11.787900498449858,,false
+wikitext,4,kn,unigram_longest,2,20000,reached,250.0,400.0,0.37538021413689243,1,[],15.40505892565118,15.374813606437492,0.006171670168124682,15.398887255483054,,false
+wikitext,4,kn,unigram_longest,2,50000,reached,1200.0,2000.0,0.01118432305515304,1,[],13.346725599698818,13.307642606635305,0.0058995325534635865,13.340826067145352,,false
+wikitext,4,kn,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,4,kn,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,unigram_longest,3,150000,reached,250.0,400.0,0.5391844087339425,1,[],12.347902028274685,12.282250191514546,0.001582911637956719,12.346319116636728,,true
+wikitext,4,kn,unigram_longest,3,200000,reached,700.0,1200.0,0.5143956309226639,1,[],11.774145424340768,11.717167254095031,0.0018767236880300182,11.772268700652738,,false
+wikitext,4,kn,unigram_native,2,20000,reached,250.0,400.0,0.31711059095719335,1,[],15.441856776328088,15.40855024381077,0.035632980746235624,15.406223795581852,15.408577044906774,false
+wikitext,4,kn,unigram_native,2,50000,reached,700.0,1200.0,0.9311560639744828,1,[],13.428791182315832,13.387563597142545,0.029513542030722446,13.399277640285108,13.392088985358814,false
+wikitext,4,kn,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,4,kn,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,unigram_native,3,150000,reached,250.0,400.0,0.45804565514699325,1,[],12.38709334823766,12.318321411595136,0.0029591208572814763,12.384134227380375,12.378462136440818,true
+wikitext,4,kn,unigram_native,3,200000,reached,700.0,1200.0,0.4040995109432317,1,[],11.80754278283564,11.7478665156838,0.003577207239383686,11.803965575596255,11.793737414851353,false
+wikitext,4,kn,unigram_viterbi,2,20000,reached,250.0,400.0,0.33356609346843236,1,[],15.444914488391147,15.409917195782823,0.034240396704600495,15.410674091686545,,false
+wikitext,4,kn,unigram_viterbi,2,50000,reached,700.0,1200.0,0.9483764884176455,1,[],13.420751757944815,13.383760252450458,0.02928091628720108,13.391470841657615,,false
+wikitext,4,kn,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,4,kn,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,4,kn,unigram_viterbi,3,150000,reached,250.0,400.0,0.4933975386019125,1,[],12.39424852301318,12.322798634337367,0.002412228827360849,12.39183629418582,,true
+wikitext,4,kn,unigram_viterbi,3,200000,reached,700.0,1200.0,0.4228699740954469,1,[],11.808003521848047,11.748766001838,0.0035217523085986175,11.80448176953945,,false
+wikitext,4,wb,bpe_longest,2,20000,reached,250.0,400.0,0.06712356770553482,1,[],15.523489154274209,15.496915566867418,,,,false
+wikitext,4,wb,bpe_longest,2,50000,reached,700.0,1200.0,0.12751959024031967,1,[],13.792783184947645,13.748532014586422,,,,false
+wikitext,4,wb,bpe_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,4,wb,bpe_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,bpe_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,bpe_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,bpe_longest,3,150000,reached,250.0,400.0,0.20410265015812135,1,[],12.36397413064565,12.299796243494363,,,,true
+wikitext,4,wb,bpe_longest,3,200000,reached,400.0,700.0,0.793158737631733,1,[],11.827211766779369,11.759774022699002,,,,false
+wikitext,4,wb,bpe_native,2,20000,reached,250.0,400.0,0.2656464447831255,1,[],15.374951100656686,15.35703229222891,,,,false
+wikitext,4,wb,bpe_native,2,50000,reached,700.0,1200.0,0.5207068931794054,1,[],13.630388848182957,13.600499404983845,,,,false
+wikitext,4,wb,bpe_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,4,wb,bpe_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,bpe_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,bpe_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,bpe_native,3,150000,reached,250.0,400.0,0.5337545335086696,1,[],12.341859545553138,12.277392203023616,,,,true
+wikitext,4,wb,bpe_native,3,200000,reached,700.0,1200.0,0.21111004879997233,1,[],11.820901763794627,11.749125124549108,,,,false
+wikitext,4,wb,bpe_viterbi,2,20000,reached,250.0,400.0,0.08796394539561622,1,[],15.474432968425003,15.45087424325952,,,,false
+wikitext,4,wb,bpe_viterbi,2,50000,reached,700.0,1200.0,0.1974028156855268,1,[],13.829936360202364,13.79232377572524,,,,false
+wikitext,4,wb,bpe_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,4,wb,bpe_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,bpe_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,bpe_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,bpe_viterbi,3,150000,reached,250.0,400.0,0.2628477708953859,1,[],12.377318503195829,12.309332120676007,,,,true
+wikitext,4,wb,bpe_viterbi,3,200000,reached,400.0,700.0,0.8660077857928457,1,[],11.84483868633287,11.77595416986446,,,,false
+wikitext,4,wb,unigram_longest,2,20000,reached,250.0,400.0,0.37538021413689243,1,[],15.405435203650512,15.374303685213144,,,,false
+wikitext,4,wb,unigram_longest,2,50000,reached,1200.0,2000.0,0.01118432305515304,1,[],13.350497640337725,13.309954371422574,,,,false
+wikitext,4,wb,unigram_longest,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,4,wb,unigram_longest,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,unigram_longest,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,unigram_longest,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,unigram_longest,3,150000,reached,250.0,400.0,0.5391844087339425,1,[],12.385531040989157,12.3160610278448,,,,true
+wikitext,4,wb,unigram_longest,3,200000,reached,700.0,1200.0,0.5143956309226639,1,[],11.828332177535035,11.76102750117726,,,,false
+wikitext,4,wb,unigram_native,2,20000,reached,250.0,400.0,0.31711059095719335,1,[],15.44232058410596,15.408771767683247,,,,false
+wikitext,4,wb,unigram_native,2,50000,reached,700.0,1200.0,0.9311560639744828,1,[],13.43257084239088,13.390331724822735,,,,false
+wikitext,4,wb,unigram_native,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,4,wb,unigram_native,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,unigram_native,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,unigram_native,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,unigram_native,3,150000,reached,250.0,400.0,0.45804565514699325,1,[],12.42284361456579,12.352633778741936,,,,true
+wikitext,4,wb,unigram_native,3,200000,reached,700.0,1200.0,0.4040995109432317,1,[],11.862337902949452,11.794042150780339,,,,false
+wikitext,4,wb,unigram_viterbi,2,20000,reached,250.0,400.0,0.33356609346843236,1,[],15.445441077496362,15.410100272655756,,,,false
+wikitext,4,wb,unigram_viterbi,2,50000,reached,700.0,1200.0,0.9483764884176455,1,[],13.42439280946515,13.386543259781735,,,,false
+wikitext,4,wb,unigram_viterbi,2,150000,not reached,,,,0,[],,,,,,true
+wikitext,4,wb,unigram_viterbi,2,200000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,unigram_viterbi,3,20000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,unigram_viterbi,3,50000,not reached,,,,0,[],,,,,,false
+wikitext,4,wb,unigram_viterbi,3,150000,reached,250.0,400.0,0.4933975386019125,1,[],12.429860776847324,12.356663438065867,,,,true
+wikitext,4,wb,unigram_viterbi,3,200000,reached,700.0,1200.0,0.4228699740954469,1,[],11.862537878350224,11.79484531895671,,,,false

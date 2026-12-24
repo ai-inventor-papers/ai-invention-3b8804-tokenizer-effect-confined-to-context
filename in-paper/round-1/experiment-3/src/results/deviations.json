@@ -1,0 +1,9 @@
+[
+  "The order-3, 200,000 stored-n-gram budget was not reached on Gutenberg: even after adding vocabulary size 9000, models saturated at 176,000-189,000 stored n-grams, so that cell is reported as not reached and Gutenberg has 6 of the 9 primary tests (Holm correction still uses 9). Prediction 2 and the rival explanation were therefore judged on the reached budgets only.",
+  "An exploratory budget of 150,000 stored n-grams at order 3 was added after seeing the Gutenberg shortfall; it is labelled exploratory and used for no prediction.",
+  "Per-document word counts are stored as one Parquet file per corpus and replicate (in data/doc_counts/), not as a single file.",
+  "Per-test-document losses are stored inside the JSON-lines result rows, not as separate .npz files.",
+  "The Witten-Bell robustness check is not available for the all-segmentations score, which was computed with Kneser-Ney only.",
+  "Tolerances the plan did not fix were chosen by us: the sampler frequency test passes if |z| <= 4.5 (largest observed 3.01), and tuned Kneser-Ney is considered not much worse than Witten-Bell if the development-set difference is at most 0.05 bits (observed at most 0.0006).",
+  "The discount-sensitivity check rescales one tokenizer's discounts at a time, not both simultaneously."
+]

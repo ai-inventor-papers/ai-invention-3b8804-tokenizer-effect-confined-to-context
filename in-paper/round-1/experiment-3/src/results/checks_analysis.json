@@ -1,0 +1,146 @@
+[
+ {
+  "name": "decomposition_identity_max_error",
+  "value": 1.7763568394002505e-15,
+  "limit": 1e-09,
+  "pass": true
+ },
+ {
+  "name": "canonical_identity_max_error",
+  "value": 3.0808688933348094e-15,
+  "limit": 1e-09,
+  "pass": true
+ },
+ {
+  "name": "bootstrap_point_estimate_max_error",
+  "value": 3.353521627058598e-11,
+  "limit": 1e-06,
+  "pass": true
+ },
+ {
+  "name": "marginal_min_gain_bits",
+  "value": -2.842170943040401e-14,
+  "limit": -1.5e-12,
+  "pass": true
+ },
+ {
+  "name": "kn_dev_minus_start_max",
+  "value": 1.4210854715202004e-14,
+  "limit": 1e-09,
+  "pass": true
+ },
+ {
+  "name": "kn_minus_wb_dev_max",
+  "value": 0.0005506542173883133,
+  "limit": 0.05,
+  "pass": true
+ },
+ {
+  "name": "rows_with_discount_on_bound",
+  "value": 812,
+  "limit": null,
+  "pass": null
+ },
+ {
+  "name": "rows_with_powell_fallback",
+  "value": 0,
+  "limit": null,
+  "pass": null
+ },
+ {
+  "name": "total_capped_samples",
+  "value": 0,
+  "limit": null,
+  "pass": null
+ },
+ {
+  "name": "primary_not_reached",
+  "value": 30,
+  "limit": 0,
+  "pass": false
+ },
+ {
+  "name": "multiple_crossings_count",
+  "value": 0,
+  "limit": null,
+  "pass": null
+ },
+ {
+  "name": "grid_rows_present",
+  "value": 3020,
+  "limit": 3020,
+  "pass": true
+ },
+ {
+  "name": "marginal_rows_present",
+  "value": 480,
+  "limit": 480,
+  "pass": true
+ },
+ {
+  "name": "pilot_CE_bpe_order1",
+  "value": 17.5599731979,
+  "limit": "17.3 +- 0.5",
+  "pass": true
+ },
+ {
+  "name": "pilot_CE_bpe_order2",
+  "value": 13.4241131716,
+  "limit": "13.55 +- 0.5",
+  "pass": true
+ },
+ {
+  "name": "pilot_S_bpe_order2",
+  "value": 53443,
+  "limit": "50000 +- 20%",
+  "pass": true
+ },
+ {
+  "name": "pilot_CE_bpe_order3",
+  "value": 11.6307975071,
+  "limit": "11.75 +- 0.5",
+  "pass": true
+ },
+ {
+  "name": "pilot_S_bpe_order3",
+  "value": 216733,
+  "limit": "210000 +- 20%",
+  "pass": true
+ },
+ {
+  "name": "pilot_CE_unigram_order1",
+  "value": 16.8731374654,
+  "limit": "17.3 +- 0.5",
+  "pass": true
+ },
+ {
+  "name": "pilot_CE_unigram_order2",
+  "value": 13.5110861093,
+  "limit": "13.55 +- 0.5",
+  "pass": true
+ },
+ {
+  "name": "pilot_S_unigram_order2",
+  "value": 47744,
+  "limit": "50000 +- 20%",
+  "pass": true
+ },
+ {
+  "name": "pilot_CE_unigram_order3",
+  "value": 11.7080611367,
+  "limit": "11.75 +- 0.5",
+  "pass": true
+ },
+ {
+  "name": "pilot_S_unigram_order3",
+  "value": 210046,
+  "limit": "210000 +- 20%",
+  "pass": true
+ },
+ {
+  "name": "pchip_vs_linear_max_abs_diff_primary",
+  "value": 0.016213980495844993,
+  "limit": 0.02,
+  "pass": true
+ }
+]

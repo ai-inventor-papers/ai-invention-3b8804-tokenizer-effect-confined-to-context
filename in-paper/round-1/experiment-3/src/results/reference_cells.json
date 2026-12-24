@@ -1,0 +1,56 @@
+{
+ "corpus": "wikitext",
+ "rep": 0,
+ "settings_id": "91f8bd6d72d4",
+ "train_hash": "09680be70dca1c8830fce5119e009dc2ecb77a3e3e5c5f1434447c18a7a490cb",
+ "cells": [
+  {
+   "condition": "bpe_native",
+   "V": 1000,
+   "n": 1,
+   "smoothing": "wb",
+   "S": 1000,
+   "CE": 17.5599731979
+  },
+  {
+   "condition": "bpe_native",
+   "V": 1000,
+   "n": 2,
+   "smoothing": "wb",
+   "S": 53443,
+   "CE": 13.4241131716
+  },
+  {
+   "condition": "bpe_native",
+   "V": 1000,
+   "n": 3,
+   "smoothing": "wb",
+   "S": 216733,
+   "CE": 11.6307975071
+  },
+  {
+   "condition": "unigram_native",
+   "V": 1000,
+   "n": 1,
+   "smoothing": "wb",
+   "S": 1000,
+   "CE": 16.8731374654
+  },
+  {
+   "condition": "unigram_native",
+   "V": 1000,
+   "n": 2,
+   "smoothing": "wb",
+   "S": 47744,
+   "CE": 13.5110861093
+  },
+  {
+   "condition": "unigram_native",
+   "V": 1000,
+   "n": 3,
+   "smoothing": "wb",
+   "S": 210046,
+   "CE": 11.7080611367
+  }
+ ]
+}

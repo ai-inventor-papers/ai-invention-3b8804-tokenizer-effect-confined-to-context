@@ -1,0 +1,119 @@
+{
+ "P1": {
+  "wikitext": {
+   "outcome": "holds",
+   "mean_G": 0.162827194948245,
+   "mean_vocab_viterbi": 0.3568736048371942,
+   "mean_vocab_longest": 0.4018169942318444,
+   "ratio_viterbi": 2.19173219160735,
+   "ratio_longest": 2.467751129407854,
+   "share_viterbi_per_replicate": {
+    "0": 2.1245675861551474,
+    "1": 2.3281014923516707,
+    "2": 2.308995267281859,
+    "3": 2.2168212610338,
+    "4": 2.0383342541609104
+   },
+   "n_replicates": 5,
+   "n_replicates_share_ge_0.70": 5,
+   "n_required": 4
+  },
+  "gutenberg": {
+   "outcome": "holds",
+   "mean_G": 0.17532485642136528,
+   "mean_vocab_viterbi": 0.2650796188104163,
+   "mean_vocab_longest": 0.268951261963117,
+   "ratio_viterbi": 1.5119340418756129,
+   "ratio_longest": 1.5340167244554055,
+   "share_viterbi_per_replicate": {
+    "0": 1.5535847276855201,
+    "1": 1.4746336755018803,
+    "2": 1.5000504331783278,
+    "3": 1.5956608085302844,
+    "4": 1.4537759460026554
+   },
+   "n_replicates": 5,
+   "n_replicates_share_ge_0.70": 5,
+   "n_required": 4
+  }
+ },
+ "P2": {
+  "wikitext": {
+   "outcome": "holds",
+   "budgets_tested": 3,
+   "positive_at_all_reached": true,
+   "within_range_at_order2": true,
+   "canonical_widens_where_unigram_better": true,
+   "cells": {
+    "n2_S20000": {
+     "mean_neg_G_C": 0.036810027082387606,
+     "mean_G": -0.06471725980989618,
+     "mean_G_can": -0.027907232727507746,
+     "positive": true,
+     "within_0.02_0.04": true,
+     "canonical_widens_lead": null
+    },
+    "n2_S50000": {
+     "mean_neg_G_C": 0.02931297661177738,
+     "mean_G": 0.162827194948245,
+     "mean_G_can": 0.1921401715600215,
+     "positive": true,
+     "within_0.02_0.04": true,
+     "canonical_widens_lead": true
+    },
+    "n3_S200000": {
+     "mean_neg_G_C": 0.0028220068595573604,
+     "mean_G": -0.034057761804355734,
+     "mean_G_can": -0.031235754944798088,
+     "positive": true,
+     "within_0.02_0.04": null,
+     "canonical_widens_lead": null
+    }
+   }
+  },
+  "gutenberg": {
+   "outcome": "fails",
+   "budgets_tested": 2,
+   "positive_at_all_reached": true,
+   "within_range_at_order2": false,
+   "canonical_widens_where_unigram_better": true,
+   "cells": {
+    "n2_S20000": {
+     "mean_neg_G_C": 0.022565524382733536,
+     "mean_G": -0.022891090136542048,
+     "mean_G_can": -0.000325565753808732,
+     "positive": true,
+     "within_0.02_0.04": true,
+     "canonical_widens_lead": null
+    },
+    "n2_S50000": {
+     "mean_neg_G_C": 0.0130932622488568,
+     "mean_G": 0.17532485642136528,
+     "mean_G_can": 0.18841811867022215,
+     "positive": true,
+     "within_0.02_0.04": false,
+     "canonical_widens_lead": true
+    }
+   }
+  }
+ },
+ "rival": {
+  "outcome": "not supported",
+  "cells_inside": {
+   "wikitext": {
+    "primary_inside": 0,
+    "primary_total": 3,
+    "primary_available": 3,
+    "equal_V_inside": 2,
+    "equal_V_total": 16
+   },
+   "gutenberg": {
+    "primary_inside": 0,
+    "primary_total": 3,
+    "primary_available": 2,
+    "equal_V_inside": 3,
+    "equal_V_total": 18
+   }
+  }
+ }
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "name": "pilot_C_bpe_order2_V1200",
+  "value": 0.9990879325818394,
+  "limit": "0.999 +- 0.01",
+  "pass": true
+ },
+ {
+  "name": "pilot_C_unigram_order2_V1200",
+  "value": 0.97997,
+  "limit": "0.975 +- 0.015",
+  "pass": true
+ },
+ {
+  "name": "pilot_equal_V_direction",
+  "value": 3,
+  "limit": 3,
+  "pass": true
+ },
+ {
+  "name": "trainer_vocabulary_size_max_abs_diff",
+  "value": 0,
+  "limit": 0,
+  "pass": true
+ },
+ {
+  "name": "unigram_viterbi_share_tokens_segmented_differently_max",
+  "value": 0.03960962460063898,
+  "limit": null,
+  "pass": null
+ }
+]

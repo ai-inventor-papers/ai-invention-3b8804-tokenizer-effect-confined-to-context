@@ -1,0 +1,381 @@
+raw rows: 3710; grid 3200, marginal 510
+CE = sum(doc_loss)/sum(doc_words), all grid rows (max err) | 0 | 1.79e-11 | OK
+CE_all = sum(doc_loss_all)/sum(doc_words) (max err) | 0 | 1.71e-11 | OK
+
+=== 1. From-scratch modified Kneser-Ney recomputation ===
+own KN wikitext r0 bpe_native V=700 n=2: CE | 13.92113444 | 13.92113444 (max per-doc loss diff 5.0e-07, doc words equal True) | OK
+own KN wikitext r0 bpe_native V=700 n=2: S | 43142 | 43142 | OK
+own KN wikitext r0 bpe_native V=700 n=3: CE | 11.71401196 | 11.71401196 (max per-doc loss diff 5.0e-07, doc words equal True) | OK
+own KN wikitext r0 bpe_native V=700 n=3: S | 199639 | 199639 | OK
+own KN wikitext r0 unigram_native V=700 n=2: CE | 13.96719648 | 13.96719648 (max per-doc loss diff 5.0e-07, doc words equal True) | OK
+own KN wikitext r0 unigram_native V=700 n=2: S | 39586 | 39586 | OK
+own KN wikitext r0 unigram_native V=700 n=3: CE | 11.77456428 | 11.77456428 (max per-doc loss diff 5.0e-07, doc words equal True) | OK
+own KN wikitext r0 unigram_native V=700 n=3: S | 196791 | 196791 | OK
+own KN gutenberg r2 bpe_native V=1200 n=2: CE | 11.52702943 | 11.52702943 (max per-doc loss diff 5.0e-07, doc words equal True) | OK
+own KN gutenberg r2 bpe_native V=1200 n=2: S | 43594 | 43594 | OK
+own KN gutenberg r2 bpe_native V=1200 n=3: CE | 10.46255863 | 10.46255863 (max per-doc loss diff 5.0e-07, doc words equal True) | OK
+own KN gutenberg r2 bpe_native V=1200 n=3: S | 145561 | 145561 | OK
+own KN gutenberg r2 unigram_native V=1200 n=2: CE | 11.64643841 | 11.64643841 (max per-doc loss diff 5.0e-07, doc words equal True) | OK
+own KN gutenberg r2 unigram_native V=1200 n=2: S | 36398 | 36398 | OK
+own KN gutenberg r2 unigram_native V=1200 n=3: CE | 10.53331851 | 10.53331851 (max per-doc loss diff 5.0e-07, doc words equal True) | OK
+own KN gutenberg r2 unigram_native V=1200 n=3: S | 134684 | 134684 | OK
+
+=== All recomputed matched-size contrasts (mean [95% CI] verdict) ===
+  wikitext (2, 20000) gap: -0.0647 [-0.1401,+0.0107] 90%[-0.1226,-0.0068] undecided reps=[-0.0488, -0.1626, 0.0037, -0.0491, -0.0667]
+  wikitext (2, 20000) vocab: +0.0363 [-0.0373,+0.1098] 90%[-0.0202,+0.0928] undecided reps=[0.0461, -0.06, 0.0948, 0.0711, 0.0295]
+  wikitext (2, 20000) seg: -0.1010 [-0.1153,-0.0867] 90%[-0.1120,-0.0900] neg reps=[-0.0949, -0.1026, -0.0911, -0.1202, -0.0962]
+  wikitext (2, 20000) vocab_longest: +0.0987 [+0.0304,+0.1670] 90%[+0.0463,+0.1511] pos reps=[0.1285, 0.0057, 0.145, 0.0956, 0.1187]
+  wikitext (2, 20000) seg_longest: -0.1634 [-0.1877,-0.1391] 90%[-0.1821,-0.1447] neg reps=[-0.1773, -0.1683, -0.1414, -0.1447, -0.1854]
+  wikitext (2, 20000) gall: -0.0305 [-0.1052,+0.0441] 90%[-0.0878,+0.0267] undecided reps=[-0.0116, -0.1258, 0.0389, -0.0182, -0.036]
+  wikitext (2, 20000) gmgall: -0.0342 [-0.0380,-0.0303] 90%[-0.0371,-0.0312] neg reps=[-0.0371, -0.0368, -0.0353, -0.0309, -0.0307]
+  wikitext (2, 20000) gain_bpe: +0.0022 [+0.0018,+0.0025] 90%[+0.0019,+0.0024] equivalent reps=[0.0017, 0.0022, 0.0021, 0.0022, 0.0025]
+  wikitext (2, 20000) gain_uni: +0.0363 [+0.0327,+0.0399] 90%[+0.0335,+0.0391] pos reps=[0.0389, 0.039, 0.0373, 0.0332, 0.0333]
+  wikitext (2, 20000) mass: +0.0368 [+0.0342,+0.0394] 90%[+0.0348,+0.0388] pos reps=[0.0382, 0.0397, 0.036, 0.035, 0.0351]
+  wikitext (2, 20000) gcanon: -0.0279 [-0.1016,+0.0458] 90%[-0.0845,+0.0287] undecided reps=[-0.0105, -0.1229, 0.0397, -0.0141, -0.0317]
+  wikitext (2, 50000) gap: +0.1628 [+0.1359,+0.1898] 90%[+0.1421,+0.1835] pos reps=[0.1614, 0.1438, 0.1536, 0.1553, 0.2]
+  wikitext (2, 50000) vocab: +0.3569 [+0.3206,+0.3932] 90%[+0.3290,+0.3848] pos reps=[0.343, 0.3348, 0.3547, 0.3443, 0.4076]
+  wikitext (2, 50000) seg: -0.1940 [-0.2069,-0.1812] 90%[-0.2039,-0.1842] neg reps=[-0.1815, -0.191, -0.2011, -0.189, -0.2076]
+  wikitext (2, 50000) vocab_longest: +0.4018 [+0.3693,+0.4343] 90%[+0.3768,+0.4268] pos reps=[0.409, 0.3776, 0.39, 0.3884, 0.4441]
+  wikitext (2, 50000) seg_longest: -0.2390 [-0.2470,-0.2310] 90%[-0.2451,-0.2328] neg reps=[-0.2475, -0.2338, -0.2364, -0.2331, -0.2441]
+  wikitext (2, 50000) gall: +0.1904 [+0.1622,+0.2186] 90%[+0.1688,+0.2120] pos reps=[0.1891, 0.1715, 0.1803, 0.1815, 0.2294]
+  wikitext (2, 50000) gmgall: -0.0276 [-0.0291,-0.0260] 90%[-0.0287,-0.0264] neg reps=[-0.0277, -0.0277, -0.0267, -0.0262, -0.0294]
+  wikitext (2, 50000) gain_bpe: +0.0069 [+0.0062,+0.0076] 90%[+0.0064,+0.0075] equivalent reps=[0.006, 0.0073, 0.0068, 0.0073, 0.0073]
+  wikitext (2, 50000) gain_uni: +0.0345 [+0.0328,+0.0362] 90%[+0.0332,+0.0358] pos reps=[0.0337, 0.035, 0.0335, 0.0336, 0.0367]
+  wikitext (2, 50000) mass: +0.0293 [+0.0279,+0.0308] 90%[+0.0282,+0.0304] pos reps=[0.0297, 0.0297, 0.0309, 0.0281, 0.0282]
+  wikitext (2, 50000) gcanon: +0.1921 [+0.1659,+0.2184] 90%[+0.1720,+0.2123] pos reps=[0.1911, 0.1735, 0.1845, 0.1834, 0.2282]
+  wikitext (3, 200000) gap: -0.0341 [-0.0394,-0.0287] 90%[-0.0382,-0.0299] neg reps=[-0.0373, -0.0289, -0.0302, -0.0351, -0.0388]
+  wikitext (3, 200000) vocab: -0.0137 [-0.0220,-0.0053] 90%[-0.0201,-0.0073] neg reps=[-0.017, -0.0075, -0.0054, -0.0204, -0.018]
+  wikitext (3, 200000) seg: -0.0204 [-0.0249,-0.0159] 90%[-0.0239,-0.0169] neg reps=[-0.0203, -0.0214, -0.0247, -0.0147, -0.0208]
+  wikitext (3, 200000) vocab_longest: +0.0002 [-0.0077,+0.0080] 90%[-0.0058,+0.0062] equivalent reps=[0.0028, 0.0071, 0.0037, -0.0079, -0.0049]
+  wikitext (3, 200000) seg_longest: -0.0342 [-0.0401,-0.0284] 90%[-0.0387,-0.0297] neg reps=[-0.0401, -0.036, -0.0339, -0.0271, -0.0339]
+  wikitext (3, 200000) gall: -0.0316 [-0.0380,-0.0252] 90%[-0.0365,-0.0267] neg reps=[-0.0334, -0.0282, -0.0255, -0.0319, -0.039]
+  wikitext (3, 200000) gmgall: -0.0025 [-0.0051,+0.0002] 90%[-0.0045,-0.0004] equivalent reps=[-0.0039, -0.0007, -0.0047, -0.0032, 0.0002]
+  wikitext (3, 200000) gain_bpe: +0.0103 [+0.0072,+0.0133] 90%[+0.0079,+0.0126] equivalent reps=[0.0076, 0.0111, 0.009, 0.0097, 0.014]
+  wikitext (3, 200000) gain_uni: +0.0127 [+0.0114,+0.0140] 90%[+0.0117,+0.0137] equivalent reps=[0.0114, 0.0119, 0.0137, 0.0128, 0.0138]
+  wikitext (3, 200000) mass: +0.0028 [+0.0024,+0.0032] 90%[+0.0025,+0.0031] equivalent reps=[0.0029, 0.0031, 0.0031, 0.0028, 0.0023]
+  wikitext (3, 200000) gcanon: -0.0312 [-0.0370,-0.0255] 90%[-0.0356,-0.0268] neg reps=[-0.0344, -0.0259, -0.0271, -0.0323, -0.0365]
+  wikitext (3, 150000) gap: -0.0598 [-0.0835,-0.0360] 90%[-0.0780,-0.0415] neg reps=[-0.0617, -0.0689, -0.0315, -0.0537, -0.083]
+  wikitext (3, 150000) vocab: -0.0338 [-0.0569,-0.0108] 90%[-0.0515,-0.0162] neg reps=[-0.0363, -0.0448, -0.0076, -0.0248, -0.0557]
+  wikitext (3, 150000) seg: -0.0259 [-0.0286,-0.0232] 90%[-0.0280,-0.0239] neg reps=[-0.0254, -0.0241, -0.0239, -0.029, -0.0273]
+  wikitext (3, 150000) vocab_longest: -0.0083 [-0.0230,+0.0064] 90%[-0.0196,+0.0030] equivalent reps=[-0.0062, -0.0149, 0.0084, -0.0055, -0.0233]
+  wikitext (3, 150000) seg_longest: -0.0515 [-0.0610,-0.0420] 90%[-0.0588,-0.0442] neg reps=[-0.0555, -0.054, -0.0399, -0.0483, -0.0597]
+  wikitext (3, 150000) gall: -0.0580 [-0.0836,-0.0325] 90%[-0.0776,-0.0384] neg reps=[-0.0596, -0.0672, -0.0284, -0.0508, -0.084]
+  wikitext (3, 150000) gmgall: -0.0018 [-0.0039,+0.0003] 90%[-0.0034,-0.0001] equivalent reps=[-0.0021, -0.0017, -0.0031, -0.0029, 0.0011]
+  wikitext (3, 150000) gain_bpe: +0.0063 [+0.0038,+0.0088] 90%[+0.0043,+0.0082] equivalent reps=[0.0044, 0.0063, 0.0054, 0.0056, 0.0097]
+  wikitext (3, 150000) gain_uni: +0.0080 [+0.0070,+0.0091] 90%[+0.0072,+0.0089] equivalent reps=[0.0066, 0.008, 0.0085, 0.0085, 0.0086]
+  wikitext (3, 150000) mass: +0.0024 [+0.0021,+0.0028] 90%[+0.0021,+0.0027] equivalent reps=[0.0021, 0.0026, 0.0027, 0.0024, 0.0022]
+  wikitext (3, 150000) gcanon: -0.0574 [-0.0813,-0.0334] 90%[-0.0758,-0.0390] neg reps=[-0.0596, -0.0664, -0.0288, -0.0513, -0.0808]
+  gutenberg (2, 20000) gap: -0.0229 [-0.0860,+0.0402] 90%[-0.0713,+0.0256] undecided reps=[-0.0703, 0.0088, -0.0772, -0.0168, 0.0411]
+  gutenberg (2, 20000) vocab: +0.0805 [+0.0211,+0.1399] 90%[+0.0349,+0.1261] undecided reps=[0.0331, 0.1118, 0.0336, 0.0826, 0.1414]
+  gutenberg (2, 20000) seg: -0.1034 [-0.1089,-0.0979] 90%[-0.1076,-0.0991] neg reps=[-0.1034, -0.103, -0.1107, -0.0994, -0.1004]
+  gutenberg (2, 20000) vocab_longest: +0.0850 [+0.0364,+0.1336] 90%[+0.0477,+0.1223] pos reps=[0.0436, 0.0971, 0.0492, 0.0968, 0.1384]
+  gutenberg (2, 20000) seg_longest: -0.1079 [-0.1266,-0.0892] 90%[-0.1223,-0.0935] neg reps=[-0.1139, -0.0883, -0.1264, -0.1136, -0.0973]
+  gutenberg (2, 20000) gall: -0.0038 [-0.0654,+0.0578] 90%[-0.0511,+0.0435] undecided reps=[-0.048, 0.0264, -0.058, 0.0011, 0.0596]
+  gutenberg (2, 20000) gmgall: -0.0191 [-0.0214,-0.0168] 90%[-0.0209,-0.0173] neg reps=[-0.0223, -0.0175, -0.0192, -0.0179, -0.0186]
+  gutenberg (2, 20000) gain_bpe: +0.0020 [+0.0015,+0.0025] 90%[+0.0017,+0.0024] equivalent reps=[0.0023, 0.0025, 0.0016, 0.0019, 0.0017]
+  gutenberg (2, 20000) gain_uni: +0.0211 [+0.0187,+0.0236] 90%[+0.0192,+0.0230] pos reps=[0.0246, 0.0201, 0.0208, 0.0198, 0.0203]
+  gutenberg (2, 20000) mass: +0.0226 [+0.0204,+0.0247] 90%[+0.0209,+0.0242] pos reps=[0.0228, 0.0212, 0.0252, 0.0229, 0.0208]
+  gutenberg (2, 20000) gcanon: -0.0003 [-0.0615,+0.0609] 90%[-0.0473,+0.0467] undecided reps=[-0.0475, 0.03, -0.052, 0.006, 0.0618]
+  gutenberg (2, 50000) gap: +0.1753 [+0.1565,+0.1942] 90%[+0.1608,+0.1898] pos reps=[0.1568, 0.1844, 0.1761, 0.1645, 0.1948]
+  gutenberg (2, 50000) vocab: +0.2651 [+0.2470,+0.2831] 90%[+0.2512,+0.2789] pos reps=[0.2436, 0.2719, 0.2642, 0.2624, 0.2833]
+  gutenberg (2, 50000) seg: -0.0898 [-0.0955,-0.0840] 90%[-0.0942,-0.0853] neg reps=[-0.0868, -0.0875, -0.0881, -0.098, -0.0884]
+  gutenberg (2, 50000) vocab_longest: +0.2690 [+0.2582,+0.2797] 90%[+0.2607,+0.2772] pos reps=[0.2539, 0.2739, 0.2741, 0.2693, 0.2735]
+  gutenberg (2, 50000) seg_longest: -0.0936 [-0.1060,-0.0812] 90%[-0.1032,-0.0841] neg reps=[-0.0971, -0.0895, -0.098, -0.1049, -0.0786]
+  gutenberg (2, 50000) gall: +0.1856 [+0.1686,+0.2027] 90%[+0.1725,+0.1987] pos reps=[0.1698, 0.1918, 0.1871, 0.175, 0.2044]
+  gutenberg (2, 50000) gmgall: -0.0103 [-0.0128,-0.0078] 90%[-0.0123,-0.0084] equivalent reps=[-0.013, -0.0074, -0.011, -0.0106, -0.0096]
+  gutenberg (2, 50000) gain_bpe: +0.0069 [+0.0059,+0.0080] 90%[+0.0061,+0.0077] equivalent reps=[0.0075, 0.0078, 0.0063, 0.0072, 0.0058]
+  gutenberg (2, 50000) gain_uni: +0.0172 [+0.0145,+0.0199] 90%[+0.0152,+0.0193] equivalent reps=[0.0205, 0.0152, 0.0173, 0.0177, 0.0154]
+  gutenberg (2, 50000) mass: +0.0131 [+0.0116,+0.0146] 90%[+0.0119,+0.0142] equivalent reps=[0.0136, 0.0121, 0.0143, 0.0139, 0.0116]
+  gutenberg (2, 50000) gcanon: +0.1884 [+0.1707,+0.2061] 90%[+0.1748,+0.2020] pos reps=[0.1705, 0.1964, 0.1904, 0.1784, 0.2064]
+  gutenberg (3, 150000) gap: -0.0126 [-0.0160,-0.0092] 90%[-0.0152,-0.0100] equivalent reps=[-0.0108, -0.0127, -0.0091, -0.0146, -0.0158]
+  gutenberg (3, 150000) vocab: -0.0086 [-0.0125,-0.0046] 90%[-0.0116,-0.0055] equivalent reps=[-0.0057, -0.0113, -0.0099, -0.0047, -0.0112]
+  gutenberg (3, 150000) seg: -0.0040 [-0.0091,+0.0011] 90%[-0.0079,-0.0001] equivalent reps=[-0.0051, -0.0014, 0.0009, -0.0099, -0.0046]
+  gutenberg (3, 150000) vocab_longest: -0.0066 [-0.0138,+0.0006] 90%[-0.0121,-0.0011] equivalent reps=[0.0001, -0.0098, -0.0082, -0.0015, -0.0137]
+  gutenberg (3, 150000) seg_longest: -0.0060 [-0.0129,+0.0010] 90%[-0.0113,-0.0006] equivalent reps=[-0.0109, -0.0029, -0.0008, -0.0131, -0.0021]
+  gutenberg (3, 150000) gall: -0.0104 [-0.0139,-0.0070] 90%[-0.0131,-0.0078] equivalent reps=[-0.0093, -0.0112, -0.0063, -0.0133, -0.0122]
+  gutenberg (3, 150000) gmgall: -0.0021 [-0.0033,-0.0009] 90%[-0.0031,-0.0012] equivalent reps=[-0.0015, -0.0015, -0.0028, -0.0013, -0.0035]
+  gutenberg (3, 150000) gain_bpe: +0.0073 [+0.0053,+0.0094] 90%[+0.0057,+0.0089] equivalent reps=[0.0098, 0.0075, 0.0062, 0.0077, 0.0055]
+  gutenberg (3, 150000) gain_uni: +0.0095 [+0.0081,+0.0108] 90%[+0.0085,+0.0105] equivalent reps=[0.0114, 0.009, 0.0089, 0.009, 0.009]
+  gutenberg (3, 150000) mass: +0.0012 [+0.0010,+0.0015] 90%[+0.0010,+0.0014] equivalent reps=[0.0011, 0.0015, 0.0011, 0.0014, 0.0011]
+  gutenberg (3, 150000) gcanon: -0.0113 [-0.0146,-0.0080] 90%[-0.0139,-0.0088] equivalent reps=[-0.0097, -0.0112, -0.008, -0.0132, -0.0146]
+
+=== 2. Claims: claim | published | recomputed | OK/MISMATCH ===
+table WikiText (2, 20000) BPE CE | 15.378 | 15.37767 | OK
+table WikiText (2, 20000) Uni CE | 15.442 | 15.44239 | OK
+table WikiText (2, 20000) gap | -0.065 | -0.06472 | OK
+table WikiText (2, 20000) vocab term | 0.036 | 0.03628 | OK
+table WikiText (2, 20000) seg term | -0.101 | -0.10100 | OK
+table WikiText (2, 20000) gap all-seg | -0.031 | -0.03055 | OK
+table WikiText (2, 20000) gap CI lo | -0.140 | -0.14014 | OK
+table WikiText (2, 20000) gap CI hi | 0.011 | 0.01070 | OK
+table WikiText (2, 20000) gap verdict | undecided | undecided | OK
+table WikiText (2, 20000) vocab verdict | undecided | undecided | OK
+table WikiText (2, 20000) seg verdict | neg | neg | OK
+table WikiText (2, 50000) BPE CE | 13.630 | 13.62982 | OK
+table WikiText (2, 50000) Uni CE | 13.467 | 13.46699 | OK
+table WikiText (2, 50000) gap | 0.163 | 0.16283 | OK
+table WikiText (2, 50000) vocab term | 0.357 | 0.35687 | OK
+table WikiText (2, 50000) seg term | -0.194 | -0.19405 | OK
+table WikiText (2, 50000) gap all-seg | 0.190 | 0.19038 | OK
+table WikiText (2, 50000) gap CI lo | 0.136 | 0.13587 | OK
+table WikiText (2, 50000) gap CI hi | 0.190 | 0.18979 | OK
+table WikiText (2, 50000) gap verdict | pos | pos | OK
+table WikiText (2, 50000) vocab verdict | pos | pos | OK
+table WikiText (2, 50000) seg verdict | neg | neg | OK
+table WikiText (3, 200000) BPE CE | 11.752 | 11.75158 | OK
+table WikiText (3, 200000) Uni CE | 11.786 | 11.78564 | OK
+table WikiText (3, 200000) gap | -0.034 | -0.03406 | OK
+table WikiText (3, 200000) vocab term | -0.014 | -0.01366 | OK
+table WikiText (3, 200000) seg term | -0.020 | -0.02040 | OK
+table WikiText (3, 200000) gap all-seg | -0.032 | -0.03160 | OK
+table WikiText (3, 200000) gap CI lo | -0.039 | -0.03944 | OK
+table WikiText (3, 200000) gap CI hi | -0.029 | -0.02868 | OK
+table WikiText (3, 200000) gap verdict | neg | neg | OK
+table WikiText (3, 200000) vocab verdict | neg | neg | OK
+table WikiText (3, 200000) seg verdict | neg | neg | OK
+table Gutenberg (2, 20000) BPE CE | 12.798 | 12.79756 | OK
+table Gutenberg (2, 20000) Uni CE | 12.820 | 12.82045 | OK
+table Gutenberg (2, 20000) gap | -0.023 | -0.02289 | OK
+table Gutenberg (2, 20000) vocab term | 0.080 | 0.08049 | OK
+table Gutenberg (2, 20000) seg term | -0.103 | -0.10338 | OK
+table Gutenberg (2, 20000) gap all-seg | -0.004 | -0.00379 | OK
+table Gutenberg (2, 20000) gap CI lo | -0.086 | -0.08599 | OK
+table Gutenberg (2, 20000) gap CI hi | 0.040 | 0.04020 | OK
+table Gutenberg (2, 20000) gap verdict | undecided | undecided | OK
+table Gutenberg (2, 20000) vocab verdict | undecided | undecided | OK
+table Gutenberg (2, 20000) seg verdict | neg | neg | OK
+table Gutenberg (2, 50000) BPE CE | 11.376 | 11.37571 | OK
+table Gutenberg (2, 50000) Uni CE | 11.200 | 11.20038 | OK
+table Gutenberg (2, 50000) gap | 0.175 | 0.17532 | OK
+table Gutenberg (2, 50000) vocab term | 0.265 | 0.26508 | OK
+table Gutenberg (2, 50000) seg term | -0.090 | -0.08975 | OK
+table Gutenberg (2, 50000) gap all-seg | 0.186 | 0.18563 | OK
+table Gutenberg (2, 50000) gap CI lo | 0.156 | 0.15645 | OK
+table Gutenberg (2, 50000) gap CI hi | 0.194 | 0.19419 | OK
+table Gutenberg (2, 50000) gap verdict | pos | pos | OK
+table Gutenberg (2, 50000) vocab verdict | pos | pos | OK
+table Gutenberg (2, 50000) seg verdict | neg | neg | OK
+Gutenberg (3,200000) not reached | not reached | not reached | OK
+Gutenberg order-3 S at V=9000 | 176,000-189,000 | 175969-189310 | OK
+primary_not_reached combinations | 30 | 30 | OK
+Gutenberg primary tests available | 6 of 9 | 6 | OK
+intro: unigram better by about 0.16-0.18 at (2,50k) | 0.16-0.18 | [0.1628, 0.1753] | OK
+intro: BPE better by 0.03 at (3,200k) WikiText | -0.03 | -0.0341 | OK
+intro: undecided at (2,20k) both corpora | undecided x2 | ['undecided', 'undecided'] | OK
+intro: at order 2 vocab and seg terms have opposite signs | opposite | {'wikitext (2, 20000)': (np.float64(0.036), np.float64(-0.101)), 'wikitext (2, 50000)': (np.float64(0.357), np.float64(-0.194)), 'gutenberg (2, 20000)': (np.float64(0.08), np.float64(-0.103)), 'gutenberg (2, 50000)': (np.float64(0.265), np.float64(-0.09))} | OK
+WikiText mean test word length incl. end symbol | 5.875 | 5.87474 | OK
+WikiText bits/char gap (2,50k) | 0.028 | 0.02772 | OK
+WikiText gap share of CE (2,50k) | about 1.2-1.6 % | [1.195, 1.209] | OK
+Gutenberg mean test word length incl. end symbol | 5.267 | 5.26725 | OK
+Gutenberg bits/char gap (2,50k) | 0.033 | 0.03328 | OK
+Gutenberg gap share of CE (2,50k) | about 1.2-1.6 % | [1.541, 1.565] | OK
+  bits gained per doubling wikitext (2, 20000) bpe_native: 1.088 (reps [1.08, 1.1, 1.06, 1.08, 1.12])
+  bits gained per doubling wikitext (2, 20000) unigram_native: 1.346 (reps [1.29, 1.53, 1.24, 1.28, 1.39])
+  bits gained per doubling wikitext (2, 50000) bpe_native: 1.603 (reps [1.62, 1.57, 1.57, 1.6, 1.65])
+  bits gained per doubling wikitext (2, 50000) unigram_native: 1.633 (reps [1.64, 1.62, 1.57, 1.57, 1.77])
+  bits gained per doubling wikitext (3, 200000) bpe_native: 1.090 (reps [1.05, 1.09, 1.1, 1.12, 1.09])
+  bits gained per doubling wikitext (3, 200000) unigram_native: 1.130 (reps [1.11, 1.13, 1.07, 1.14, 1.2])
+  bits gained per doubling gutenberg (2, 20000) bpe_native: 0.880 (reps [0.86, 0.88, 0.87, 0.88, 0.91])
+  bits gained per doubling gutenberg (2, 20000) unigram_native: 1.183 (reps [1.21, 1.16, 1.3, 1.08, 1.16])
+  bits gained per doubling gutenberg (2, 50000) bpe_native: 1.185 (reps [1.16, 1.2, 1.17, 1.17, 1.23])
+  bits gained per doubling gutenberg (2, 50000) unigram_native: 1.002 (reps [1.03, 0.95, 0.99, 1.03, 1.0])
+bits per doubling of S at (2,50k) | 1.0-1.6 | 1.002-1.633 | OK
+  (note: across all reached primary budgets the range is 0.880-1.633)
+  WB vs KN wikitext (2, 20000): gap -0.0649 vs -0.0647; vocab +0.0360 vs +0.0363; seg -0.1010 vs -0.1010; WB gap verdict undecided
+WB same sign for primary mean gap wikitext (2, 20000) | same sign | -0.0649 vs -0.0647 | OK
+  WB vs KN wikitext (2, 50000): gap +0.1615 vs +0.1628; vocab +0.3555 vs +0.3569; seg -0.1940 vs -0.1940; WB gap verdict pos
+WB same sign for primary mean gap wikitext (2, 50000) | same sign | +0.1615 vs +0.1628 | OK
+  WB vs KN wikitext (3, 200000): gap -0.0327 vs -0.0341; vocab -0.0090 vs -0.0137; seg -0.0237 vs -0.0204; WB gap verdict neg
+WB same sign for primary mean gap wikitext (3, 200000) | same sign | -0.0327 vs -0.0341 | OK
+  WB vs KN gutenberg (2, 20000): gap -0.0230 vs -0.0229; vocab +0.0803 vs +0.0805; seg -0.1033 vs -0.1034; WB gap verdict undecided
+WB same sign for primary mean gap gutenberg (2, 20000) | same sign | -0.0230 vs -0.0229 | OK
+  WB vs KN gutenberg (2, 50000): gap +0.1739 vs +0.1753; vocab +0.2635 vs +0.2651; seg -0.0896 vs -0.0898; WB gap verdict pos
+WB same sign for primary mean gap gutenberg (2, 50000) | same sign | +0.1739 vs +0.1753 | OK
+WB 'nearly the same size' (max |WB-KN| over primary mean gaps) | small | 0.0014 | OK
+exploratory (3,150k) Gutenberg gap | -0.013 | -0.01258 | OK
+exploratory (3,150k) Gutenberg verdict | equivalent | equivalent | OK
+exploratory (3,150k) WikiText gap | -0.060 | -0.05977 | OK
+exploratory (3,150k) WikiText verdict | neg | neg | OK
+vocabulary sizes | 150..6000 (8), +9000 Gutenberg | {'wikitext': [150, 250, 400, 700, 1200, 2000, 3500, 6000], 'gutenberg': [150, 250, 400, 700, 1200, 2000, 3500, 6000, 9000]} | OK
+equal-V gap verdicts orders 2-3 WikiText (neg=BPE better) | {'neg': 11, 'pos': 1, 'undecided': 3, 'equivalent': 1} | {'neg': 11, 'undecided': 3, 'pos': 1, 'equivalent': 1} | OK
+    cells: {(2, 150): 'neg', (2, 250): 'neg', (2, 400): 'neg', (2, 700): 'neg', (2, 1200): 'neg', (2, 2000): 'neg', (2, 3500): 'undecided', (2, 6000): 'pos', (3, 150): 'undecided', (3, 250): 'undecided', (3, 400): 'neg', (3, 700): 'neg', (3, 1200): 'neg', (3, 2000): 'neg', (3, 3500): 'neg', (3, 6000): 'equivalent'}
+order 1 unigram better in most cells WikiText | most | {'pos': 7, 'neg': 1} | OK
+equal-V vocab term order 2 V=1200 WikiText | -0.14 | -0.1407 | OK
+    equal-V vocab term (Viterbi) wikitext n=2: {150: -0.103, 250: -0.158, 400: -0.125, 700: -0.12, 1200: -0.141, 2000: -0.109, 3500: -0.058, 6000: -0.021}
+    equal-V vocab term (Viterbi) wikitext n=3: {150: -0.138, 250: -0.131, 400: -0.161, 700: -0.132, 1200: -0.116, 2000: -0.081, 3500: -0.041, 6000: -0.02}
+unigram stores up to X% fewer order-2 n-grams (mean over reps) WikiText | 10 | 10.16 | OK
+    fewer %, by V: {150: -0.04, 250: 1.55, 400: 6.46, 700: 9.14, 1200: 10.16, 2000: 9.38, 3500: 5.43, 6000: 2.35}
+equal-V gap verdicts orders 2-3 Gutenberg (neg=BPE better) | {'neg': 15, 'equivalent': 3} | {'neg': 15, 'equivalent': 3} | OK
+    cells: {(2, 150): 'neg', (2, 250): 'neg', (2, 400): 'neg', (2, 700): 'neg', (2, 1200): 'neg', (2, 2000): 'neg', (2, 3500): 'neg', (2, 6000): 'equivalent', (2, 9000): 'equivalent', (3, 150): 'neg', (3, 250): 'neg', (3, 400): 'neg', (3, 700): 'neg', (3, 1200): 'neg', (3, 2000): 'neg', (3, 3500): 'neg', (3, 6000): 'neg', (3, 9000): 'equivalent'}
+order 1 unigram better in most cells Gutenberg | most | {'pos': 6, 'neg': 3} | OK
+equal-V vocab term order 2 V=1200 Gutenberg | -0.15 | -0.1518 | OK
+    equal-V vocab term (Viterbi) gutenberg n=2: {150: -0.17, 250: -0.209, 400: -0.174, 700: -0.136, 1200: -0.152, 2000: -0.125, 3500: -0.073, 6000: -0.031, 9000: -0.005}
+    equal-V vocab term (Viterbi) gutenberg n=3: {150: -0.2, 250: -0.19, 400: -0.134, 700: -0.113, 1200: -0.1, 2000: -0.073, 3500: -0.043, 6000: -0.022, 9000: -0.012}
+unigram stores up to X% fewer order-2 n-grams (mean over reps) Gutenberg | 16 | 16.02 | OK
+    fewer %, by V: {150: 15.2, 250: 11.69, 400: 8.77, 700: 12.42, 1200: 16.02, 2000: 15.69, 3500: 11.6, 6000: 6.53, 9000: 2.51}
+BPE native has fewer distinct n-grams than BPE Viterbi, order 2 | yes | 85/85 | OK
+BPE native has fewer distinct n-grams than BPE Viterbi, order 3 | yes | 85/85 | OK
+unigram Viterbi differs from native on 0.1-4% of test tokens | 0.1-4 % | 0.115-3.961 % | OK
+  unigram_viterbi share differing from native at V=700: 0.466-1.718 %
+  bpe_viterbi share differing from native at V=700: 8.232-12.741 %
+all-seg lowers CE by 0.002-0.036 (matched primary cells) | 0.002-0.036 | 0.0020-0.0363 | OK
+  (equal-V all cells orders 1-3: gain 0.0006-0.3619; |gap change| 0.0005-0.1844)
+all-seg changes gap by at most 0.034 (matched primary) | 0.034 | 0.0342 | OK
+outcomes md: gap change 0.002 to 0.034 | 0.002-0.034 | 0.0025-0.0342 | OK
+canonical-mass difference WikiText (2, 20000) | 0.037 | 0.03681 | OK
+mass difference positive WikiText (2, 20000) | >0 | [0.0382, 0.0397, 0.036, 0.035, 0.0351] | OK
+canonical-mass difference WikiText (2, 50000) | 0.029 | 0.02931 | OK
+mass difference positive WikiText (2, 50000) | >0 | [0.0297, 0.0297, 0.0309, 0.0281, 0.0282] | OK
+canonical-mass difference Gutenberg (2, 20000) | 0.023 | 0.02257 | OK
+mass difference positive Gutenberg (2, 20000) | >0 | [0.0228, 0.0212, 0.0252, 0.0229, 0.0208] | OK
+canonical-mass difference Gutenberg (2, 50000) | 0.013 | 0.01309 | OK
+mass difference positive Gutenberg (2, 50000) | >0 | [0.0136, 0.0121, 0.0143, 0.0139, 0.0116] | OK
+canonical-mass difference WikiText (3, 200000) | 0.003 | 0.00282 | OK
+mass difference positive WikiText (3, 200000) | >0 | [0.0029, 0.0031, 0.0031, 0.0028, 0.0023] | OK
+canonical CE gap WikiText (2,50k) | 0.192 | 0.19214 | OK
+char baseline S WikiText order 4 (mean over reps) | 80526 | 80526.0 (r0 80828) | OK
+char baseline CE WikiText order 4 | 14.17 | 14.1684 | OK
+char baseline S WikiText order 5 (mean over reps) | 257553 | 257553.2 (r0 259261) | OK
+char baseline CE WikiText order 5 | 12.33 | 12.3301 | OK
+char baseline S Gutenberg order 4 (mean over reps) | 52445 | 52444.6 (r0 52655) | OK
+char baseline CE Gutenberg order 4 | 12.23 | 12.2267 | OK
+char baseline S Gutenberg order 5 (mean over reps) | 159221 | 159221.0 (r0 160481) | OK
+char baseline CE Gutenberg order 5 | 10.99 | 10.9864 | OK
+subword beats char at matched size by much more than the gap WikiText (2, 20000) | advantage >> |gap| | advantage 0.830 vs |gap| 0.065 | OK
+subword beats char at matched size by much more than the gap WikiText (2, 50000) | advantage >> |gap| | advantage 1.258 vs |gap| 0.163 | OK
+subword beats char at matched size by much more than the gap WikiText (3, 200000) | advantage >> |gap| | advantage 0.944 vs |gap| 0.034 | OK
+subword beats char at matched size by much more than the gap Gutenberg (2, 20000) | advantage >> |gap| | advantage 0.633 vs |gap| 0.023 | OK
+subword beats char at matched size by much more than the gap Gutenberg (2, 50000) | advantage >> |gap| | advantage 0.911 vs |gap| 0.175 | OK
+P1 ratio Viterbi WikiText | 2.19 | 2.1917 | OK
+P1 ratio longest WikiText | 2.47 | 2.4678 | OK
+P1 per-replicate Viterbi share >=0.70 WikiText | 5 of 5 | 5 of 5 [2.12, 2.33, 2.31, 2.22, 2.04] | OK
+P1 outcome WikiText | holds | holds | OK
+P1 ratio Viterbi Gutenberg | 1.51 | 1.5119 | OK
+P1 ratio longest Gutenberg | 1.53 | 1.5340 | OK
+P1 per-replicate Viterbi share >=0.70 Gutenberg | 5 of 5 | 5 of 5 [1.55, 1.47, 1.5, 1.6, 1.45] | OK
+P1 outcome Gutenberg | holds | holds | OK
+P2 outcome WikiText | holds | positive=True order2 in range=True canonical widens=True | OK
+P2 outcome Gutenberg | fails | positive=True order2 in range=False canonical widens=True | OK
+rival: all-seg gap 90% CI inside margin, matched cells WikiText | 0 of 3 | 0 of 3 | OK
+rival: equal-V all-seg cells inside margin WikiText | 2 of 16 | 2 of 16 | OK
+rival: all-seg gap 90% CI inside margin, matched cells Gutenberg | 0 of 2 | 0 of 2 | OK
+rival: equal-V all-seg cells inside margin Gutenberg | 3 of 18 | 3 of 18 | OK
+seg term larger than vocab term at other primary budgets | all | {'wikitext (2, 20000)': np.True_, 'wikitext (3, 200000)': np.True_, 'gutenberg (2, 20000)': np.True_} | OK
+all checks pass except primary_not_reached (checks_*.json, 105 entries) | ['primary_not_reached'] | ['primary_not_reached'] | OK
+all checks pass except primary_not_reached (method_out.json metadata, 114 entries) | ['primary_not_reached'] | ['primary_not_reached'] | OK
+KN fits with a discount on a bound | 812 of 1600 | 812 of 1600 | OK
+    check entry (for prose numbers: 1.6 s.e., 3.01, 0.0004, 0.0006, pair test): kn_minus_wb_dev_max = 0.0005506542173883133 limit 0.05
+    check entry (for prose numbers: 1.6 s.e., 3.01, 0.0004, 0.0006, pair test): total_capped_samples = 0 limit None
+    check entry (for prose numbers: 1.6 s.e., 3.01, 0.0004, 0.0006, pair test): wikitext_replicate_sets_pairwise_overlap = 0 limit 0
+    check entry (for prose numbers: 1.6 s.e., 3.01, 0.0004, 0.0006, pair test): gutenberg_replicate_sets_pairwise_overlap = 0 limit 0
+    check entry (for prose numbers: 1.6 s.e., 3.01, 0.0004, 0.0006, pair test): unit_test tests/test_ngram.py = PASS 4 sampler frequencies limit plan testing_plan tolerance
+    check entry (for prose numbers: 1.6 s.e., 3.01, 0.0004, 0.0006, pair test): unit_test tests/test_ngram.py = PASS 5 canonical mass: max |z|=1.51 limit plan testing_plan tolerance
+    PCHIP changes 95%-CI verdict wikitext (2, 20000) gap: undecided -> neg
+    PCHIP changes 95%-CI verdict wikitext (3, 200000) vocab: neg -> equivalent
+PCHIP max change in primary contrasts (5-rep means) | 0.014 | 0.0141 | OK
+  (PCHIP max over gap/vocab/seg/gmgall/gall/longest-match terms, means 0.0162 at ('wikitext', (2, 20000), 'vocab_longest'); per replicate max 0.0210 at ('wikitext', (2, 20000), 'vocab_longest'))
+PCHIP change within limit 0.02 | <=0.02 | 0.0162 | OK
+pair test failures/disagreements at V=400 and 2000 | 0, 0 | {'400': (0, 0), '2000': (0, 0)} | OK
+exact vs sampled canonical mass, max standard errors | 1.6 | 1.581 | OK
+    pall_sensitivity.json: {'V': 1200, 'n': 2, 'CE_all_dev': {'bpe': {'0.5': 13.186983522628971, '0.75': 13.18490498924576, '1.0': 13.183908912767384, '1.25': 13.183549321894276, '1.5': 13.183636603901439}, 'unigram': {'0.5': 13.21965654135356, '0.75': 13.218670149130322, '1.0': 13.218356912516663, '1.25': 13.21845442239124, '1.5': 13.218844327389181}}, 'max_abs_change_G': 0.0003595908731082176, 'flag': False}
+marginal-score discount sensitivity (limit 0.005) | 0.0004 | 0.000360 | OK
+max dev CE(KN) - CE(WB) | 0.0006 | 0.000551 | OK
+wikitext train words per replicate | about 5000000 | [5003582, 5000312, 5003125, 5003950, 5001720] | OK
+wikitext dev words per replicate | about 500000 | [502725, 500840, 501400, 501129, 504613] | OK
+wikitext test words per replicate | about 1000000 | [1002101, 1002550, 1004042, 1000429, 1001600] | OK
+gutenberg train words per replicate | about 5000000 | [5000000, 5000000, 5000000, 5000000, 5000000] | OK
+gutenberg dev words per replicate | about 500000 | [500000, 500000, 500000, 500000, 500000] | OK
+gutenberg test words per replicate | about 1000000 | [1000000, 1000000, 1000000, 1000000, 1000000] | OK
+claims OK=167 MISMATCH=0
+
+=== 3. Placebo (random per-document BPE/unigram swap, 2000 permutations) ===
+  wikitext: test documents per replicate [360, 340, 350, 355, 345]
+  wikitext (2, 20000) gap: direction declared 0.00%  equivalent 97.5%  (95% CI excludes 0, ignoring the equivalence rule: 3.60%)
+  wikitext (2, 20000) vocab: direction declared 0.00%  equivalent 99.5%  (95% CI excludes 0, ignoring the equivalence rule: 4.90%)
+  wikitext (2, 20000) seg: direction declared 0.00%  equivalent 99.5%  (95% CI excludes 0, ignoring the equivalence rule: 4.65%)
+  wikitext (2, 50000) gap: direction declared 2.05%  equivalent 70.2%  (95% CI excludes 0, ignoring the equivalence rule: 5.35%)
+  wikitext (2, 50000) vocab: direction declared 0.45%  equivalent 11.8%  (95% CI excludes 0, ignoring the equivalence rule: 4.45%)
+  wikitext (2, 50000) seg: direction declared 0.10%  equivalent 68.3%  (95% CI excludes 0, ignoring the equivalence rule: 4.20%)
+  wikitext (3, 200000) gap: direction declared 0.00%  equivalent 100.0%  (95% CI excludes 0, ignoring the equivalence rule: 5.75%)
+  wikitext (3, 200000) vocab: direction declared 0.00%  equivalent 100.0%  (95% CI excludes 0, ignoring the equivalence rule: 5.20%)
+  wikitext (3, 200000) seg: direction declared 0.00%  equivalent 100.0%  (95% CI excludes 0, ignoring the equivalence rule: 5.15%)
+  wikitext: Holm family (vocab+seg, size 9) declares any direction in 0.50% of permutations
+  -- paired document bootstrap (10000 resamples of test docs within replicate, mean over 5 replicates), wikitext
+    (2, 20000) gap true: -0.0647 boot95 [-0.0705,-0.0589]  <-- bootstrap excludes 0, replicate t interval does not
+    (2, 20000) gap placebo draw 1: +0.0070 boot95 [-0.0004,+0.0144]
+    (2, 20000) vocab true: +0.0363 boot95 [+0.0304,+0.0420]  <-- bootstrap excludes 0, replicate t interval does not
+    (2, 20000) vocab placebo draw 1: +0.0025 boot95 [-0.0043,+0.0091]
+    (2, 20000) seg true: -0.1010 boot95 [-0.1038,-0.0981]
+    (2, 20000) seg placebo draw 1: +0.0045 boot95 [-0.0021,+0.0113]
+    (2, 20000) gmgall true: -0.0342 boot95 [-0.0353,-0.0330]
+    (2, 20000) gall true: -0.0305 boot95 [-0.0361,-0.0248]  <-- bootstrap excludes 0, replicate t interval does not
+    (2, 50000) gap true: +0.1628 boot95 [+0.1554,+0.1701]
+    (2, 50000) gap placebo draw 1: -0.0035 boot95 [-0.0157,+0.0084]
+    (2, 50000) vocab true: +0.3569 boot95 [+0.3489,+0.3646]
+    (2, 50000) vocab placebo draw 1: -0.0074 boot95 [-0.0305,+0.0150]
+    (2, 50000) seg true: -0.1940 boot95 [-0.1977,-0.1902]
+    (2, 50000) seg placebo draw 1: +0.0040 boot95 [-0.0084,+0.0164]
+    (2, 50000) gmgall true: -0.0276 boot95 [-0.0293,-0.0260]
+    (2, 50000) gall true: +0.1904 boot95 [+0.1833,+0.1973]
+    (3, 200000) gap true: -0.0341 boot95 [-0.0387,-0.0294]
+    (3, 200000) gap placebo draw 1: -0.0051 boot95 [-0.0102,-0.0001]  <-- placebo bootstrap excludes 0
+    (3, 200000) vocab true: -0.0137 boot95 [-0.0174,-0.0098]
+    (3, 200000) vocab placebo draw 1: -0.0031 boot95 [-0.0070,+0.0006]
+    (3, 200000) seg true: -0.0204 boot95 [-0.0233,-0.0175]
+    (3, 200000) seg placebo draw 1: -0.0020 boot95 [-0.0052,+0.0013]
+    (3, 200000) gmgall true: -0.0025 boot95 [-0.0035,-0.0014]  <-- bootstrap excludes 0, replicate t interval does not
+    (3, 200000) gall true: -0.0316 boot95 [-0.0360,-0.0271]
+  gutenberg: test documents per replicate [100, 100, 100, 100, 100]
+  gutenberg (2, 20000) gap: direction declared 0.05%  equivalent 99.4%  (95% CI excludes 0, ignoring the equivalence rule: 4.70%)
+  gutenberg (2, 20000) vocab: direction declared 0.00%  equivalent 88.0%  (95% CI excludes 0, ignoring the equivalence rule: 3.80%)
+  gutenberg (2, 20000) seg: direction declared 0.00%  equivalent 93.0%  (95% CI excludes 0, ignoring the equivalence rule: 5.15%)
+  gutenberg (2, 50000) gap: direction declared 3.55%  equivalent 34.0%  (95% CI excludes 0, ignoring the equivalence rule: 4.80%)
+  gutenberg (2, 50000) vocab: direction declared 0.35%  equivalent 8.7%  (95% CI excludes 0, ignoring the equivalence rule: 4.90%)
+  gutenberg (2, 50000) seg: direction declared 0.00%  equivalent 96.8%  (95% CI excludes 0, ignoring the equivalence rule: 5.35%)
+  gutenberg: Holm family (vocab+seg, size 9) declares any direction in 0.35% of permutations
+  -- paired document bootstrap (10000 resamples of test docs within replicate, mean over 5 replicates), gutenberg
+    (2, 20000) gap true: -0.0229 boot95 [-0.0284,-0.0172]  <-- bootstrap excludes 0, replicate t interval does not
+    (2, 20000) gap placebo draw 1: -0.0003 boot95 [-0.0075,+0.0068]
+    (2, 20000) vocab true: +0.0805 boot95 [+0.0750,+0.0860]
+    (2, 20000) vocab placebo draw 1: -0.0015 boot95 [-0.0113,+0.0081]
+    (2, 20000) seg true: -0.1034 boot95 [-0.1055,-0.1012]
+    (2, 20000) seg placebo draw 1: +0.0011 boot95 [-0.0081,+0.0106]
+    (2, 20000) gmgall true: -0.0191 boot95 [-0.0200,-0.0183]
+    (2, 20000) gall true: -0.0038 boot95 [-0.0093,+0.0019]
+    (2, 50000) gap true: +0.1753 boot95 [+0.1690,+0.1817]
+    (2, 50000) gap placebo draw 1: -0.0065 boot95 [-0.0232,+0.0099]
+    (2, 50000) vocab true: +0.2651 boot95 [+0.2576,+0.2724]
+    (2, 50000) vocab placebo draw 1: -0.0065 boot95 [-0.0312,+0.0177]
+    (2, 50000) seg true: -0.0898 boot95 [-0.0928,-0.0869]
+    (2, 50000) seg placebo draw 1: -0.0000 boot95 [-0.0083,+0.0086]
+    (2, 50000) gmgall true: -0.0103 boot95 [-0.0112,-0.0094]
+    (2, 50000) gall true: +0.1856 boot95 [+0.1792,+0.1919]
+
+=== 4. Secondary analyses vs headline ===
+  wikitext (2, 20000) vocab: Viterbi +0.0363 (undecided; 95%-rule undecided) vs longest +0.0987 [+0.0304,+0.1670] (pos)  <-- DIFFERS
+  wikitext (2, 20000) seg: Viterbi -0.1010 (neg; 95%-rule neg) vs longest -0.1634 [-0.1877,-0.1391] (neg)
+    replicate signs {'gap': '1+/4-', 'vocab': '4+/1-', 'seg': '0+/5-', 'gall': '1+/4-'}; gap all-seg -0.0305 (undecided); canonical gap -0.0279; G-Gall -0.0342 (neg); gap verdict undecided
+  wikitext (2, 50000) vocab: Viterbi +0.3569 (pos; 95%-rule pos) vs longest +0.4018 [+0.3693,+0.4343] (pos)
+  wikitext (2, 50000) seg: Viterbi -0.1940 (neg; 95%-rule neg) vs longest -0.2390 [-0.2470,-0.2310] (neg)
+    replicate signs {'gap': '5+/0-', 'vocab': '5+/0-', 'seg': '0+/5-', 'gall': '5+/0-'}; gap all-seg +0.1904 (pos); canonical gap +0.1921; G-Gall -0.0276 (neg); gap verdict pos
+  wikitext (3, 200000) vocab: Viterbi -0.0137 (neg; 95%-rule neg) vs longest +0.0002 [-0.0077,+0.0080] (equivalent)  <-- DIFFERS
+  wikitext (3, 200000) seg: Viterbi -0.0204 (neg; 95%-rule neg) vs longest -0.0342 [-0.0401,-0.0284] (neg)
+    replicate signs {'gap': '0+/5-', 'vocab': '0+/5-', 'seg': '0+/5-', 'gall': '0+/5-'}; gap all-seg -0.0316 (neg); canonical gap -0.0312; G-Gall -0.0025 (equivalent); gap verdict neg
+  gutenberg (2, 20000) vocab: Viterbi +0.0805 (undecided; 95%-rule pos) vs longest +0.0850 [+0.0364,+0.1336] (pos)  <-- DIFFERS
+  gutenberg (2, 20000) seg: Viterbi -0.1034 (neg; 95%-rule neg) vs longest -0.1079 [-0.1266,-0.0892] (neg)
+    replicate signs {'gap': '2+/3-', 'vocab': '5+/0-', 'seg': '0+/5-', 'gall': '3+/2-'}; gap all-seg -0.0038 (undecided); canonical gap -0.0003; G-Gall -0.0191 (neg); gap verdict undecided
+  gutenberg (2, 50000) vocab: Viterbi +0.2651 (pos; 95%-rule pos) vs longest +0.2690 [+0.2582,+0.2797] (pos)
+  gutenberg (2, 50000) seg: Viterbi -0.0898 (neg; 95%-rule neg) vs longest -0.0936 [-0.1060,-0.0812] (neg)
+    replicate signs {'gap': '5+/0-', 'vocab': '5+/0-', 'seg': '0+/5-', 'gall': '5+/0-'}; gap all-seg +0.1856 (pos); canonical gap +0.1884; G-Gall -0.0103 (equivalent); gap verdict pos
+  wikitext (3, 150000) vocab: Viterbi -0.0338 (neg; 95%-rule neg) vs longest -0.0083 [-0.0230,+0.0064] (equivalent)  <-- DIFFERS
+  wikitext (3, 150000) seg: Viterbi -0.0259 (neg; 95%-rule neg) vs longest -0.0515 [-0.0610,-0.0420] (neg)
+    replicate signs {'gap': '0+/5-', 'vocab': '0+/5-', 'seg': '0+/5-', 'gall': '0+/5-'}; gap all-seg -0.0580 (neg); canonical gap -0.0574; G-Gall -0.0018 (equivalent); gap verdict neg
+  gutenberg (3, 150000) vocab: Viterbi -0.0086 (equivalent; 95%-rule equivalent) vs longest -0.0066 [-0.0138,+0.0006] (equivalent)
+  gutenberg (3, 150000) seg: Viterbi -0.0040 (equivalent; 95%-rule equivalent) vs longest -0.0060 [-0.0129,+0.0010] (equivalent)
+    replicate signs {'gap': '0+/5-', 'vocab': '0+/5-', 'seg': '1+/4-', 'gall': '0+/5-'}; gap all-seg -0.0104 (equivalent); canonical gap -0.0113; G-Gall -0.0021 (equivalent); gap verdict equivalent
+  equal-V gap wikitext n=1: {150: (0.239, 'pos'), 250: (0.372, 'pos'), 400: (0.487, 'pos'), 700: (0.622, 'pos'), 1200: (0.588, 'pos'), 2000: (0.48, 'pos'), 3500: (0.25, 'pos'), 6000: (-0.058, 'neg')}
+  equal-V gap wikitext n=2: {150: (-0.092, 'neg'), 250: (-0.132, 'neg'), 400: (-0.068, 'neg'), 700: (-0.069, 'neg'), 1200: (-0.084, 'neg'), 2000: (-0.051, 'neg'), 3500: (-0.008, 'undecided'), 6000: (0.024, 'pos')}
+  equal-V gap wikitext n=3: {150: (-0.07, 'undecided'), 250: (-0.036, 'undecided'), 400: (-0.071, 'neg'), 700: (-0.066, 'neg'), 1200: (-0.067, 'neg'), 2000: (-0.047, 'neg'), 3500: (-0.017, 'neg'), 6000: (-0.007, 'equivalent')}
+  equal-V gap gutenberg n=1: {150: (0.35, 'pos'), 250: (0.221, 'pos'), 400: (0.219, 'pos'), 700: (0.231, 'pos'), 1200: (0.159, 'pos'), 2000: (0.081, 'pos'), 3500: (-0.065, 'neg'), 6000: (-0.252, 'neg'), 9000: (-0.419, 'neg')}
+  equal-V gap gutenberg n=2: {150: (-0.164, 'neg'), 250: (-0.215, 'neg'), 400: (-0.165, 'neg'), 700: (-0.119, 'neg'), 1200: (-0.125, 'neg'), 2000: (-0.094, 'neg'), 3500: (-0.049, 'neg'), 6000: (-0.011, 'equivalent'), 9000: (0.01, 'equivalent')}
+  equal-V gap gutenberg n=3: {150: (-0.169, 'neg'), 250: (-0.143, 'neg'), 400: (-0.078, 'neg'), 700: (-0.077, 'neg'), 1200: (-0.079, 'neg'), 2000: (-0.06, 'neg'), 3500: (-0.036, 'neg'), 6000: (-0.019, 'neg'), 9000: (-0.009, 'equivalent')}

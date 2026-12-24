@@ -1,0 +1,314 @@
+[
+  {
+    "name": "wikitext_n_articles",
+    "value": 29443,
+    "limit": 29443,
+    "pass": true
+  },
+  {
+    "name": "wikitext_total_words",
+    "value": 83681267,
+    "limit": 83681267,
+    "pass": true
+  },
+  {
+    "name": "wikitext_pilot_size",
+    "value": 6409,
+    "limit": 6409,
+    "pass": true
+  },
+  {
+    "name": "wikitext_pilot_replicates_overlap",
+    "value": 0,
+    "limit": 0,
+    "pass": true
+  },
+  {
+    "name": "wikitext_replicate_sets_pairwise_overlap",
+    "value": 0,
+    "limit": 0,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_replicate_sets_pairwise_overlap",
+    "value": 0,
+    "limit": 0,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_n_eligible",
+    "value": 3944,
+    "limit": 3250,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r0_train_tokens",
+    "value": 5003582,
+    "limit": 5000000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r0_dev_tokens",
+    "value": 502725,
+    "limit": 500000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r0_test_tokens",
+    "value": 1002101,
+    "limit": 1000000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r1_train_tokens",
+    "value": 5000312,
+    "limit": 5000000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r1_dev_tokens",
+    "value": 500840,
+    "limit": 500000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r1_test_tokens",
+    "value": 1002550,
+    "limit": 1000000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r2_train_tokens",
+    "value": 5003125,
+    "limit": 5000000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r2_dev_tokens",
+    "value": 501400,
+    "limit": 500000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r2_test_tokens",
+    "value": 1004042,
+    "limit": 1000000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r3_train_tokens",
+    "value": 5003950,
+    "limit": 5000000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r3_dev_tokens",
+    "value": 501129,
+    "limit": 500000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r3_test_tokens",
+    "value": 1000429,
+    "limit": 1000000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r4_train_tokens",
+    "value": 5001720,
+    "limit": 5000000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r4_dev_tokens",
+    "value": 504613,
+    "limit": 500000,
+    "pass": true
+  },
+  {
+    "name": "wikitext_r4_test_tokens",
+    "value": 1001600,
+    "limit": 1000000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r0_train_docs",
+    "value": 500,
+    "limit": 500,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r0_train_tokens",
+    "value": 5000000,
+    "limit": 5000000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r0_dev_docs",
+    "value": 50,
+    "limit": 50,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r0_dev_tokens",
+    "value": 500000,
+    "limit": 500000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r0_test_docs",
+    "value": 100,
+    "limit": 100,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r0_test_tokens",
+    "value": 1000000,
+    "limit": 1000000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r1_train_docs",
+    "value": 500,
+    "limit": 500,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r1_train_tokens",
+    "value": 5000000,
+    "limit": 5000000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r1_dev_docs",
+    "value": 50,
+    "limit": 50,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r1_dev_tokens",
+    "value": 500000,
+    "limit": 500000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r1_test_docs",
+    "value": 100,
+    "limit": 100,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r1_test_tokens",
+    "value": 1000000,
+    "limit": 1000000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r2_train_docs",
+    "value": 500,
+    "limit": 500,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r2_train_tokens",
+    "value": 5000000,
+    "limit": 5000000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r2_dev_docs",
+    "value": 50,
+    "limit": 50,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r2_dev_tokens",
+    "value": 500000,
+    "limit": 500000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r2_test_docs",
+    "value": 100,
+    "limit": 100,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r2_test_tokens",
+    "value": 1000000,
+    "limit": 1000000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r3_train_docs",
+    "value": 500,
+    "limit": 500,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r3_train_tokens",
+    "value": 5000000,
+    "limit": 5000000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r3_dev_docs",
+    "value": 50,
+    "limit": 50,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r3_dev_tokens",
+    "value": 500000,
+    "limit": 500000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r3_test_docs",
+    "value": 100,
+    "limit": 100,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r3_test_tokens",
+    "value": 1000000,
+    "limit": 1000000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r4_train_docs",
+    "value": 500,
+    "limit": 500,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r4_train_tokens",
+    "value": 5000000,
+    "limit": 5000000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r4_dev_docs",
+    "value": 50,
+    "limit": 50,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r4_dev_tokens",
+    "value": 500000,
+    "limit": 500000,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r4_test_docs",
+    "value": 100,
+    "limit": 100,
+    "pass": true
+  },
+  {
+    "name": "gutenberg_r4_test_tokens",
+    "value": 1000000,
+    "limit": 1000000,
+    "pass": true
+  }
+]
